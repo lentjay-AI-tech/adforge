@@ -139,7 +139,7 @@ def render(v, out, image="", seconds=None):
         fc=["-filter_complex",chain]
     else: fc=["-vf",chain]
     cmd=["ffmpeg","-y",*inputs,"-f","lavfi","-i","anullsrc=r=48000:cl=stereo",
-         *fc,"-t",str(dur),"-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac",
+         *fc,"-t",str(dur),"-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p","-c:a","aac",
          "-shortest","-movflags","+faststart",str(out)]
     r=subprocess.run(cmd,capture_output=True,text=True)
     if r.returncode: raise RuntimeError(r.stderr[-800:])

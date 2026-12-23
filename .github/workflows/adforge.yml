@@ -1,0 +1,41 @@
+name: adforge
+# Renders run on GitHub: local box heavy-lock SIGTERMs raw ffmpeg encodes
+# (LOCAL_HEAVY_BLOCKED_GITHUB_ONLY), so tick executes here, artifact = outbox.
+on:
+  workflow_dispatch:
+    inputs:
+      product:
+        description: "cfb | sovereign | newark (blank = rotating next)"
+        required: false
+        default: "sovereign"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg + font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Enqueue + tick + watchdog
+        run: |
+          python3 automation.py enqueue-next "${{ inputs.product }}"
+          python3 automation.py tick
+          python3 automation.py watchdog
+          cat state.json
+      - name: Verify rendered ads >90 PASS + manifests ready
+        run: |
+          python3 - <<'PY'
+          import json, glob, sys
+          mans=[json.load(open(f)) for f in glob.glob("outbox/*-outbox.json")]
+          assert mans, "no manifests"
+          for m in mans:
+              assert m["status"]=="ready", m
+              assert m["ads"] and all(a["score"]>90 for a in m["ads"]), m
+          print("PASS", [(m["product"],[a["score"] for a in m["ads"]]) for m in mans])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adforge-outbox
+          path: |
+            outbox/
+            queue/
+            state.json

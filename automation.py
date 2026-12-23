@@ -19,6 +19,30 @@ def save(s):
     s["heartbeat"]=datetime.now(timezone.utc).isoformat()
     tmp=STATE.with_suffix(".tmp"); tmp.write_text(json.dumps(s,indent=1)); tmp.replace(STATE)
 
+PRODUCTS=[
+ {"key":"cfb","name":"Closed for Business Scorecard","pain":"guessing why sales are flat",
+  "benefit":"a clear score and fix list","topic":"small business growth","price":"Free",
+  "audience":"small business owners","cta":"Tap the link — it's free"},
+ {"key":"sovereign","name":"The Sovereign System","pain":"drifting without discipline",
+  "benefit":"a daily system for focus and strength","topic":"self-mastery","price":"$299",
+  "audience":"men over 30","cta":"Tap the link to start"},
+ {"key":"newark","name":"Newark AI Audit","pain":"losing customers to competitors online",
+  "benefit":"a full AI audit of your marketing","topic":"local business marketing",
+  "price":"Free audit","audience":"Newark business owners","cta":"Tap the link — free audit"}]
+
+def enqueue_next(key=None):
+    """Enqueue next rotating product after the most recent queued/done job."""
+    if key:
+        prod=next(p for p in PRODUCTS if p["key"]==key)
+    else:
+        last=None
+        for f in sorted(Q.glob("job-*.json"),key=lambda p:p.stat().st_mtime):
+            try: last=json.loads(f.read_text())["product"].get("name")
+            except Exception: pass
+        idx=next((i for i,p in enumerate(PRODUCTS) if p["name"]==last),-1)
+        prod=PRODUCTS[(idx+1)%len(PRODUCTS)]
+    return enqueue({k:v for k,v in prod.items() if k!="key"})
+
 def enqueue(product, when=None, channels=("outbox","shorts","reels","tiktok")):
     jid=f"job-{int(time.time()*1000)}"
     job={"id":jid,"product":product,"channels":list(channels),
@@ -84,6 +108,8 @@ def watchdog(max_age_min=30):
 
 if __name__=="__main__":
     if len(sys.argv)>1 and sys.argv[1]=="watchdog": print(json.dumps(watchdog()))
+    elif len(sys.argv)>1 and sys.argv[1]=="enqueue-next":
+        print(json.dumps(enqueue_next(sys.argv[2] if len(sys.argv)>2 else None)))
     elif len(sys.argv)>1 and sys.argv[1]=="loop":
         while True:
             print(tick(),flush=True); time.sleep(60)
