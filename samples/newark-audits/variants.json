@@ -1,0 +1,773 @@
+{
+ "product": {
+  "name": "Newark AI Audit",
+  "pain": "losing customers to competitors online",
+  "benefit": "a full AI audit of your marketing",
+  "topic": "local business marketing",
+  "price": "Free audit",
+  "audience": "Newark business owners",
+  "cta": "Tap the link \u2014 free audit"
+ },
+ "variants": [
+  {
+   "id": "52f2eaa1",
+   "framework": "PAS",
+   "hook": "Stop scrolling \u2014 losing customers to competitors online is costing you more than you think.",
+   "script": "Stop scrolling \u2014 losing customers to competitors online is costing you more than you think. Every week you wait, it compounds. Newark AI Audit fixes the root cause, not the symptom. A full AI audit of your marketing in 7 days. Tap the link \u2014 free audit.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "owner",
+   "headline": "Stop scrolling",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Stop scrolling \u2014 losing"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "customers to competitors online"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "is costing you more"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "than you think. Every"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "week you wait, it"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "compounds. Newark AI Audit"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "fixes the root cause,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "not the symptom. A"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "your marketing in 7"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "days. Tap the link"
+    },
+    {
+     "start": 16.92,
+     "end": 18.08,
+     "text": "\u2014 free audit."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 95,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "4f92b041",
+   "framework": "UGC",
+   "hook": "I was skeptical too. Then Newark AI Audit did this in 7 days.",
+   "script": "I was skeptical too. Then Newark AI Audit did this in 7 days. Honestly? I didn't expect much. But Newark AI Audit delivered a full AI audit of your marketing faster than anything I tried. Tap the link \u2014 free audit, link's right there.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "reginald",
+   "headline": "I was skeptical too. Then Newark AI Audit did this in 7 days",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "I was skeptical too."
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "Then Newark AI Audit"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "did this in 7"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "days. Honestly? I didn't"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "expect much. But Newark"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "AI Audit delivered a"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "your marketing faster than"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "anything I tried. Tap"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "the link \u2014 free"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "audit, link's right there."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "4d6aaabb",
+   "framework": "4U",
+   "hook": "3 signs losing customers to competitors online is about to get expensive.",
+   "script": "3 signs losing customers to competitors online is about to get expensive. Useful, urgent, unique, ultra-specific: Newark AI Audit gives Newark business owners a full AI audit of your marketing in 7 days. Tap the link \u2014 free audit now.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "maya",
+   "headline": "3 signs losing customers to competitors online is about to g",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "3 signs losing customers"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "to competitors online is"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "about to get expensive."
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Useful, urgent, unique, ultra-specific:"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Newark AI Audit gives"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "Newark business owners a"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "your marketing in 7"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "days. Tap the link"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "\u2014 free audit now."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "a5e27917",
+   "framework": "curiosity",
+   "hook": "Nobody talks about this side of local business marketing.",
+   "script": "Nobody talks about this side of local business marketing. Newark AI Audit works because it attacks the part everyone ignores. Result: a full AI audit of your marketing. Tap the link \u2014 free audit to see how.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "marcus",
+   "headline": "Nobody talks about this side of local business marketing.",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Nobody talks about this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "side of local business"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "marketing. Newark AI Audit"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "works because it attacks"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "the part everyone ignores."
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "Result: a full AI"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "audit of your marketing."
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "free audit to see"
+    },
+    {
+     "start": 13.85,
+     "end": 14.75,
+     "text": "how."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "627f88d5",
+   "framework": "BAB",
+   "hook": "What if a full AI audit of your marketing took 7 days, not months?",
+   "script": "What if a full AI audit of your marketing took 7 days, not months? Before: stuck, guessing, losing money. After: a full AI audit of your marketing. The bridge is Newark AI Audit. Only Free audit. Tap the link \u2014 free audit.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "sofia",
+   "headline": "What if a full AI audit of your marketing took 7 days, not m",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "What if a full"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "AI audit of your"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "marketing took 7 days,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "not months? Before: stuck,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "guessing, losing money. After:"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "a full AI audit"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "of your marketing. The"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "bridge is Newark AI"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "Audit. Only Free audit."
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 15.38,
+     "end": 16.28,
+     "text": "free audit."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 95,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "73217547",
+   "framework": "UGC",
+   "hook": "POV: you finally fixed losing customers to competitors online.",
+   "script": "POV: you finally fixed losing customers to competitors online. Honestly? I didn't expect much. But Newark AI Audit delivered a full AI audit of your marketing faster than anything I tried. Tap the link \u2014 free audit, link's right there.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "derek",
+   "headline": "POV: you finally fixed losing customers to competitors onlin",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "POV: you finally fixed"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "losing customers to competitors"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "online. Honestly? I didn't"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "expect much. But Newark"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "AI Audit delivered a"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "your marketing faster than"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "anything I tried. Tap"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "the link \u2014 free"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "audit, link's right there."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "43fe20c0",
+   "framework": "social-proof",
+   "hook": "1,000 people switched this month. Here's why.",
+   "script": "1,000 people switched this month. Here's why. Newark AI Audit is what Newark business owners are switching to for a full AI audit of your marketing. Only Free audit. Tap the link \u2014 free audit and join them.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "priya",
+   "headline": "1,000 people switched this month. Here's why.",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "1,000 people switched this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "month. Here's why. Newark"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "AI Audit is what"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Newark business owners are"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "switching to for a"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "your marketing. Only Free"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "audit. Tap the link"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "\u2014 free audit and"
+    },
+    {
+     "start": 13.85,
+     "end": 14.75,
+     "text": "join them."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "9da0ae18",
+   "framework": "PAS",
+   "hook": "The mistake almost everyone makes with local business marketing.",
+   "script": "The mistake almost everyone makes with local business marketing. Every week you wait, it compounds. Newark AI Audit fixes the root cause, not the symptom. A full AI audit of your marketing in 7 days. Tap the link \u2014 free audit.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "jake",
+   "headline": "The mistake almost everyone makes with local business market",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "The mistake almost everyone"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "makes with local business"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "marketing. Every week you"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "wait, it compounds. Newark"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "AI Audit fixes the"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "root cause, not the"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "symptom. A full AI"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "audit of your marketing"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "in 7 days. Tap"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "the link \u2014 free"
+    },
+    {
+     "start": 15.38,
+     "end": 16.28,
+     "text": "audit."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "58753eeb",
+   "framework": "BAB",
+   "hook": "This took 7 days and changed a full AI audit of your marketing.",
+   "script": "This took 7 days and changed a full AI audit of your marketing. Before: stuck, guessing, losing money. After: a full AI audit of your marketing. The bridge is Newark AI Audit. Only Free audit. Tap the link \u2014 free audit.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "reginald",
+   "headline": "This took 7 days and changed a full AI audit of your marketi",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "This took 7 days"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "and changed a full"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "AI audit of your"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "marketing. Before: stuck, guessing,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "losing money. After: a"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "your marketing. The bridge"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "is Newark AI Audit."
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "Only Free audit. Tap"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "the link \u2014 free"
+    },
+    {
+     "start": 15.38,
+     "end": 16.28,
+     "text": "audit."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "c4b7c928",
+   "framework": "comparison",
+   "hook": "Before you pay for the old way, watch this.",
+   "script": "Before you pay for the old way, watch this. The old way is slow and expensive. Newark AI Audit gets you a full AI audit of your marketing in 7 days. Tap the link \u2014 free audit.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "owner",
+   "headline": "Before you pay for the old way, watch this.",
+   "product": "Newark AI Audit",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Before you pay for"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "the old way, watch"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "this. The old way"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "is slow and expensive."
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Newark AI Audit gets"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "you a full AI"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "audit of your marketing"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "in 7 days. Tap"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "the link \u2014 free"
+    },
+    {
+     "start": 13.85,
+     "end": 14.75,
+     "text": "audit."
+    }
+   ],
+   "score": {
+    "hook": 88,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 93,
+    "verdict": "SEND_BACK"
+   }
+  }
+ ]
+}

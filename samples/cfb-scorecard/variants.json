@@ -1,0 +1,803 @@
+{
+ "product": {
+  "name": "Closed for Business Scorecard",
+  "pain": "guessing why sales are flat",
+  "benefit": "a clear score and fix list for your business",
+  "topic": "small business growth",
+  "price": "Free",
+  "audience": "small business owners",
+  "cta": "Tap the link \u2014 it's free"
+ },
+ "variants": [
+  {
+   "id": "c36729ab",
+   "framework": "PAS",
+   "hook": "Stop scrolling \u2014 guessing why sales are flat is costing you more than you think.",
+   "script": "Stop scrolling \u2014 guessing why sales are flat is costing you more than you think. Every week you wait, it compounds. Closed for Business Scorecard fixes the root cause, not the symptom. A clear score and fix list for your business in 7 days. Tap the link \u2014 it's free.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "owner",
+   "headline": "Stop scrolling",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Stop scrolling \u2014 guessing"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "why sales are flat"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "is costing you more"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "than you think. Every"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "week you wait, it"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "compounds. Closed for Business"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "Scorecard fixes the root"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "cause, not the symptom."
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "A clear score and"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "fix list for your"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "business in 7 days."
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 18.46,
+     "end": 19.36,
+     "text": "it's free."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 95,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "d21447ca",
+   "framework": "UGC",
+   "hook": "I was skeptical too. Then Closed for Business Scorecard did this in 7 days.",
+   "script": "I was skeptical too. Then Closed for Business Scorecard did this in 7 days. Honestly? I didn't expect much. But Closed for Business Scorecard delivered a clear score and fix list for your business faster than anything I tried. Tap the link \u2014 it's free, link's right there.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "reginald",
+   "headline": "I was skeptical too. Then Closed for Business Scorecard did ",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "I was skeptical too."
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "Then Closed for Business"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "Scorecard did this in"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "7 days. Honestly? I"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "didn't expect much. But"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "Closed for Business Scorecard"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "delivered a clear score"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "and fix list for"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "your business faster than"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "anything I tried. Tap"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "the link \u2014 it's"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "free, link's right there."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "082173f2",
+   "framework": "4U",
+   "hook": "3 signs guessing why sales are flat is about to get expensive.",
+   "script": "3 signs guessing why sales are flat is about to get expensive. Useful, urgent, unique, ultra-specific: Closed for Business Scorecard gives small business owners a clear score and fix list for your business in 7 days. Tap the link \u2014 it's free now.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "maya",
+   "headline": "3 signs guessing why sales are flat is about to get expensiv",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "3 signs guessing why"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "sales are flat is"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "about to get expensive."
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Useful, urgent, unique, ultra-specific:"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Closed for Business Scorecard"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "gives small business owners"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "a clear score and"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "fix list for your"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "business in 7 days."
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 15.38,
+     "end": 16.54,
+     "text": "it's free now."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "8de90c00",
+   "framework": "curiosity",
+   "hook": "Nobody talks about this side of small business growth.",
+   "script": "Nobody talks about this side of small business growth. Closed for Business Scorecard works because it attacks the part everyone ignores. Result: a clear score and fix list for your business. Tap the link \u2014 it's free to see how.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "marcus",
+   "headline": "Nobody talks about this side of small business growth.",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Nobody talks about this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "side of small business"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "growth. Closed for Business"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Scorecard works because it"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "attacks the part everyone"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "ignores. Result: a clear"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "score and fix list"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "for your business. Tap"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "the link \u2014 it's"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "free to see how."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "ab64e61c",
+   "framework": "BAB",
+   "hook": "What if a clear score and fix list for your business took 7 days, not months?",
+   "script": "What if a clear score and fix list for your business took 7 days, not months? Before: stuck, guessing, losing money. After: a clear score and fix list for your business. The bridge is Closed for Business Scorecard. Only Free. Tap the link \u2014 it's free.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "sofia",
+   "headline": "What if a clear score and fix list for your business took 7 ",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "What if a clear"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "score and fix list"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "for your business took"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "7 days, not months?"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Before: stuck, guessing, losing"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "money. After: a clear"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "score and fix list"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "for your business. The"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "bridge is Closed for"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "Business Scorecard. Only Free."
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 16.92,
+     "end": 17.82,
+     "text": "it's free."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 95,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "2eb7ed5c",
+   "framework": "UGC",
+   "hook": "POV: you finally fixed guessing why sales are flat.",
+   "script": "POV: you finally fixed guessing why sales are flat. Honestly? I didn't expect much. But Closed for Business Scorecard delivered a clear score and fix list for your business faster than anything I tried. Tap the link \u2014 it's free, link's right there.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "derek",
+   "headline": "POV: you finally fixed guessing why sales are flat.",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "POV: you finally fixed"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "guessing why sales are"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "flat. Honestly? I didn't"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "expect much. But Closed"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "for Business Scorecard delivered"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "a clear score and"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "fix list for your"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "business faster than anything"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "I tried. Tap the"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "link \u2014 it's free,"
+    },
+    {
+     "start": 15.38,
+     "end": 16.54,
+     "text": "link's right there."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "8491720f",
+   "framework": "social-proof",
+   "hook": "1,000 people switched this month. Here's why.",
+   "script": "1,000 people switched this month. Here's why. Closed for Business Scorecard is what small business owners are switching to for a clear score and fix list for your business. Only Free. Tap the link \u2014 it's free and join them.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "priya",
+   "headline": "1,000 people switched this month. Here's why.",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "1,000 people switched this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "month. Here's why. Closed"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "for Business Scorecard is"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "what small business owners"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "are switching to for"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "a clear score and"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "fix list for your"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "business. Only Free. Tap"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "the link \u2014 it's"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "free and join them."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "daf9745b",
+   "framework": "PAS",
+   "hook": "The mistake almost everyone makes with small business growth.",
+   "script": "The mistake almost everyone makes with small business growth. Every week you wait, it compounds. Closed for Business Scorecard fixes the root cause, not the symptom. A clear score and fix list for your business in 7 days. Tap the link \u2014 it's free.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "jake",
+   "headline": "The mistake almost everyone makes with small business growth",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "The mistake almost everyone"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "makes with small business"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "growth. Every week you"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "wait, it compounds. Closed"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "for Business Scorecard fixes"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "the root cause, not"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "the symptom. A clear"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "score and fix list"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "for your business in"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "7 days. Tap the"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "link \u2014 it's free."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "d8ee591a",
+   "framework": "BAB",
+   "hook": "This took 7 days and changed a clear score and fix list for your business.",
+   "script": "This took 7 days and changed a clear score and fix list for your business. Before: stuck, guessing, losing money. After: a clear score and fix list for your business. The bridge is Closed for Business Scorecard. Only Free. Tap the link \u2014 it's free.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "reginald",
+   "headline": "This took 7 days and changed a clear score and fix list for ",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "This took 7 days"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "and changed a clear"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "score and fix list"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "for your business. Before:"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "stuck, guessing, losing money."
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "After: a clear score"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "and fix list for"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "your business. The bridge"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "is Closed for Business"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "Scorecard. Only Free. Tap"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "the link \u2014 it's"
+    },
+    {
+     "start": 16.92,
+     "end": 17.82,
+     "text": "free."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "3698bf48",
+   "framework": "comparison",
+   "hook": "Before you pay for the old way, watch this.",
+   "script": "Before you pay for the old way, watch this. The old way is slow and expensive. Closed for Business Scorecard gets you a clear score and fix list for your business in 7 days. Tap the link \u2014 it's free.",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "owner",
+   "headline": "Before you pay for the old way, watch this.",
+   "product": "Closed for Business Scorecard",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Before you pay for"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "the old way, watch"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "this. The old way"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "is slow and expensive."
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Closed for Business Scorecard"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "gets you a clear"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "score and fix list"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "for your business in"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "7 days. Tap the"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "link \u2014 it's free."
+    }
+   ],
+   "score": {
+    "hook": 88,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 93,
+    "verdict": "SEND_BACK"
+   }
+  }
+ ]
+}

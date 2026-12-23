@@ -1,0 +1,738 @@
+{
+ "product": {
+  "name": "The Sovereign System",
+  "pain": "drifting without discipline",
+  "benefit": "a daily system for focus and strength",
+  "topic": "self-mastery",
+  "price": "$299",
+  "audience": "men over 30",
+  "cta": "Tap the link to start"
+ },
+ "variants": [
+  {
+   "id": "25102ac1",
+   "framework": "PAS",
+   "hook": "Stop scrolling \u2014 drifting without discipline is costing you more than you think.",
+   "script": "Stop scrolling \u2014 drifting without discipline is costing you more than you think. Every week you wait, it compounds. The Sovereign System fixes the root cause, not the symptom. A daily system for focus and strength in 7 days. Tap the link to start.",
+   "cta": "Tap the link to start",
+   "avatar": "owner",
+   "headline": "Stop scrolling",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Stop scrolling \u2014 drifting"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "without discipline is costing"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "you more than you"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "think. Every week you"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "wait, it compounds. The"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "Sovereign System fixes the"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "root cause, not the"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "symptom. A daily system"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "for focus and strength"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "in 7 days. Tap"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "the link to start."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 95,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "58612677",
+   "framework": "UGC",
+   "hook": "I was skeptical too. Then The Sovereign System did this in 7 days.",
+   "script": "I was skeptical too. Then The Sovereign System did this in 7 days. Honestly? I didn't expect much. But The Sovereign System delivered a daily system for focus and strength faster than anything I tried. Tap the link to start, link's right there.",
+   "cta": "Tap the link to start",
+   "avatar": "reginald",
+   "headline": "I was skeptical too. Then The Sovereign System did this in 7",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "I was skeptical too."
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "Then The Sovereign System"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "did this in 7"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "days. Honestly? I didn't"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "expect much. But The"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "Sovereign System delivered a"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "and strength faster than"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "anything I tried. Tap"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "the link to start,"
+    },
+    {
+     "start": 15.38,
+     "end": 16.54,
+     "text": "link's right there."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "ee8708e8",
+   "framework": "4U",
+   "hook": "3 signs drifting without discipline is about to get expensive.",
+   "script": "3 signs drifting without discipline is about to get expensive. Useful, urgent, unique, ultra-specific: The Sovereign System gives men over 30 a daily system for focus and strength in 7 days. Tap the link to start now.",
+   "cta": "Tap the link to start",
+   "avatar": "maya",
+   "headline": "3 signs drifting without discipline is about to get expensiv",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "3 signs drifting without"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "discipline is about to"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "get expensive. Useful, urgent,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "unique, ultra-specific: The Sovereign"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "System gives men over"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "30 a daily system"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "for focus and strength"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "in 7 days. Tap"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "the link to start"
+    },
+    {
+     "start": 13.85,
+     "end": 14.75,
+     "text": "now."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "31cf5113",
+   "framework": "BAB",
+   "hook": "What if a daily system for focus and strength took 7 days, not months?",
+   "script": "What if a daily system for focus and strength took 7 days, not months? Before: stuck, guessing, losing money. After: a daily system for focus and strength. The bridge is The Sovereign System. Only $299. Tap the link to start.",
+   "cta": "Tap the link to start",
+   "avatar": "sofia",
+   "headline": "What if a daily system for focus and strength took 7 days, n",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "What if a daily"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "system for focus and"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "strength took 7 days,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "not months? Before: stuck,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "guessing, losing money. After:"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "a daily system for"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "focus and strength. The"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "bridge is The Sovereign"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "System. Only $299. Tap"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "the link to start."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 95,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "84408f5a",
+   "framework": "UGC",
+   "hook": "POV: you finally fixed drifting without discipline.",
+   "script": "POV: you finally fixed drifting without discipline. Honestly? I didn't expect much. But The Sovereign System delivered a daily system for focus and strength faster than anything I tried. Tap the link to start, link's right there.",
+   "cta": "Tap the link to start",
+   "avatar": "derek",
+   "headline": "POV: you finally fixed drifting without discipline.",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "POV: you finally fixed"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "drifting without discipline. Honestly?"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "I didn't expect much."
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "But The Sovereign System"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "delivered a daily system"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "for focus and strength"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "faster than anything I"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "tried. Tap the link"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "to start, link's right"
+    },
+    {
+     "start": 13.85,
+     "end": 14.75,
+     "text": "there."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "21a0c881",
+   "framework": "social-proof",
+   "hook": "1,000 people switched this month. Here's why.",
+   "script": "1,000 people switched this month. Here's why. The Sovereign System is what men over 30 are switching to for a daily system for focus and strength. Only $299. Tap the link to start and join them.",
+   "cta": "Tap the link to start",
+   "avatar": "priya",
+   "headline": "1,000 people switched this month. Here's why.",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "1,000 people switched this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "month. Here's why. The"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "Sovereign System is what"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "men over 30 are"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "switching to for a"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "and strength. Only $299."
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "start and join them."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "f88b1e41",
+   "framework": "PAS",
+   "hook": "The mistake almost everyone makes with self-mastery.",
+   "script": "The mistake almost everyone makes with self-mastery. Every week you wait, it compounds. The Sovereign System fixes the root cause, not the symptom. A daily system for focus and strength in 7 days. Tap the link to start.",
+   "cta": "Tap the link to start",
+   "avatar": "jake",
+   "headline": "The mistake almost everyone makes with self-mastery.",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "The mistake almost everyone"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "makes with self-mastery. Every"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "week you wait, it"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "compounds. The Sovereign System"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "fixes the root cause,"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "not the symptom. A"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "and strength in 7"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "days. Tap the link"
+    },
+    {
+     "start": 13.85,
+     "end": 14.75,
+     "text": "to start."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "7e57023d",
+   "framework": "BAB",
+   "hook": "This took 7 days and changed a daily system for focus and strength.",
+   "script": "This took 7 days and changed a daily system for focus and strength. Before: stuck, guessing, losing money. After: a daily system for focus and strength. The bridge is The Sovereign System. Only $299. Tap the link to start.",
+   "cta": "Tap the link to start",
+   "avatar": "reginald",
+   "headline": "This took 7 days and changed a daily system for focus and st",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "This took 7 days"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "and changed a daily"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "system for focus and"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "strength. Before: stuck, guessing,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "losing money. After: a"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "and strength. The bridge"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "is The Sovereign System."
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "Only $299. Tap the"
+    },
+    {
+     "start": 13.85,
+     "end": 15.0,
+     "text": "link to start."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 95,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "a74f96f2",
+   "framework": "curiosity",
+   "hook": "Nobody talks about this side of self-mastery.",
+   "script": "Nobody talks about this side of self-mastery. The Sovereign System works because it attacks the part everyone ignores. Result: a daily system for focus and strength. Tap the link to start to see how.",
+   "cta": "Tap the link to start",
+   "avatar": "marcus",
+   "headline": "Nobody talks about this side of self-mastery.",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Nobody talks about this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "side of self-mastery. The"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "Sovereign System works because"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "it attacks the part"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "everyone ignores. Result: a"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "and strength. Tap the"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "link to start to"
+    },
+    {
+     "start": 12.31,
+     "end": 13.21,
+     "text": "see how."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 89,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 93,
+    "verdict": "SEND_BACK"
+   }
+  },
+  {
+   "id": "80605f72",
+   "framework": "comparison",
+   "hook": "Before you pay for the old way, watch this.",
+   "script": "Before you pay for the old way, watch this. The old way is slow and expensive. The Sovereign System gets you a daily system for focus and strength in 7 days. Tap the link to start.",
+   "cta": "Tap the link to start",
+   "avatar": "owner",
+   "headline": "Before you pay for the old way, watch this.",
+   "product": "The Sovereign System",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Before you pay for"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "the old way, watch"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "this. The old way"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "is slow and expensive."
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "The Sovereign System gets"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "you a daily system"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "for focus and strength"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "in 7 days. Tap"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "the link to start."
+    }
+   ],
+   "score": {
+    "hook": 88,
+    "script": 93,
+    "cta": 95,
+    "captions": 93,
+    "offer": 96,
+    "retention": 92,
+    "brand_fit": 95,
+    "overall": 93,
+    "verdict": "SEND_BACK"
+   }
+  }
+ ]
+}

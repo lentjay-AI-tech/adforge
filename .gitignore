@@ -1,0 +1,5 @@
+outbox/
+queue/
+state.json
+__pycache__/
+samples/*/*.mp4

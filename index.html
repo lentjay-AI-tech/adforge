@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdForge — AI Ads, Automated</title>
+<style>
+:root{--bg:#0b1026;--card:#151b3d;--acc:#ffd23f;--txt:#f4f6ff;--mut:#9aa3c7;--ok:#00e5a0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:30px}h1 span{color:var(--acc)} .sub{color:var(--mut)}
+main{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:0 24px 30px}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid #26306b;border-radius:16px;padding:18px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #33408a;background:#0d1330;color:var(--txt);font-size:15px}
+button{background:var(--acc);color:#111;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;margin-top:14px;width:100%}
+button.ghost{background:#26306b;color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.v{background:#0d1330;border:1px solid #26306b;border-radius:14px;padding:14px}
+.score{font-size:26px;font-weight:900;color:var(--ok)} .fw{color:var(--acc);font-weight:700;font-size:12px;text-transform:uppercase}
+video{width:100%;border-radius:12px;background:#000} .pill{display:inline-block;background:#26306b;border-radius:99px;padding:3px 10px;font-size:12px;margin:2px}
+#status{color:var(--ok);font-weight:700}
+</style></head><body>
+<header><div><h1>Ad<span>Forge</span></h1><div class="sub">Product link → UGC video ads → scheduled everywhere. Ours. Free. No credits, no 12% fee.</div></div>
+<div id="status">checking automation…</div></header>
+<main>
+<section class="card"><h2>1 · Product</h2>
+<label>Product URL (auto-import)</label><input id="url" placeholder="https://yourstore.com/product">
+<button class="ghost" onclick="intake()">Import from URL</button>
+<label>Product name</label><input id="name" value="Closed for Business Scorecard">
+<label>Pain it fixes</label><input id="pain" value="guessing why sales are flat">
+<label>Benefit</label><input id="benefit" value="a clear score and fix list for your business">
+<label>Topic</label><input id="topic" value="small business growth">
+<label>Price</label><input id="price" value="Free">
+<label>Audience</label><input id="audience" value="small business owners">
+<label>Call to action</label><input id="cta" value="Tap the link — it's free">
+<label>Presenter</label><select id="avatar"></select>
+<h2 style="margin-top:22px">2 · Generate</h2>
+<button onclick="gen()">Generate 10 variants + render top ad</button>
+<button class="ghost" onclick="enqueue()">Automate: queue daily ads (Shorts/Reels/TikTok)</button>
+<button class="ghost" onclick="tick()">Run automation now</button>
+<div id="msg" class="sub" style="margin-top:10px"></div></section>
+<section><div id="preview"></div><h2>Variants — 90-gate scored</h2><div class="grid" id="grid"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const product=()=>({name:$('name').value,pain:$('pain').value,benefit:$('benefit').value,topic:$('topic').value,
+ price:$('price').value,audience:$('audience').value,cta:$('cta').value});
+async function post(p,b){const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
+async function intake(){$('msg').textContent='Importing…';const d=await post('/api/intake',{url:$('url').value});
+ if(d.error){$('msg').textContent=d.error;return}$('name').value=d.name||$('name').value;
+ if(d.price)$('price').value=d.price;$('msg').textContent='Imported: '+(d.description||d.name).slice(0,120)}
+async function gen(){$('msg').textContent='Forging ads…';const d=await post('/api/generate',{product:product(),render:1});
+ if(d.error){$('msg').textContent=d.error;return}
+ $('preview').innerHTML=d.rendered.map(m=>`<div class="card"><h2>Top ad — ${m.score.overall} · ${m.framework}</h2>
+ <video controls src="${m.url}"></video><p>${m.script}</p></div>`).join('');
+ $('grid').innerHTML=d.variants.map(v=>`<div class="v"><div class="fw">${v.framework} · ${v.avatar}</div>
+ <div class="score">${v.score.overall} ${v.score.verdict}</div><b>${v.hook}</b><p class="sub">${v.script}</p>
+ ${Object.entries(v.score).filter(([k])=>!['overall','verdict'].includes(k)).map(([k,s])=>`<span class="pill">${k} ${s}</span>`).join('')}</div>`).join('');
+ $('msg').textContent=d.variants.filter(v=>v.score.verdict=='PASS').length+'/10 variants PASS >90 every part.'}
+async function enqueue(){const d=await post('/api/enqueue',{product:product()});
+ $('msg').textContent='Queued '+d.id+' — automation renders + schedules it.'}
+async function tick(){const d=await post('/api/tick',{});$('msg').textContent='Automation tick: '+JSON.stringify(d);refresh()}
+async function refresh(){const d=await(await fetch('/api/state')).json();
+ $('status').textContent=d.watchdog.ok?'● Automation alive':'● Automation idle — queue a job';
+ if(!$('avatar').options.length)$('avatar').innerHTML=d.avatars.map(a=>`<option value="${a.id}">${a.name} — ${a.style}</option>`).join('')}
+refresh();setInterval(refresh,15000);
+</script></body></html>

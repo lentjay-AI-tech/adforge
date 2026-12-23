@@ -1,0 +1,23 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,BackColour,Bold,BorderStyle,Outline,Alignment,MarginV
+Style: Cap,DejaVu Sans,64,&H00FFFFFF,&H99000000,-1,3,2,2,420
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:01.54,Cap,,0,0,0,,Stop scrolling — guessing
+Dialogue: 0,0:00:01.54,0:00:03.08,Cap,,0,0,0,,why sales are flat
+Dialogue: 0,0:00:03.08,0:00:04.62,Cap,,0,0,0,,is costing you more
+Dialogue: 0,0:00:04.62,0:00:06.15,Cap,,0,0,0,,than you think. Every
+Dialogue: 0,0:00:06.15,0:00:07.69,Cap,,0,0,0,,week you wait, it
+Dialogue: 0,0:00:07.69,0:00:09.23,Cap,,0,0,0,,compounds. Closed for Business
+Dialogue: 0,0:00:09.23,0:00:10.77,Cap,,0,0,0,,Scorecard fixes the root
+Dialogue: 0,0:00:10.77,0:00:12.31,Cap,,0,0,0,,cause, not the symptom.
+Dialogue: 0,0:00:12.31,0:00:13.85,Cap,,0,0,0,,A clear score and
+Dialogue: 0,0:00:13.85,0:00:15.38,Cap,,0,0,0,,fix list for your
+Dialogue: 0,0:00:15.38,0:00:16.92,Cap,,0,0,0,,business in 7 days.
+Dialogue: 0,0:00:16.92,0:00:18.46,Cap,,0,0,0,,Tap the link —
+Dialogue: 0,0:00:18.46,0:00:19.36,Cap,,0,0,0,,it's free.

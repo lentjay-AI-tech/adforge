@@ -1,0 +1,24 @@
+# AdForge — our Zeely-class AI ad machine (clean-room, free)
+Zeely charges $59–$995/mo + up to 12% of ad spend. AdForge: $0, no credits, no fee.
+## What it does
+- Product URL intake (title/description/image/price auto-import) or manual / image
+- Brand DNA fields: pain, benefit, audience, price, CTA
+- 10 variants/run: AIDA, PAS, Before-After-Bridge, 4U, FAB, UGC, curiosity, social-proof, comparison
+- Presenter roster (owner, Reginald, creator/street/podcast/demo/expert/testimonial) + Google voice map
+- Word-pop captions (burned ASS + SRT export), headline, persistent CTA
+- 90-gate: hook/script/CTA/captions/offer/retention/brand-fit, every part >90 or SEND_BACK
+- 1080x1920 vertical render (ffmpeg), poster, variants.json
+- Automation: queue -> generate -> gate -> render top 3 -> publish manifests
+  (Shorts/Reels/TikTok/Meta draft; live post only with real tokens; ad spend = owner approval, always)
+- Analytics loop: CTR rows -> winning framework/hook lessons feed next runs
+- Watchdog heartbeat; failed jobs requeue automatically
+## Run
+python3 server.py 8791        # interactive UI
+python3 automation.py          # one automation tick
+python3 automation.py loop     # keep automated
+python3 automation.py watchdog # health check
+python3 test_adforge.py
+## Honest limits
+Rendered ads are caption-led vertical video (silent track) until Google TTS voice +
+avatar/UGC footage from the main pipeline is attached per job; scripts/captions/scores
+are final. Meta campaign launch stays draft until META_ACCESS_TOKEN + owner spend go.
