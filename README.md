@@ -22,3 +22,12 @@ python3 test_adforge.py
 Rendered ads are caption-led vertical video (silent track) until Google TTS voice +
 avatar/UGC footage from the main pipeline is attached per job; scripts/captions/scores
 are final. Meta campaign launch stays draft until META_ACCESS_TOKEN + owner spend go.
+
+## Render route (prevention, 2026-12-24)
+Local tick renders get SIGTERMed by the box heavy-lock watchdog (raw ffmpeg
+outside lock, 5s poll) — job requeues forever. Auto-fix: dispatch the GitHub
+workflow (`gh workflow run adforge.yml -f product=cfb|sovereign|newark`),
+download the `adforge-outbox` artifact, merge outbox/queue/state into local
+(fix manifest paths to local), mark any local queued duplicate done with
+`superseded_by` = GitHub job id. Verify top-3 every part >90 PASS, manifests
+ready, ffprobe 1080x1920. No ad spend; Meta stays draft.
