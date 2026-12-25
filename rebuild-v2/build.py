@@ -31,12 +31,6 @@ def bg(hue):
             for c in range(3):
                 if (i+r+c)%3: d.rectangle([x+18+c*36,1520-h+r*58,x+40+c*36,1546-h+r*58],fill=(255,220,120,220))
     d.rectangle([0,1480,W,H],fill=(8,8,32,255))
-    # palms
-    for x,flip in [(90,1),(990,-1)]:
-        d.line([(x,1500),(x+40*flip,1080)],fill=(5,5,25,255),width=26)
-        for a in range(-70,80,25):
-            ex=x+40*flip+int(230*flip*math.cos(math.radians(a))); ey=1080-int(150*math.sin(math.radians(a+40)))
-            d.line([(x+40*flip,1080),((x+40*flip+ex)//2,ey-70),(ex,ey+40)],fill=(5,5,25,255),width=16)
     return im
 def card(d,mode,accent):
     d.rounded_rectangle([110,1010,970,1460],42,fill=(10,14,42,238),outline=accent,width=6)
@@ -86,7 +80,7 @@ for ad in ADS:
     words=ad["script"].split(); chunks=[" ".join(words[i:i+4]) for i in range(0,len(words),4)]
     ass=os.path.join(B,ad["name"]+".ass")
     with open(ass,"w") as f:
-        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Cap,DejaVu Sans,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,3,2,40,40,470,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
+        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Cap,DejaVu Sans,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,3,2,40,40,330,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
         done=0
         for ch in chunks:
             n=len(ch.split()); st=vd*done/len(words); en=vd*(done+n)/len(words); done+=n
