@@ -77,13 +77,19 @@ for ad in ADS:
     for i,(hook,mode) in enumerate(ad["beats"]):
         p=os.path.join(B,f"{ad['name']}-scene{i}.jpg"); scene(p,ad["hue"],hook,ad["accent"],mode); imgs.append(p)
     # captions: chunks of 4 words timed by word share
-    words=ad["script"].split(); chunks=[" ".join(words[i:i+4]) for i in range(0,len(words),4)]
+    import re as _re
+    sents=_re.split(r'(?<=[.?!]) ',ad["script"]); chunks=[]; weights=[]
+    for sent in sents:
+        ws=sent.split()
+        for i in range(0,len(ws),3):
+            ch=" ".join(ws[i:i+3]); chunks.append(ch); weights.append(len(ch)+ (6 if i+3>=len(ws) else 0))
+    words=ad["script"].split()
     ass=os.path.join(B,ad["name"]+".ass")
     with open(ass,"w") as f:
         f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Cap,DejaVu Sans,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,3,2,40,40,330,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
-        done=0
-        for ch in chunks:
-            n=len(ch.split()); st=vd*done/len(words); en=vd*(done+n)/len(words); done+=n
+        done=0; tot=sum(weights)
+        for ch,wgt in zip(chunks,weights):
+            st=vd*done/tot; en=vd*(done+wgt)/tot; done+=wgt
             f.write(f"Dialogue: 0,{ass_time(st)},{ass_time(en)},Cap,,0,0,0,,{ch}\n")
     # score bed: soft chord pad, no SFX
     score=os.path.join(B,ad["name"]+"-score.wav")
@@ -94,7 +100,7 @@ for ad in ADS:
         subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-vf",f"scale=1188:2112,zoompan=z='1+0.06*on/{int(seg*30)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(seg*30)}:s=1080x1920:fps=30,setsar=1,fade=t=in:st=0:d=0.35,fade=t=out:st={seg-0.35}:d=0.35","-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",sp],check=True)
     lst=os.path.join(B,ad["name"]+"-list.txt"); open(lst,"w").write("".join(f"file '{s}'\n" for s in segs))
     out=os.path.join(B,ad["name"]+"-v2.mp4")
-    cmd=["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-i",os.path.join(B,ad["voice"]),"-i",score,"-filter_complex",f"[0:v]ass={ass}[vout];[1:a]adelay=250|250[vo];[2:a][vo]amix=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[aout]","-map","[vout]","-map","[aout]","-t",str(total),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",out]
+    cmd=["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-i",os.path.join(B,ad["voice"]),"-i",score,"-filter_complex",f"[0:v]ass={ass}[vout];[1:a]adelay=250|250[vo];[2:a][vo]amix=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11,volume=3dB,alimiter=limit=0.84[aout]","-map","[vout]","-map","[aout]","-t",str(total),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",out]
     subprocess.run(cmd,check=True)
     # poster
     subprocess.run(["ffmpeg","-y","-v","error","-ss","1","-i",out,"-frames:v","1",os.path.join(B,ad["name"]+"-poster.jpg")],check=True)
