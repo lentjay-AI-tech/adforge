@@ -1,0 +1,16 @@
+name: adforge-v3
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q pillow
+      - run: python3 outbox/job-1798225463190/rebuild-v3/gh/build_v3.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adforge-v3
+          path: |
+            outbox/job-1798225463190/rebuild-v3/*-v3.mp4
+            outbox/job-1798225463190/rebuild-v3/*-thumb.jpg
+            outbox/job-1798225463190/rebuild-v3/manifest-v3.json
