@@ -34,6 +34,14 @@ def scene(ad,idx):
         col=(255,255,255) if j==0 else acc
         for dx,dy in [(6,6),(-3,3)]: d.text((W//2+dx,y+dy),line,font=f,fill=(0,0,0,200),anchor="ma")
         d.text((W//2,y),line,font=f,fill=col,anchor="ma"); y+=int(f.size*1.06)
+    # owner default avatar (Becky/Rebecca relay set 2026-12-25: natural arms/body)
+    avp=os.path.join(B,"gh","avatar-default.webp")
+    if os.path.exists(avp):
+        av=Image.open(avp).convert("RGB"); av=av.crop((int(av.width*0.18),0,int(av.width*0.92),int(av.height*0.72)))
+        av=av.resize((430,int(430*av.height/av.width)))
+        mask=Image.new("L",av.size,0); md=ImageDraw.Draw(mask); md.rounded_rectangle([0,0,av.width,av.height],36,fill=255)
+        im.paste(av,(620,600),mask)
+        d=ImageDraw.Draw(im,'RGBA'); d.rounded_rectangle([620,600,1050,600+av.height],36,outline=acc,width=6)
     d.rounded_rectangle([90,1120,990,1490],44,fill=(8,12,38,242),outline=acc,width=7)
     d.text((140,1155),"CLOSED FOR BUSINESS",font=font(42),fill=(255,255,255))
     d.text((140,1205),"SCORECARD",font=font(72),fill=acc)
