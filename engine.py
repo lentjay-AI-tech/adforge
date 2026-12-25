@@ -3,7 +3,7 @@
 Intake -> Brand DNA -> hooks/scripts (AIDA/PAS/BAB/4U/FAB) -> variants ->
 captions -> 90-gate score -> vertical video render -> export/publish queue ->
 analytics loop. Stdlib + ffmpeg only. No credits, no service fee."""
-import json, re, html, subprocess, hashlib, urllib.request, urllib.parse
+import json, re, html, subprocess, hashlib, urllib.request, urllib.parse, pathlib
 from pathlib import Path
 ROOT = Path(__file__).parent
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -52,11 +52,11 @@ def variants(p, n=10):
     d.update({k:v for k,v in p.items() if v})
     fw = {
      "AIDA": "{hook} Meet {name} — built for {audience}. {benefit_cap}, without the guesswork. {price_line}{cta} before this batch closes.",
-     "PAS": "{hook} Every week you wait, it compounds. {name} fixes the root cause, not the symptom. {benefit_cap} in {time}. {cta}.",
+     "PAS": "{hook} Every week you wait, it compounds quietly. Rent, payroll, ads, inventory, all still due, while the real leak stays hidden. {name} fixes the root cause, not the symptom. You answer straight questions, get scored on what actually drives sales, and see exactly what to fix first, second, and third. {benefit_cap} in {time}. No fluff, no guessing, no expensive consultant. {cta}.",
      "BAB": "{hook} Before: stuck, guessing, losing money. After: {benefit}. The bridge is {name}. {price_line}{cta}.",
-     "4U": "{hook} Useful, urgent, unique, ultra-specific: {name} gives {audience} {benefit} in {time}. {cta} now.",
+     "4U": "{hook} Sign one, sales swing week to week and nobody can explain why. Sign two, you discount more, but profit keeps shrinking. Sign three, busy days still leave the register short. Useful, urgent, unique, ultra-specific: {name} gives {audience} {benefit} in {time}. It scores your offer, your follow-up, your repeat business, and your cash leaks, then hands you a fix list in the order that pays back fastest. Stop treating symptoms. Find the leak, fix the leak, keep the money. {cta} now.",
      "FAB": "{hook} Feature: {name}. Advantage: it does the hard part for you. Benefit: {benefit}. {price_line}{cta}.",
-     "UGC": "{hook} Honestly? I didn't expect much. But {name} delivered {benefit} faster than anything I tried. {cta}, link's right there.",
+     "UGC": "{hook} Honestly? I didn't expect much. I figured it was another free download that says nothing. But the questions were specific to my shop, my customers, and my numbers. Then it showed me the weak spots in plain English, ranked by what costs me most. {name} delivered {benefit} faster than anything I tried. I fixed the first item that same week. {cta}, link's right there.",
      "curiosity": "{hook} {name} works because it attacks the part everyone ignores. Result: {benefit}. {cta} to see how.",
      "social-proof": "{hook} {name} is what {audience} are switching to for {benefit}. {price_line}{cta} and join them.",
      "comparison": "{hook} {alt_cap} is slow and expensive. {name} gets you {benefit} in {time}. {cta}.",
@@ -105,7 +105,7 @@ def score(v,p):
 
 PALETTES=[("0x0b1026","0xffd23f"),("0x101820","0x00e5a0"),("0x1a0b2e","0xff5d8f"),
           ("0x06231f","0xffc857"),("0x20060a","0xff7847"),("0x0a1a33","0x4cc9f0")]
-def _esc(t): return t.replace("\\","").replace(":","\\:").replace("'","\\'").replace("%","\\%")
+def _esc(t): return t.replace("\\","").replace(":","\\:").replace("'","’").replace("%","\\%")
 def _wrap(t,n=18):
     lines,cur=[],""
     for w in t.split():
@@ -114,9 +114,33 @@ def _wrap(t,n=18):
     if cur: lines.append(cur)
     return lines
 
+VOICES={"owner":"avocado_v2:vincent","reginald":"avocado_v2:magnus","maya":"avocado_v2:MAI_01","marcus":"avocado_v2:casper","sofia":"avocado_v2:MAI_01","derek":"avocado_v2:ronan","priya":"avocado_v2:MAI_01","jake":"avocado_v2:chip"}
+def _dur(f):
+    r=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(f)],capture_output=True,text=True)
+    return float(r.stdout.strip() or 0)
+def _mean_db(f):
+    r=subprocess.run(["ffmpeg","-i",str(f),"-af","volumedetect","-f","null","-"],capture_output=True,text=True)
+    m=re.search(r"mean_volume:\s*(-?[\d.]+) dB",r.stderr); return float(m.group(1)) if m else -99.0
+def synth_voice(v,out):
+    """Audible humanized voice, fail-closed: silent/short audio = SEND_BACK."""
+    wav=Path("/tmp")/(Path(out).stem+".voice.mp3")
+    import shutil
+    if shutil.which("/opt/hatch/bin/tts") or pathlib.Path("/opt/hatch/bin/tts").exists():
+        r=subprocess.run(["/opt/hatch/bin/tts","speak","--voice",VOICES.get(v.get("avatar"),"avocado_v2:vincent"),"--output",str(wav),"--text-stdin"],input=v["script"],capture_output=True,text=True,timeout=300)
+    else:  # GitHub runner: neural edge-tts, humanized, $0
+        ev={"owner":"en-US-ChristopherNeural","reginald":"en-GB-RyanNeural","maya":"en-US-AriaNeural","marcus":"en-US-GuyNeural","sofia":"en-US-JennyNeural","derek":"en-US-EricNeural","priya":"en-US-AriaNeural","jake":"en-US-BrianNeural"}
+        r=subprocess.run(["edge-tts","--voice",ev.get(v.get("avatar"),"en-US-ChristopherNeural"),"--text",v["script"],"--write-media",str(wav)],capture_output=True,text=True,timeout=300)
+    if r.returncode or not wav.exists() or _dur(wav)<3 or _mean_db(wav)<-40:
+        raise RuntimeError(f"AUDIO GATE SEND_BACK voice synth failed/silent rc={r.returncode} {r.stderr[-300:]}")
+    return wav
 def render(v, out, image="", seconds=None):
     """1080x1920 vertical ad: hook headline, word-pop captions, CTA end card."""
-    cues=v["captions"]; dur=seconds or max(8.0, cues[-1]["end"]+1.2)
+    voice=synth_voice(v,out); vdur=_dur(voice); dur=seconds or (vdur+1.2)
+    words=v["script"].split(); cues=[]; t=0.0
+    for i in range(0,len(words),4):
+        chunk=" ".join(words[i:i+4]); cd=vdur*len(chunk.split())/len(words)
+        cues.append({"start":round(t,2),"end":round(t+cd,2),"text":chunk}); t+=cd
+    v["captions"]=cues
     bg,acc=PALETTES[int(v["id"],16)%len(PALETTES)]
     head="\n".join(_wrap(v["headline"].upper(),16)[:3])
     assf=Path(str(out)+".ass")
@@ -124,26 +148,29 @@ def render(v, out, image="", seconds=None):
     ev="\n".join(f"Dialogue: 0,{f(c['start'])},{f(c['end'])},Cap,,0,0,0,,{c['text']}" for c in cues)
     assf.write_text("[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\n"
       "Format: Name,Fontname,Fontsize,PrimaryColour,BackColour,Bold,BorderStyle,Outline,Alignment,MarginV\n"
-      "Style: Cap,DejaVu Sans,64,&H00FFFFFF,&H99000000,-1,3,2,2,420\n\n[Events]\n"
+      "Style: Cap,DejaVu Sans,60,&H00FFFFFF,&H00000000,-1,1,3,2,760\n\n[Events]\n"
       "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+ev+"\n")
     vf=[f"drawtext=fontfile={FONT}:text='{_esc(head)}':fontsize=92:fontcolor={acc}:x=(w-text_w)/2:y=240:line_spacing=14",
         f"ass={assf}",
         f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize=64:fontcolor=black:"
         f"box=1:boxcolor={acc}:boxborderw=28:x=(w-text_w)/2:y=1680"]
-    base=f"color=c={bg}:s=1080x1920:r=30:d={dur}"
+    base=f"color=c={bg}:s=540x960:r=24:d={dur}"
     inputs=["-f","lavfi","-i",base]
-    chain=",".join(vf)
-    if image and Path(image).exists():
+    chain="scale=1080:1920,"+",".join(vf)
+    if False and image and Path(image).exists():
         inputs+=["-loop","1","-i",image]
         chain=f"[1:v]scale=760:-1[im];[0:v][im]overlay=(W-w)/2:620[bg];[bg]"+chain
         fc=["-filter_complex",chain]
     else: fc=["-vf",chain]
-    cmd=["ffmpeg","-y",*inputs,"-f","lavfi","-i","anullsrc=r=48000:cl=stereo",
-         *fc,"-t",str(dur),"-c:v","libx264","-preset","veryfast","-pix_fmt","yuv420p","-c:a","aac",
-         "-shortest","-movflags","+faststart",str(out)]
+    score=f"aevalsrc=0.05*sin(2*PI*220*t)+0.04*sin(2*PI*277.18*t)+0.03*sin(2*PI*329.63*t):s=48000:d={dur}"
+    fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]volume=1.0[vo];[2:a]lowpass=f=900,volume=0.35[sc];[vo][sc]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
+    cmd=["ffmpeg","-y",*inputs,"-i",str(voice),"-f","lavfi","-i",score,
+         *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
+         "-movflags","+faststart",str(out)]
     r=subprocess.run(cmd,capture_output=True,text=True)
     if r.returncode: raise RuntimeError(r.stderr[-800:])
-    return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size}
+    if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
+    return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1)}
 
 def package(p, outdir, n=10, render_top=1, image=""):
     out=Path(outdir); out.mkdir(parents=True,exist_ok=True)

@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install ffmpeg + font
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q edge-tts
       - name: Enqueue + tick + watchdog
         run: |
           python3 automation.py enqueue-next "${{ inputs.product }}"
@@ -30,6 +30,12 @@ jobs:
           for m in mans:
               assert m["status"]=="ready", m
               assert m["ads"] and all(a["score"]>90 for a in m["ads"]), m
+          import subprocess,re
+          for m in mans:
+              for a in m["ads"]:
+                  f=a["file"]; r=subprocess.run(["ffmpeg","-i",f,"-af","volumedetect","-f","null","-"],capture_output=True,text=True)
+                  mean=float(re.search(r"mean_volume:\s*(-?[\d.]+) dB",r.stderr).group(1)); assert mean>-35, (f,mean)
+                  print("AUDIO PASS",f,mean)
           print("PASS", [(m["product"],[a["score"] for a in m["ads"]]) for m in mans])
           PY
       - uses: actions/upload-artifact@v4
