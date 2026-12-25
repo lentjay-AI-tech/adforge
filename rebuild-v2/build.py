@@ -100,9 +100,15 @@ for ad in ADS:
         sp=os.path.join(B,f"{ad['name']}-seg{i}.mp4"); segs.append(sp)
         subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-vf",f"scale=1188:2112,zoompan=z='1+0.06*on/{int(seg*30)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(seg*30)}:s=1080x1920:fps=30,setsar=1","-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p",sp],check=True)
     lst=os.path.join(B,ad["name"]+"-list.txt"); open(lst,"w").write("".join(f"file '{s}'\n" for s in segs))
-    out=os.path.join(B,ad["name"]+"-v2.mp4")
-    cmd=["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-i",os.path.join(B,ad["voice"]),"-i",score,"-filter_complex",f"[0:v]ass={ass}[vout];[1:a]adelay=250|250[vo];[2:a][vo]amix=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false[aout]","-map","[vout]","-map","[aout]","-t",str(total),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",out]
+    out=os.path.join(B,ad["name"]+"-raw.mp4")
+    cmd=["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-i",os.path.join(B,ad["voice"]),"-i",score,"-filter_complex",f"[0:v]ass={ass}[vout];[1:a]adelay=250|250[vo];[2:a][vo]amix=2:duration=first:dropout_transition=0,aresample=48000[aout]","-map","[vout]","-map","[aout]","-t",str(total),"-c:v","libx264","-preset","veryfast","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",out]
     subprocess.run(cmd,check=True)
+    import re as _r
+    meas=subprocess.run(["ffmpeg","-i",out,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr
+    m=_r.search(r'\{[^{}]*"input_i"[^{}]*\}',meas); d=json.loads(m.group(0))
+    final=os.path.join(B,ad["name"]+"-v2.mp4")
+    subprocess.run(["ffmpeg","-y","-v","error","-i",out,"-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true,alimiter=limit=0.84:level=false","-c:a","aac","-b:a","192k",final],check=True)
+    out=final
     # poster
     subprocess.run(["ffmpeg","-y","-v","error","-ss","1","-i",out,"-frames:v","1",os.path.join(B,ad["name"]+"-poster.jpg")],check=True)
     vol=subprocess.run(["ffmpeg","-i",out,"-af","volumedetect","-f","null","-"],capture_output=True,text=True).stderr
