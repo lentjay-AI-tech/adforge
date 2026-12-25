@@ -63,10 +63,10 @@ ADS=[
   beats=[([("STOP",(255,255,255)),("SCROLLING",(255,210,60))],"leak"),([("SALES FLAT?",(255,255,255)),("GUESSING WHY?",(255,120,120))],"leak"),([("SCORE THE",(255,255,255)),("LEAKS",(40,255,170))],"fix"),([("FIX FIRST.",(255,255,255)),("FREE.",(40,255,170))],"free")]),
  dict(name="ad2-skeptical",hue=1,accent=(60,225,255),voice="ad2-voice.mp3",
   script="Skeptical? Good. You should be. Generic advice won't fix a flat business. The Closed for Business Scorecard shows exactly where it's leaking, and what to fix first. Clear score. Ranked fix list. And it's free. Tap the link and get your score.",
-  beats=[([("I WAS",(255,255,255)),("SKEPTICAL TOO",(60,225,255))],"leak"),([("NO GENERIC",(255,255,255)),("ADVICE",(255,210,60))],"leak"),([("SEE THE LEAK.",(255,255,255)),("FIX IT FIRST.",(40,255,170))],"fix"),([("GET YOUR",(255,255,255)),("FREE SCORE",(40,255,170))],"free")]),
+  beats=[([("SKEPTICAL?",(255,255,255)),("GOOD.",(60,225,255))],"leak"),([("NO GENERIC",(255,255,255)),("ADVICE",(255,210,60))],"leak"),([("SEE THE LEAK.",(255,255,255)),("FIX IT FIRST.",(40,255,170))],"fix"),([("GET YOUR",(255,255,255)),("FREE SCORE",(40,255,170))],"free")]),
  dict(name="ad3-three-signs",hue=2,accent=(255,150,70),voice="ad3-voice.mp3",
   script="Three signs guessing is about to get expensive. One, sales are flat but you can't say why. Two, you're busy all day and still not growing. Three, every fix you try is just another guess. The free Closed for Business Scorecard turns that guessing into a clear score and a fix list, ranked by what matters most. Stop guessing. Tap the link. It's free.",
-  beats=[([("3 SIGNS",(255,210,60)),("GUESSING COSTS",(255,255,255))],"leak"),([("FLAT. BUSY.",(255,255,255)),("NOT GROWING.",(255,120,120))],"leak"),([("CLEAR SCORE.",(255,255,255)),("RANKED FIX LIST.",(40,255,170))],"fix"),([("STOP GUESSING.",(255,255,255)),("IT'S FREE.",(40,255,170))],"free")]),
+  beats=[([("3 SIGNS",(255,210,60)),("GUESSING COSTS",(255,255,255))],"leak"),([("1 FLAT  2 BUSY",(255,255,255)),("3 NOT GROWING",(255,120,120))],"leak"),([("CLEAR SCORE.",(255,255,255)),("RANKED FIX LIST.",(40,255,170))],"fix"),([("STOP GUESSING.",(255,255,255)),("IT'S FREE.",(40,255,170))],"free")]),
 ]
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
 def ass_time(s): return f"{int(s//3600)}:{int(s//60)%60:02d}:{s%60:05.2f}"
@@ -86,7 +86,7 @@ for ad in ADS:
     words=ad["script"].split()
     ass=os.path.join(B,ad["name"]+".ass")
     with open(ass,"w") as f:
-        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Cap,DejaVu Sans,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,3,2,40,40,330,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
+        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Cap,DejaVu Sans,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,4,3,2,40,40,80,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
         done=0; tot=sum(weights)
         for ch,wgt in zip(chunks,weights):
             st=0.25+vd*done/tot; en=0.25+vd*(done+wgt)/tot; done+=wgt
@@ -107,7 +107,7 @@ for ad in ADS:
     meas=subprocess.run(["ffmpeg","-i",out,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr
     m=_r.search(r'\{[^{}]*"input_i"[^{}]*\}',meas); d=json.loads(m.group(0))
     final=os.path.join(B,ad["name"]+"-v2.mp4")
-    subprocess.run(["ffmpeg","-y","-v","error","-i",out,"-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true,alimiter=limit=0.65:level=false,volume=2.5dB","-c:a","aac","-b:a","192k",final],check=True)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",out,"-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true,alimiter=limit=0.65:level=false,volume="+str({"ad1-stop-scrolling":2.5,"ad2-skeptical":2.5,"ad3-three-signs":0.7}[ad["name"]])+"dB","-c:a","aac","-b:a","192k",final],check=True)
     out=final
     # poster
     subprocess.run(["ffmpeg","-y","-v","error","-ss","1","-i",out,"-frames:v","1",os.path.join(B,ad["name"]+"-poster.jpg")],check=True)
