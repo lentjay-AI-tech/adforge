@@ -48,7 +48,7 @@ def scene(ad,idx):
     d.rounded_rectangle([90,1545,990,1685],70,fill=acc)
     d.text((W//2,1572),"TAP THE LINK — IT'S FREE",font=font(56),fill=(8,10,30),anchor="ma")
     d.text((W//2,1715),"CLOSED FOR BUSINESS  •  SCORECARD",font=font(38),fill=(255,255,255),anchor="ma")
-    p=os.path.join(B,f"{ad['name']}-scene{idx}.jpg"); im.convert("RGB").save(p,quality=93); return p
+    p=os.path.join(B,f"{ad['name']}-scene{idx}.jpg"); im.convert("RGB").resize((720,1280)).save(p,quality=90); return p
 def at(s): return f"{int(s//3600)}:{int(s//60)%60:02d}:{s%60:05.2f}"
 results=[]
 for ad in ADS:
@@ -56,7 +56,7 @@ for ad in ADS:
     words=ad["script"].split(); weights=[len(w)+2+(7 if w[-1] in ".?!" else 0) for w in words]; tot=sum(weights)
     ass=os.path.join(B,ad["name"]+".ass")
     with open(ass,"w") as f:
-        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Cap,DejaVu Sans,72,&H00FFFFFF,&H0000FFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,4,8,40,40,430,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
+        f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 720\nPlayResY: 1280\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\nStyle: Cap,DejaVu Sans,72,&H00FFFFFF,&H0000FFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,5,4,8,40,40,430,1\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
         done=0
         for w,wgt in zip(words,weights):
             st=0.25+vd*done/tot; en=0.25+vd*(done+wgt)/tot; done+=wgt
@@ -65,7 +65,7 @@ for ad in ADS:
     for i,p in enumerate(imgs):
         seg=total*(fr[i+1]-fr[i]); sp=os.path.join(B,f"{ad['name']}-seg{i}.mp4"); segs.append(sp)
         pan=f"x='iw/2-(iw/zoom/2)+(on-{int(seg*15)})*0.35'" if i%2 else f"x='iw/2-(iw/zoom/2)-(on-{int(seg*15)})*0.35'"
-        subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-vf",f"scale=1296:2304,zoompan=z='1+0.10*on/{int(seg*30)}':{pan}:y='ih/2-(ih/zoom/2)':d={int(seg*30)}:s=1080x1920:fps=30,setsar=1","-c:v","libx264","-preset","ultrafast","-crf","26","-threads","2","-pix_fmt","yuv420p",sp],check=True)
+        subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-vf",f"scale=864:1536,zoompan=z='1+0.10*on/{int(seg*24)}':{pan}:y='ih/2-(ih/zoom/2)':d={int(seg*24)}:s=720x1280:fps=24,setsar=1","-c:v","libx264","-preset","ultrafast","-crf","26","-threads","2","-pix_fmt","yuv420p",sp],check=True)
     lst=os.path.join(B,ad["name"]+"-list.txt"); open(lst,"w").write("".join(f"file '{s}'\n" for s in segs))
     raw=os.path.join(B,ad["name"]+"-raw.mp4")
     subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-i",ad["voice"],"-filter_complex",f"[0:v]ass={ass}[vout];[1:a]adelay=250|250,apad,aresample=48000[aout]","-map","[vout]","-map","[aout]","-t",str(total),"-c:v","libx264","-preset","ultrafast","-crf","26","-threads","2","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",raw],check=True)
