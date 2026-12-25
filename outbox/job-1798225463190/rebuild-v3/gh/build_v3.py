@@ -65,10 +65,10 @@ for ad in ADS:
     for i,p in enumerate(imgs):
         seg=total*(fr[i+1]-fr[i]); sp=os.path.join(B,f"{ad['name']}-seg{i}.mp4"); segs.append(sp)
         pan=f"x='iw/2-(iw/zoom/2)+(on-{int(seg*15)})*0.35'" if i%2 else f"x='iw/2-(iw/zoom/2)-(on-{int(seg*15)})*0.35'"
-        subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-vf",f"scale=1296:2304,zoompan=z='1+0.10*on/{int(seg*30)}':{pan}:y='ih/2-(ih/zoom/2)':d={int(seg*30)}:s=1080x1920:fps=30,setsar=1","-c:v","libx264","-preset","ultrafast","-crf","21","-threads","2","-pix_fmt","yuv420p",sp],check=True)
+        subprocess.run(["ffmpeg","-y","-v","error","-i",p,"-vf",f"scale=1296:2304,zoompan=z='1+0.10*on/{int(seg*30)}':{pan}:y='ih/2-(ih/zoom/2)':d={int(seg*30)}:s=1080x1920:fps=30,setsar=1","-c:v","libx264","-preset","ultrafast","-crf","26","-threads","2","-pix_fmt","yuv420p",sp],check=True)
     lst=os.path.join(B,ad["name"]+"-list.txt"); open(lst,"w").write("".join(f"file '{s}'\n" for s in segs))
     raw=os.path.join(B,ad["name"]+"-raw.mp4")
-    subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-i",ad["voice"],"-filter_complex",f"[0:v]ass={ass}[vout];[1:a]adelay=250|250,apad,aresample=48000[aout]","-map","[vout]","-map","[aout]","-t",str(total),"-c:v","libx264","-preset","ultrafast","-crf","21","-threads","2","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",raw],check=True)
+    subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",lst,"-i",ad["voice"],"-filter_complex",f"[0:v]ass={ass}[vout];[1:a]adelay=250|250,apad,aresample=48000[aout]","-map","[vout]","-map","[aout]","-t",str(total),"-c:v","libx264","-preset","ultrafast","-crf","26","-threads","2","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",raw],check=True)
     meas=subprocess.run(["ffmpeg","-i",raw,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr
     d=json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}',meas).group(0))
     final=os.path.join(B,ad["name"]+"-v3.mp4")
