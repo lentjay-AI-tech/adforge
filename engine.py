@@ -152,6 +152,10 @@ def render(v, out, image="", seconds=None):
       "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+ev+"\n")
     vf=[f"drawtext=fontfile={FONT}:text='{_esc(head)}':fontsize=92:fontcolor={acc}:x=(w-text_w)/2:y=240:line_spacing=14",
         f"ass={assf}",
+        f"drawbox=x=90:y=760:w=900:h=420:color={acc}@0.16:t=fill",
+        f"drawtext=fontfile={FONT}:text='{_esc(v['product'].upper())}':fontsize=72:fontcolor=white:x=(w-text_w)/2:y=880:line_spacing=12",
+        f"drawtext=fontfile={FONT}:text='FREE SCORE + FIX LIST':fontsize=54:fontcolor={acc}:x=(w-text_w)/2:y=1030",
+        f"drawbox=x=0:y=1860:w='1080*t/{dur}':h=18:color={acc}:t=fill",
         f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize=64:fontcolor=black:"
         f"box=1:boxcolor={acc}:boxborderw=28:x=(w-text_w)/2:y=1680"]
     base=f"color=c={bg}:s=540x960:r=24:d={dur}"
