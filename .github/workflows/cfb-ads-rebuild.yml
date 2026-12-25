@@ -1,0 +1,19 @@
+name: cfb-ads-rebuild
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q pillow
+      - run: cd rebuild-v2 && python3 build.py && ls -lh *v2.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cfb-ads-v2
+          path: |
+            rebuild-v2/*-v2.mp4
+            rebuild-v2/*-poster.jpg
+            rebuild-v2/manifest.json
+            rebuild-v2/*.ass
