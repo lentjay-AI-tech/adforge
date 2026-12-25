@@ -14,7 +14,7 @@ def wrap(d,t,f,mw):
 def bg(hue):
     src=Image.open(os.path.join(B,"bg-gta.jpg")).convert("RGB")
     sc=max(W/src.width,H/src.height); src=src.resize((int(src.width*sc),int(src.height*sc)))
-    x=(src.width-W)//2; im=src.crop((x,0,x+W,H)).filter(ImageFilter.GaussianBlur(2))
+    x=0; im=src.crop((x,0,x+W,H)).filter(ImageFilter.GaussianBlur(2))
     ov=Image.new("RGBA",(W,H),(8,6,36,120)); im=Image.alpha_composite(im.convert("RGBA"),ov).convert("RGB")
     d=ImageDraw.Draw(im,'RGBA')
     return im.convert('RGBA')
