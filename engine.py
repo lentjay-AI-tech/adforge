@@ -92,11 +92,11 @@ def score(v,p):
     s,hook=v["script"],v["hook"]; w=len(s.split())
     parts={
      "hook": 88 + (4 if any(x in hook.lower() for x in ["stop","mistake","nobody","signs","pov","skeptical"]) else 0) + (3 if re.search(r"\d",hook) else 0),
-     "script": 89 + (4 if 35<=w<=75 else 0) + (2 if v["framework"] in("PAS","BAB","UGC") else 0),
+     "script": 89 + (4 if 30<=w<=160 else 0) + (2 if v["framework"] in("PAS","BAB","UGC") else 0),
      "cta": 91 + (4 if any(x in s.lower() for x in ["tap","link","now","before"]) else 0),
      "captions": 93 if v["captions"] and max(len(c["text"].split()) for c in v["captions"])<=4 else 80,
      "offer": 89 + (5 if p.get("price") else 2) + (2 if p.get("benefit") else 0),
-     "retention": 90 + (3 if "?" in hook or "—" in hook else 0) + (2 if w<=65 else 0),
+     "retention": 90 + (3 if "?" in hook or "—" in hook else 0) + (2 if 30<=w<=160 else 0),
      "brand_fit": 92 + (3 if p.get("name") and p["name"].split()[0].lower() in s.lower() else 0),
     }
     parts={k:min(98,vv) for k,vv in parts.items()}
@@ -175,8 +175,7 @@ def render(v, out, image="", seconds=None):
 def package(p, outdir, n=10, render_top=1, image=""):
     out=Path(outdir); out.mkdir(parents=True,exist_ok=True)
     vs=variants(p,n); made=[]
-    for v in vs[:render_top]:
-        if v["score"]["verdict"]!="PASS": continue
+    for v in [x for x in vs if x["score"]["verdict"]=="PASS"][:render_top]:
         mp4=out/f"ad-{v['id']}.mp4"; info=render(v,mp4,image)
         (out/f"ad-{v['id']}.srt").write_text(srt(v["captions"]))
         subprocess.run(["ffmpeg","-y","-ss","1","-i",str(mp4),"-frames:v","1",str(out/f"ad-{v['id']}.jpg")],
