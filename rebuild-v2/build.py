@@ -12,26 +12,12 @@ def wrap(d,t,f,mw):
     if cur:lines.append(cur)
     return lines
 def bg(hue):
-    im=Image.new("RGB",(W,H)); d=ImageDraw.Draw(im,'RGBA')
-    stops=[(16,8,48),(88,20,110),(214,64,120),(255,140,66)] if hue==0 else [(6,20,54),(20,60,130),(0,160,190),(255,190,80)] if hue==1 else [(30,6,54),(120,20,90),(230,80,60),(255,180,70)]
-    for y in range(H):
-        p=y/H*3; i=min(2,int(p)); f=p-i
-        c=tuple(int(stops[i][k]+(stops[i+1][k]-stops[i][k])*f) for k in range(3))
-        d.line([(0,y),(W,y)],fill=c)
-    # sun + glow
-    glow=Image.new("RGBA",(W,H),(0,0,0,0)); gd=ImageDraw.Draw(glow)
-    gd.ellipse([W//2-330,520,W//2+330,1180],fill=(255,210,90,90)); im=Image.alpha_composite(im.convert("RGBA"),glow.filter(ImageFilter.GaussianBlur(80))); d=ImageDraw.Draw(im,'RGBA')
-    d.ellipse([W//2-250,600,W//2+250,1100],fill=(255,196,64,235))
-    for i in range(7): d.rectangle([0,880+i*42,W,892+i*42],fill=(90,20,90,120))
-    # skyline / storefronts
-    hs=[300,430,260,520,350,460,290,410]
-    for i,h in enumerate(hs):
-        x=i*140-20; d.rectangle([x,1500-h,x+125,1500],fill=(10,10,38,235))
-        for r in range(6):
-            for c in range(3):
-                if (i+r+c)%3: d.rectangle([x+18+c*36,1520-h+r*58,x+40+c*36,1546-h+r*58],fill=(255,220,120,220))
-    d.rectangle([0,1480,W,H],fill=(8,8,32,255))
-    return im
+    src=Image.open(os.path.join(B,"bg-gta.jpg")).convert("RGB")
+    sc=max(W/src.width,H/src.height); src=src.resize((int(src.width*sc),int(src.height*sc)))
+    x=(src.width-W)//2; im=src.crop((x,0,x+W,H)).filter(ImageFilter.GaussianBlur(2))
+    ov=Image.new("RGBA",(W,H),(8,6,36,120)); im=Image.alpha_composite(im.convert("RGBA"),ov).convert("RGB")
+    d=ImageDraw.Draw(im,'RGBA')
+    return im.convert('RGBA')
 def card(d,mode,accent):
     d.rounded_rectangle([110,1010,970,1460],42,fill=(10,14,42,238),outline=accent,width=6)
     d.text((150,1045),"CLOSED FOR BUSINESS",font=font(44),fill=(255,255,255)); d.text((150,1105),"SCORECARD",font=font(64),fill=accent)
@@ -107,7 +93,7 @@ for ad in ADS:
     meas=subprocess.run(["ffmpeg","-i",out,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr
     m=_r.search(r'\{[^{}]*"input_i"[^{}]*\}',meas); d=json.loads(m.group(0))
     final=os.path.join(B,ad["name"]+"-v2.mp4")
-    subprocess.run(["ffmpeg","-y","-v","error","-i",out,"-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true,alimiter=limit=0.84:level=false","-c:a","aac","-b:a","192k",final],check=True)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",out,"-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true,alimiter=limit=0.70:level=false,volume="+str({'ad1-stop-scrolling':2.2,'ad2-skeptical':1.7,'ad3-three-signs':0.6}[ad['name']])+"dB","-c:a","aac","-b:a","192k",final],check=True)
     out=final
     # poster
     subprocess.run(["ffmpeg","-y","-v","error","-ss","1","-i",out,"-frames:v","1",os.path.join(B,ad["name"]+"-poster.jpg")],check=True)
