@@ -17,7 +17,9 @@ ADS=[
 ]
 def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]))
 def cover(path):
-    im=Image.open(path).convert("RGB"); s=max(W/im.width,H/im.height)
+    im=Image.open(path).convert("RGB")
+    if "bg1" in path or "bg3" in path: im=im.crop((0,0,im.width,int(im.height*0.60)))
+    s=max(W/im.width,H/im.height)
     im=im.resize((int(im.width*s),int(im.height*s)))
     x=(im.width-W)//2; y=int((im.height-H)*0.35)
     im=im.crop((x,y,x+W,y+H))
