@@ -107,7 +107,7 @@ for ad in ADS:
     meas=subprocess.run(["ffmpeg","-i",out,"-af","loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],capture_output=True,text=True).stderr
     m=_r.search(r'\{[^{}]*"input_i"[^{}]*\}',meas); d=json.loads(m.group(0))
     final=os.path.join(B,ad["name"]+"-v2.mp4")
-    subprocess.run(["ffmpeg","-y","-v","error","-i",out,"-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true,alimiter=limit=0.65:level=false","-c:a","aac","-b:a","192k",final],check=True)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",out,"-c:v","copy","-af",f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true,alimiter=limit=0.65:level=false,volume=2.5dB","-c:a","aac","-b:a","192k",final],check=True)
     out=final
     # poster
     subprocess.run(["ffmpeg","-y","-v","error","-ss","1","-i",out,"-frames:v","1",os.path.join(B,ad["name"]+"-poster.jpg")],check=True)
