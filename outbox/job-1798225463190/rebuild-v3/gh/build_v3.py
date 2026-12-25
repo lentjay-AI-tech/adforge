@@ -39,8 +39,8 @@ def scene(ad,idx):
     # owner default avatar (Becky/Rebecca relay set 2026-12-25: natural arms/body)
     avp=os.path.join(B,"gh","avatar-default.webp")
     if os.path.exists(avp):
-        av=Image.open(avp).convert("RGB"); av=av.crop((int(av.width*0.18),0,int(av.width*0.92),int(av.height*0.72)))
-        av=av.resize((430,int(430*av.height/av.width)))
+        av=Image.open(avp).convert("RGB"); av=av.crop((int(av.width*0.30),int(av.height*0.30),int(av.width*0.78),int(av.height*0.52)))
+        av=av.resize((430,430))
         mask=Image.new("L",av.size,0); md=ImageDraw.Draw(mask); md.rounded_rectangle([0,0,av.width,av.height],36,fill=255)
         im.paste(av,(620,600),mask)
         d=ImageDraw.Draw(im,'RGBA'); d.rounded_rectangle([620,600,1050,600+av.height],36,outline=acc,width=6)
