@@ -24,6 +24,7 @@ avatar/UGC footage from the main pipeline is attached per job; scripts/captions/
 are final. Meta campaign launch stays draft until META_ACCESS_TOKEN + owner spend go.
 
 ## Render route (prevention, 2026-12-24)
+always check the default 90 gate pipeline system on GitHub before every run from idea and analytics in the notebooklm system brain, thumbnails, video source references front l found for the script team to choose from while writing the script 90 gate, all the way thru to the studio uploads sheet the final 90 gate clearance.
 Local tick renders get SIGTERMed by the box heavy-lock watchdog (raw ffmpeg
 outside lock, 5s poll) — job requeues forever. Auto-fix: dispatch the GitHub
 workflow (`gh workflow run adforge.yml -f product=cfb|sovereign|newark`),
