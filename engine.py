@@ -235,10 +235,14 @@ def synth_voice(v,out):
         t_cursor+=dur; segs.append(seg)
     lst=wav.parent/f".{Path(out).stem}.concat.txt"
     lst.write_text("".join(f"file '{x.name}'\n" for x in segs))
+    joined=wav.parent/f".{Path(out).stem}.joined.wav"
     r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-f","concat","-safe","0",
-                      "-i",str(lst),"-af","loudnorm=I=-14:TP=-1.5:LRA=11",
-                      "-codec:a","libmp3lame","-b:a","160k",str(wav)],
+                      "-i",str(lst),"-ar","48000","-ac","1",str(joined)],
                      capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    if r.returncode or not joined.exists():
+        raise RuntimeError(f"AUDIO GATE SEND_BACK voice join failed rc={r.returncode} {r.stderr[-300:]}")
+    r=_loudnorm2(joined,wav)  # two-pass: single-pass undershoots -14 LUFS
+    joined.unlink(missing_ok=True)
     for x in segs: x.unlink(missing_ok=True)
     lst.unlink(missing_ok=True)
     if r.returncode or not wav.exists() or _dur(wav)<3 or _mean_db(wav)<-40:
@@ -247,6 +251,32 @@ def synth_voice(v,out):
         "avatar":v.get("avatar"),"edge_tts_used":False,"generic":False,
         "sfx_between_speech_count":0,"phrases":evidence}
     return wav
+
+def _loudnorm2(src,dst):
+    """Two-pass loudnorm to -14 LUFS (measured, linear when possible)."""
+    m=subprocess.run(["ffmpeg","-nostdin","-i",str(src),"-af",
+        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],
+        capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    g=lambda k:(re.search(rf'"{k}"\s*:\s*"(-?[\d.]+)"',m.stderr) or [None,"0"])[1]
+    af=(f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={g('input_i')}:"
+        f"measured_TP={g('input_tp')}:measured_LRA={g('input_lra')}:"
+        f"measured_thresh={g('input_thresh')}:offset={g('target_offset')}:linear=true")
+    r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(src),
+        "-af",af,"-ar","48000","-codec:a","libmp3lame","-b:a","160k",str(dst)],
+        capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    # Loudnorm alone undershoots on dynamic voice (peaks block linear
+    # gain): trim to exactly -14 with gain + true-peak limiter, re-measure.
+    for _ in range(2):
+        if r.returncode: break
+        cur=_lufs(dst)
+        if cur is None or -14.4<=cur<=-13.6: break
+        gain=-13.8-cur; tmp=Path(str(dst)+".trim.mp3")
+        r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(dst),
+            "-af",f"volume={gain:.2f}dB,alimiter=limit=0.841:level=false",
+            "-ar","48000","-codec:a","libmp3lame","-b:a","160k",str(tmp)],
+            capture_output=True,text=True,stdin=subprocess.DEVNULL)
+        if r.returncode==0 and tmp.exists(): tmp.replace(dst)
+    return r
 
 def _lufs(f):
     r=subprocess.run(["ffmpeg","-nostdin","-i",str(f),"-af",
@@ -308,7 +338,7 @@ def render(v, out, image="", seconds=None):
     else: fc=["-vf",chain]
     # NO beat bed / SFX between words ever (owner 2026-12-27): voice only,
     # humanized gaps carry the rhythm. -14 LUFS.
-    fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
+    fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]aresample=48000[a]"]
     cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),
          *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","veryfast","-crf","28","-maxrate","2500k","-bufsize","5000k","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
          "-movflags","+faststart",str(out)]
