@@ -41,7 +41,7 @@ jobs:
       - name: "Stage newest job only (prevention - whole-outbox artifact hit 69MB)"
         run: |
           mkdir -p artifact-out/outbox artifact-out/queue
-          JOB=$(ls -td outbox/job-* | head -1); echo "newest $JOB"
+          JOB=$(ls -td outbox/job-*/ | head -1); JOB=${JOB%/}; echo "newest $JOB"
           cp -r "$JOB" artifact-out/outbox/
           cp outbox/$(basename $JOB)-*.json artifact-out/outbox/ 2>/dev/null || true
           cp queue/*.json artifact-out/queue/ 2>/dev/null || true
