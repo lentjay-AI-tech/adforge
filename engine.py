@@ -194,9 +194,9 @@ def render(v, out, image="", seconds=None):
         chain=f"[1:v]scale=760:-1[im];[0:v][im]overlay=(W-w)/2:620[bg];[bg]"+chain
         fc=["-filter_complex",chain]
     else: fc=["-vf",chain]
-    score=(f"aevalsrc=0.045*sin(2*PI*(440+110*mod(floor(t*4),4))*t)"
+    score=(f"aevalsrc='0.045*sin(2*PI*(440+110*mod(floor(t*4),4))*t)"
            f"+0.05*sin(2*PI*55*t)*exp(-6*mod(t,0.5))"
-           f"+0.025*sin(2*PI*660*t)*(0.5+0.5*sin(2*PI*2*t)):s=48000:d={dur}")
+           f"+0.025*sin(2*PI*660*t)*(0.5+0.5*sin(2*PI*2*t))':s=48000:d={dur}")
     fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]volume=1.0[vo];[2:a]lowpass=f=900,volume=0.30[sc];[vo][sc]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
     cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),"-f","lavfi","-i",score,
          *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
