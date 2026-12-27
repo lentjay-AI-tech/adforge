@@ -119,10 +119,16 @@ def watchdog(max_age_min=30):
     return {"ok":age<=max_age_min,"age_min":round(age,1)}
 
 if __name__=="__main__":
-    if len(sys.argv)>1 and sys.argv[1]=="watchdog": print(json.dumps(watchdog()))
+    # Prevention gate (2026-12-27): --help/unknown args must never tick
+    # (previously any unrecognized arg fell through to tick()).
+    if len(sys.argv)>1 and sys.argv[1] in ("-h","--help","help"):
+        print("usage: automation.py [tick|watchdog|enqueue-next [cfb|sovereign|newark]|loop]")
+    elif len(sys.argv)>1 and sys.argv[1]=="watchdog": print(json.dumps(watchdog()))
     elif len(sys.argv)>1 and sys.argv[1]=="enqueue-next":
         print(json.dumps(enqueue_next(sys.argv[2] if len(sys.argv)>2 else None)))
     elif len(sys.argv)>1 and sys.argv[1]=="loop":
         while True:
             print(tick(),flush=True); time.sleep(60)
-    else: print(json.dumps(tick()))
+    elif len(sys.argv)==1 or sys.argv[1]=="tick": print(json.dumps(tick()))
+    else:
+        print(f"unknown command: {sys.argv[1]}",file=sys.stderr); sys.exit(2)
