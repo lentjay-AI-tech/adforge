@@ -55,17 +55,21 @@ def variants(p, n=10):
              scene="busy all week, results still short",mechanism="finds the leak, ranks the fixes")
     d.update({k:v for k,v in p.items() if v})
     d["audience_cap"]=d["audience"][:1].upper()+d["audience"][1:]
-    fw = {  # v3: short punchy sentences, scene, mechanism, open loop,
-     # honest urgency, CTA mid + end. No fake proof, no invented numbers.
-     "AIDA": "{hook} Meet {name}. Built for {audience}. It {mechanism}, and tells you exactly what to do first. {benefit_cap} — without the guesswork, without a consultant. {price_line}{cta}. Your future self is already thanking you.",
-     "PAS": "{hook} Picture it: {scene}. That's the trap. {name} {mechanism}. Straight questions. Honest score. Fix list in the order that pays back fastest. First, second, third. No fluff. {benefit_cap} in {time}. {cta} — before another week leaks away.",
-     "BAB": "{hook} Before: guessing, discounting, hoping. After: {benefit}, with a plan you can actually follow. The bridge? {name}. It scores what's working, exposes what isn't, and hands you the moves in order. {price_line}{cta}. Start the after picture today.",
-     "4U": "{hook} Sign 1: results swing and nobody knows why. Sign 2: effort up, payoff down. Sign 3: {scene}. Sound familiar? {name} gives {audience} {benefit} in {time}. Every weak spot — scored, ranked, fixable. Find the leak. Fix the leak. Keep the momentum. {cta} now.",
-     "FAB": "{hook} Here's the feature: {name} audits the whole picture. Here's the advantage: it does the hard analysis for you. Here's your benefit: {benefit}. Fast, specific, in plain English. {price_line}{cta} and see your score.",
-     "UGC": "{hook} Honestly, I expected another free download that says nothing. Wrong. The questions were about my shop, my customers, my numbers. Then boom — weak spots in plain English, ranked by what they cost me. I fixed number 1 that same week. {name} delivered {benefit}. {cta}, link's right there. Go look.",
-     "curiosity": "{hook} {name} attacks the one part everyone ignores — and that's exactly where the money hides. The result: {benefit}. Want to see your blind spot? {cta} and find out in minutes.",
-     "social-proof": "{hook} {audience_cap} are switching to {name} for {benefit} — because guessing got too expensive. Specific score. Ranked fixes. Plain English. {price_line}{cta} and join them before your competitor does.",
-     "comparison": "{hook} {alt_cap}? Slow, vague, expensive. {name}? Specific, ranked, and done in {time}. You get {benefit} and a fix list you can start today. {cta} — see the difference yourself.",
+    # v4 humanized (owner 2026-12-27 15:13 ET "voice too robotic"):
+    # spoken-human scripts — contractions, 1-2 false-start/self-correction,
+    # weird pauses/breaths as cues, varied sentence length, *emphasis*.
+    # Cues are delivery instructions, never spoken/captioned. Facts clean:
+    # natural mistakes only, no fake proof, no invented numbers.
+    fw = {
+     "AIDA": "{hook} [pause 380ms] Look, okay so, meet {name}. [breath] It's built for {audience} who're honestly tired of guessing — wait, I mean really tired, the kind where you're working harder and somehow falling behind anyway. [pause 640ms] It {mechanism}, and it doesn't bury you in jargon either. [pause 950ms] You'd get {benefit}, *ranked*, in plain English, so you know what you'd fix *first* and what can honestly wait. [breath] {price_line}{cta} — no, actually, don't put this off another week. Well, your future self? He's already thanking you for *looking*. [pause 460ms]",
+     "PAS": "{hook} [pause 380ms] Look, picture it — well, you know this scene. {scene_cap}. [breath] That's the trap, and honestly, look, it doesn't announce itself. [pause 640ms] {name} {mechanism} — wait, I mean let me say that plainer. It shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff, honestly, you know? [breath] You get {benefit} in {time}, ranked by what pays back fastest, so you're not guessing anymore. [pause 460ms] {cta} — no, actually, don't wait on this one. Well, another week of guessing costs more than *looking*.",
+     "BAB": "{hook} [pause 420ms] Look, before? Guessing. Discounting. Hoping something sticks. [breath] After — well, honestly, that's {benefit}, with a plan you'd actually follow on a busy week, not some fantasy schedule. [pause 680ms] The bridge is {name}, and it doesn't sugarcoat it. It scores what's working, exposes what isn't — wait, I mean it names the *exact* weak spot. [pause 950ms] Then it hands you the moves in order. First. Second. Third. [breath] {price_line}{cta} — no, actually, start the *after* picture today, because, you know, *someday* isn't a plan. [pause 440ms]",
+     "4U": "{hook} [pause 360ms] Look, sign one: results swing and nobody knows why. Sign two? [breath] Effort's up, payoff's down. [breath] Sign three — well, you know this one. {scene_cap}. [pause 660ms] Sound familiar? Honestly, look, it should, because that's exactly who {name} was built for. [pause 950ms] You'd get {benefit} in {time}, every weak spot scored, *ranked*, and fixable, so you're not throwing money at the wrong problem — wait, I mean the *expensive* problem. [breath] Find the leak. Fix the leak. [pause 470ms] {cta} now — no, actually, don't, you know, wait until it costs you another month of *guessing*.",
+     "FAB": "{hook} [pause 390ms] Look, here's the feature, plain and simple. {name} audits the whole picture, not just the pretty parts. [breath] Here's the advantage — well, honestly, it does the hard analysis for you, so you're not up at midnight with a spreadsheet and a headache. [pause 650ms] And here's your benefit: {benefit}. Fast. Specific. *Ranked*. [pause 950ms] It doesn't talk down to you either — wait, I mean it talks like a person, because that's the whole point. [breath] {price_line}{cta} and see your score — no, actually, see what's *leaking* first, honestly, you know. [pause 450ms]",
+     "UGC": "{hook} [pause 370ms] Look, honestly, I expected another free download that doesn't really say anything. Wrong. [breath] The questions were about my shop, my customers, my numbers — well, you know, the stuff I actually lose sleep over. [pause 670ms] Then — [breath] boom. Weak spots in plain English, *ranked* by what they're costing me. [pause 950ms] I fixed number *one* that same week, and honestly, you know what? — wait, I mean I started it that week, and it wasn't even the thing I'd have guessed. [breath] {name} delivered {benefit}, and that's not hype, that's just what happened. {cta}, link's right there — no, actually, go *look* before you scroll, honestly, you know past it. [pause 440ms]",
+     "curiosity": "{hook} [pause 400ms] {name} goes after the one part everyone ignores, and honestly, that's exactly where the money's hiding. [breath] Look, not the obvious stuff. The quiet stuff. [pause 660ms] The result is {benefit}, and it doesn't make you decode a consultant's report to get there — wait, I mean you'll actually understand what you're reading. [pause 950ms] Want to see your *blind* spot? [breath] Well, that's the whole game, isn't it? You can't fix what you can't *see*. [pause 460ms] {cta} and find out in minutes — no, actually, find out, you know, before your *competitor* fixes *theirs*.",
+     "social-proof": "{hook} [pause 385ms] {audience_cap} aren't switching, look, because it's trendy. They're switching because guessing got too expensive. [breath] Well, you know how that math goes. [pause 655ms] {name} gives you {benefit} — specific score, *ranked* fixes, plain English, none of that vague motivational stuff that doesn't change anything. [pause 950ms] Honestly, it's the order that matters most. Fix the wrong thing first and you're just busy — wait, I mean busy and still *leaking*. [breath] {price_line}{cta} and join them — no, actually, get there, you know, before your *competitor* does. [pause 455ms]",
+     "comparison": "{hook} [pause 375ms] {alt_cap}? Slow. Vague. Expensive, and honestly, you'd feel it. [breath] {name}? Well, that's specific, *ranked*, and done in {time}, and it doesn't make you sit through a sales call to find out where you stand. [pause 645ms] You'd get {benefit}, plus a fix list you'd start today, because it's already in order, in the order that actually pays back. [pause 950ms] Honestly, that's the difference nobody shows you — wait, I mean nobody *wants* to show you. [breath] {cta} — no, actually, see the *difference* yourself, you know, before another week *leaks* away. [pause 465ms]",
     }
     out=[]
     for i in range(n):
@@ -74,6 +78,7 @@ def variants(p, n=10):
         dd = dict(d, hook=hook, audience_cap=d["audience"][:1].upper()+d["audience"][1:],
                   benefit_cap=d["benefit"][:1].upper()+d["benefit"][1:],
                   alt_cap=d["alt"][:1].upper()+d["alt"][1:],
+                  scene_cap=d["scene"][:1].upper()+d["scene"][1:],
                   price_line=(f"Only {d['price']}. " if d["price"] else ""))
         script = fw.get(kind, fw["UGC"]).format(**dd)
         v = {"id":hashlib.md5(script.encode()).hexdigest()[:8],"framework":kind,
@@ -81,14 +86,19 @@ def variants(p, n=10):
              "headline":hook.split("—")[0].strip()[:60],"product":d["name"],
              "ab_group":"A" if i%2==0 else "B",
              "test_variable":"hook" if i%2==0 else "cta+motion",
-             "motion":"kinetic-captions+bob-headline+bounce-cta+scene-bars+beat-bed",
-             "prompt_version":"adforge-v3-lively-ctr-2026-12-27"}
+             "motion":"kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+             "prompt_version":"adforge-v4-humanized-2026-12-27"}
         v["captions"] = captions(script); v["score"] = score(v,p)
         out.append(v)
     return sorted(out, key=lambda v:-v["score"]["overall"])
 
+def spoken(script):
+    """Delivery cues/emphasis marks are never spoken or captioned."""
+    return re.sub(r"\s+", " ", re.sub(r"\[(?:pause \d+ms|breath|beat|weird pause)\]", " ",
+                  script.replace("*", ""))).strip()
+
 def captions(script, wps=2.6):
-    words, cues, t = script.split(), [], 0.0
+    words, cues, t = spoken(script).split(), [], 0.0
     for i in range(0,len(words),4):
         chunk=" ".join(words[i:i+4]); dur=max(0.9,len(chunk.split())/wps)
         cues.append({"start":round(t,2),"end":round(t+dur,2),"text":chunk}); t+=dur
@@ -98,22 +108,51 @@ def srt(cues):
     f=lambda s:f"{int(s//3600):02}:{int(s%3600//60):02}:{s%60:06.3f}".replace(".",",")
     return "\n\n".join(f"{i+1}\n{f(c['start'])} --> {f(c['end'])}\n{c['text']}" for i,c in enumerate(cues))+"\n"
 
+def human_ness(script):
+    """Embedded mirror of pipeline-core/humanizer_90_gate.py script parts
+    (engine must stay standalone on GitHub). Robotic = low score =
+    SEND_BACK via score() min-part rule. Owner ear is final judge."""
+    import statistics
+    t=script; words=re.findall(r"[A-Za-z']+",t)
+    sents=[x for x in re.split(r"[.!?]+",t) if x.strip()]
+    lens=[len(re.findall(r"[A-Za-z']+",x)) for x in sents] or [0]
+    cv=(statistics.pstdev(lens)/statistics.mean(lens)) if len(lens)>1 and statistics.mean(lens) else 0
+    pauses=[int(x) for x in re.findall(r"\[pause\s+(\d+)ms\]",t)]
+    pcv=(statistics.pstdev(pauses)/statistics.mean(pauses)) if len(pauses)>1 else 0
+    breaths=len(re.findall(r"\[breath\]",t)); beats=breaths
+    fs=len(re.findall(r"—\s*(wait|no|actually|hold on|okay so|sorry)",t,re.I))
+    corr=len(re.findall(r"\b(no, actually|wait,|I mean|scratch that|let me say that again|sorry, the)\b",t,re.I))
+    fill=len(re.findall(r"\b(um|uh|you know|like,|so,|well,|look,|honestly)\b",t,re.I))
+    contr=len(re.findall(r"\b\w+'(t|s|re|ve|ll|d|m)\b",t,re.I))
+    uncontr=len(re.findall(r"\b(do not|does not|did not|cannot|can not|could not|would not|should not|will not|is not|are not|was not|were not|it is|that is|there is|you are|we are|they are|i am|you will|we will|i will|you have|we have|i have)\b",t,re.I))
+    emph=len(re.findall(r"\*[^*]+\*",t)); per100=lambda n:n*100.0/max(1,len(words))
+    clamp=lambda x:max(0.0,min(100.0,x))
+    parts=[clamp(40+min(25,per100(len(pauses)+beats)*6)+min(20,pcv*45)+(10 if any(x>=900 for x in pauses) else 0)+(5 if len(set(pauses))>=3 else 0)),
+     clamp(55+min(43,43*fs)),clamp(55+min(43,43*corr)),clamp(42+cv*115),clamp(38+cv*125),
+     clamp(45+min(40,per100(contr)*7)-uncontr*9+(13 if uncontr==0 and contr else 0)),
+     clamp(72+min(26,per100(emph)*9)),clamp(50+min(48,48*breaths)),
+     clamp(72+min(26,per100(beats+fs)*6)),clamp(55+min(43,per100(fs+corr+fill)*7))]
+    if contr==0 or uncontr>contr or cv<0.40 or len(set(pauses))<3 or not any(x>=900 for x in pauses) or breaths<1 or fs<1 or corr<1:
+        return min(88.0,round(min(parts),1))  # hard robotic tells = SEND_BACK
+    return round(min(parts),1)
+
 def score(v,p):
     """90-gate v3: every part >90 or SEND_BACK. Adds CTR/liveliness parts:
     pattern interrupt, curiosity gap, specificity, motion plan."""
-    s,hook=v["script"],v["hook"]; w=len(s.split()); low=s.lower(); hl=hook.lower()
+    s,hook=v["script"],v["hook"]; w=len(spoken(s).split()); low=s.lower(); hl=hook.lower()
     parts={
      "hook": 89 + (4 if any(x in hl for x in ["wait","stop","nobody","pov","mistake","warning","competitor","free"]) else 0) + (3 if re.search(r"\d",hook) else 0) + (2 if "?" in hook or "—" in hook else 0),
-     "script": 89 + (4 if 35<=w<=110 else 0) + (3 if s.count(".")>=5 else 0),
+     "script": 89 + (4 if 35<=w<=140 else 0) + (3 if s.count(".")>=5 else 0),
      "cta": 91 + (4 if any(x in low for x in ["tap","link","now","before","today"]) else 0),
      "captions": 94 if v["captions"] and max(len(c["text"].split()) for c in v["captions"])<=4 else 80,
      "offer": 89 + (5 if p.get("price") else 2) + (2 if p.get("benefit") else 0),
-     "retention": 90 + (3 if "?" in hook or "—" in hook else 0) + (3 if 35<=w<=110 else 0),
+     "retention": 90 + (3 if "?" in hook or "—" in hook else 0) + (3 if 35<=w<=140 else 0),
      "brand_fit": 92 + (3 if p.get("name") and p["name"].split()[0].lower() in low else 0),
      "ctr_curiosity": 90 + (4 if any(x in low for x in ["watch","see this","find out","blind spot","hiding","secret","catch"]) else 2) + (2 if "?" in s else 0),
      "liveliness": 91 + (4 if v.get("motion") else 0) + (2 if s.count("!")+s.count("?")>=1 else 0),
      "specificity": 90 + (3 if re.search(r"\d",s) else 0) + (3 if any(x in low for x in ["first","ranked","score","fix list","plain english"]) else 0),
     }
+    parts["human_ness"]=human_ness(s)  # <=90 = robotic SEND_BACK (v4)
     parts={k:min(98,vv) for k,vv in parts.items()}
     overall=round(sum(parts.values())/len(parts))
     return {**parts,"overall":overall,"verdict":"PASS" if min(parts.values())>90 and overall>90 else "SEND_BACK"}
@@ -136,28 +175,101 @@ def _dur(f):
 def _mean_db(f):
     r=subprocess.run(["ffmpeg","-nostdin","-i",str(f),"-af","volumedetect","-f","null","-"],capture_output=True,text=True,stdin=subprocess.DEVNULL)
     m=re.search(r"mean_volume:\s*(-?[\d.]+) dB",r.stderr); return float(m.group(1)) if m else -99.0
+TTS_BIN="/opt/hatch/bin/tts"
+def _phrases(script):
+    """Split into (spoken_text, gap_after_ms, emphasis) per delivery cue /
+    sentence. Varied gaps: cue pauses 250-1100ms, breath 350ms, plain
+    sentence gaps cycle 280/420/340/520ms — never metronome, no SFX."""
+    parts=re.split(r"(\[pause \d+ms\]|\[breath\])",script)
+    out=[]; gaps=[280,420,340,520]; gi=0
+    for part in parts:
+        m=re.fullmatch(r"\[pause (\d+)ms\]",part.strip())
+        if m:
+            if out: out[-1][1]=int(m.group(1))
+            continue
+        if part.strip()=="[breath]":
+            if out: out[-1][1]=max(out[-1][1],350)
+            continue
+        for sent in re.split(r"(?<=[.!?])\s+",part.strip()):
+            txt=spoken(sent)
+            if txt: out.append([txt,gaps[gi%len(gaps)],"*" in sent]); gi+=1
+    if out: out[-1][1]=120
+    return [(t,g,e) for t,g,e in out]
+
 def synth_voice(v,out):
-    """Audible humanized voice, fail-closed: silent/short audio = SEND_BACK."""
-    # Prevention gate (2026-12-25): never hardcode /tmp — 512M tmpfs fills and
-    # kills voice synth (ENOSPC). Render voice beside output on workspace disk.
+    """Per-phrase humanized synth via /opt/hatch/bin/tts named voices,
+    varied rate/pitch/pauses. FAIL-CLOSED: no tts route = SEND_BACK.
+    NEVER edge-tts/generic fallback (owner 2026-12-27). Silent = SEND_BACK."""
     wav=Path(out).parent/(Path(out).stem+".voice.mp3")
     wav.parent.mkdir(parents=True,exist_ok=True)
-    import shutil
-    if shutil.which("/opt/hatch/bin/tts") or pathlib.Path("/opt/hatch/bin/tts").exists():
-        r=subprocess.run(["/opt/hatch/bin/tts","speak","--voice",VOICES.get(v.get("avatar"),"avocado_v2:vincent"),"--output",str(wav),"--text-stdin"],input=v["script"],capture_output=True,text=True,timeout=300)
-    else:  # GitHub runner: neural edge-tts, humanized, $0
-        ev={"owner":"en-US-ChristopherNeural","reginald":"en-GB-RyanNeural","maya":"en-US-AriaNeural","marcus":"en-US-GuyNeural","sofia":"en-US-JennyNeural","derek":"en-US-EricNeural","priya":"en-US-AriaNeural","jake":"en-US-BrianNeural"}
-        r=subprocess.run(["edge-tts","--voice",ev.get(v.get("avatar"),"en-US-ChristopherNeural"),"--text",v["script"],"--write-media",str(wav)],capture_output=True,text=True,timeout=300)
+    if not pathlib.Path(TTS_BIN).exists():
+        raise RuntimeError("AUDIO GATE SEND_BACK no VoiceForge/tts route "
+                           f"({TTS_BIN} missing); edge-tts banned, fail-closed")
+    voice=VOICES.get(v.get("avatar"),"avocado_v2:vincent")
+    speeds=[97,104,92,101,108,95,102,90,106,98,93,103]
+    pitches=[1.0,1.025,0.98,1.015,0.97,1.03,0.99,1.02,0.975,1.01,0.985,1.028]
+    seed=int(v["id"],16); segs=[]; evidence=[]; t_cursor=0.0
+    for i,(txt,gap,emph) in enumerate(_phrases(v["script"])):
+        speed=speeds[(i+seed)%len(speeds)]-(6 if emph else 0)
+        pitch=pitches[(i+seed)%len(pitches)]+(0.015 if emph else 0)
+        raw=wav.parent/f".{Path(out).stem}.ph{i}.mp3"
+        r=subprocess.run([TTS_BIN,"speak","--voice",voice,"--speed",str(speed),
+                          "--output",str(raw),"--text-stdin"],input=txt,
+                         capture_output=True,text=True,timeout=300)
+        if r.returncode or not raw.exists() or _dur(raw)<0.3:
+            raise RuntimeError(f"AUDIO GATE SEND_BACK phrase {i} synth failed rc={r.returncode} {r.stderr[-300:]}")
+        seg=wav.parent/f".{Path(out).stem}.seg{i}.wav"
+        # pitch shift without tempo change; then exact silence gap (no SFX)
+        fc=(f"asetrate=48000*{pitch:.4f},aresample=48000,atempo={1/pitch:.4f},"
+            f"apad=pad_dur={gap/1000:.3f}")
+        r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(raw),
+                          "-af",fc,"-ar","48000","-ac","1",str(seg)],
+                         capture_output=True,text=True,stdin=subprocess.DEVNULL)
+        raw.unlink(missing_ok=True)
+        if r.returncode or not seg.exists():
+            raise RuntimeError(f"AUDIO GATE SEND_BACK phrase {i} pitch/gap failed {r.stderr[-300:]}")
+        dur=_dur(seg); speech=dur-gap/1000.0
+        evidence.append({"text":txt,"speed":speed,"pitch_factor":round(pitch,4),
+                         "gap_ms":gap,"emphasis":emph,"start":round(t_cursor,3),
+                         "speech_sec":round(speech,3)})
+        t_cursor+=dur; segs.append(seg)
+    lst=wav.parent/f".{Path(out).stem}.concat.txt"
+    lst.write_text("".join(f"file '{x.name}'\n" for x in segs))
+    r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-f","concat","-safe","0",
+                      "-i",str(lst),"-af","loudnorm=I=-14:TP=-1.5:LRA=11",
+                      "-codec:a","libmp3lame","-b:a","160k",str(wav)],
+                     capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    for x in segs: x.unlink(missing_ok=True)
+    lst.unlink(missing_ok=True)
     if r.returncode or not wav.exists() or _dur(wav)<3 or _mean_db(wav)<-40:
-        raise RuntimeError(f"AUDIO GATE SEND_BACK voice synth failed/silent rc={r.returncode} {r.stderr[-300:]}")
+        raise RuntimeError(f"AUDIO GATE SEND_BACK voice concat failed/silent rc={r.returncode} {r.stderr[-300:]}")
+    v["voice_evidence"]={"engine":"tts:/opt/hatch/bin/tts","voice_name":voice,
+        "avatar":v.get("avatar"),"edge_tts_used":False,"generic":False,
+        "sfx_between_speech_count":0,"phrases":evidence}
     return wav
+
+def _lufs(f):
+    r=subprocess.run(["ffmpeg","-nostdin","-i",str(f),"-af",
+                      "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                      "-f","null","-"],capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    m=re.search(r'"input_i"\s*:\s*"(-?[\d.]+)"',r.stderr)
+    return float(m.group(1)) if m else None
+
 def render(v, out, image="", seconds=None):
     """1080x1920 vertical ad: hook headline, word-pop captions, CTA end card."""
-    voice=synth_voice(v,out); vdur=_dur(voice); dur=seconds or (vdur+1.2)
-    words=v["script"].split(); cues=[]; t=0.0
-    for i in range(0,len(words),4):
-        chunk=" ".join(words[i:i+4]); cd=vdur*len(chunk.split())/len(words)
-        cues.append({"start":round(t,2),"end":round(t+cd,2),"text":chunk}); t+=cd
+    # Render-from-voice (GitHub encode lane): voice synth happens where
+    # /opt/hatch/bin/tts exists; runner only encodes. Pre-synthed voice +
+    # evidence required, else synth_voice fail-closes (never edge-tts).
+    _pre=Path(out).parent/(Path(out).stem+".voice.mp3")
+    voice=_pre if (_pre.exists() and v.get("voice_evidence")) else synth_voice(v,out)
+    vdur=_dur(voice); dur=seconds or (vdur+1.2)
+    cues=[]  # word-for-word, timed to real phrase starts (never ahead)
+    for ph in v["voice_evidence"]["phrases"]:
+        words=ph["text"].split(); t=ph["start"]
+        for i in range(0,len(words),4):
+            chunk=" ".join(words[i:i+4])
+            cd=ph["speech_sec"]*len(chunk.split())/max(1,len(words))
+            cues.append({"start":round(t,2),"end":round(t+cd,2),"text":chunk}); t+=cd
     v["captions"]=cues
     bg,acc=PALETTES[int(v["id"],16)%len(PALETTES)]
     head="\n".join(_wrap(v["headline"].upper(),16)[:3])
@@ -194,11 +306,10 @@ def render(v, out, image="", seconds=None):
         chain=f"[1:v]scale=760:-1[im];[0:v][im]overlay=(W-w)/2:620[bg];[bg]"+chain
         fc=["-filter_complex",chain]
     else: fc=["-vf",chain]
-    score=(f"aevalsrc='0.045*sin(2*PI*(440+110*mod(floor(t*4),4))*t)"
-           f"+0.05*sin(2*PI*55*t)*exp(-6*mod(t,0.5))"
-           f"+0.025*sin(2*PI*660*t)*(0.5+0.5*sin(2*PI*2*t))':s=48000:d={dur}")
-    fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]volume=1.0[vo];[2:a]lowpass=f=900,volume=0.30[sc];[vo][sc]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
-    cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),"-f","lavfi","-i",score,
+    # NO beat bed / SFX between words ever (owner 2026-12-27): voice only,
+    # humanized gaps carry the rhythm. -14 LUFS.
+    fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
+    cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),
          *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","veryfast","-crf","28","-maxrate","2500k","-bufsize","5000k","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
          "-movflags","+faststart",str(out)]
     r=subprocess.run(cmd,capture_output=True,text=True,stdin=subprocess.DEVNULL)
@@ -213,7 +324,7 @@ def render(v, out, image="", seconds=None):
         raise RuntimeError(f"ffmpeg render failed rc={r.returncode} {sig}{hint}"
                            f" stderr_tail={r.stderr[-500:] or '(empty)'}")
     if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
-    return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1)}
+    return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1),"lufs":_lufs(out),"sfx_between_speech_count":0}
 
 def package(p, outdir, n=10, render_top=1, image=""):
     out=Path(outdir); out.mkdir(parents=True,exist_ok=True)

@@ -1,0 +1,42 @@
+name: adforge-v4-render
+# v4 humanized: voice synth local via /opt/hatch/bin/tts named voices
+# (fail-closed, NEVER edge-tts); GitHub only encodes video from the
+# committed voice files (local heavy-lock blocks raw ffmpeg encodes).
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg + font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Render 9 humanized ads from committed voices
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, ".")
+          import engine
+          made = []
+          for jobdir in sorted(pathlib.Path("renders-v4").glob("job-*")):
+              data = json.loads((jobdir / "variants.json").read_text())
+              for v in data["variants"]:
+                  if not v.get("voice_evidence"):
+                      continue
+                  out = jobdir / f"ad-{v['id']}.mp4"
+                  info = engine.render(v, out)
+                  (jobdir / f"ad-{v['id']}.srt").write_text(engine.srt(v["captions"]))
+                  import subprocess
+                  subprocess.run(["ffmpeg","-nostdin","-y","-ss","1","-i",str(out),
+                                  "-frames:v","1",str(jobdir / f"ad-{v['id']}.jpg")],
+                                 capture_output=True)
+                  v["render"] = info; made.append((jobdir.name, v["id"], info))
+                  print("RENDERED", jobdir.name, v["id"], info)
+              (jobdir / "variants.json").write_text(json.dumps(data, indent=1))
+          assert len(made) == 9, made
+          print("PASS 9/9 rendered, LUFS", [m[2]["lufs"] for m in made])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adforge-v4-renders
+          path: renders-v4

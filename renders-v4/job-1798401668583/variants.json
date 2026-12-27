@@ -1,0 +1,2561 @@
+{
+ "product": {
+  "name": "The Sovereign System",
+  "pain": "drifting without discipline",
+  "benefit": "a daily system for focus and strength",
+  "topic": "self-mastery",
+  "price": "$299",
+  "audience": "men over 30",
+  "cta": "Tap the link to start",
+  "scene": "another week gone, same habits, same drift",
+  "mechanism": "builds your daily discipline system step by step"
+ },
+ "variants": [
+  {
+   "id": "192a8a97",
+   "framework": "PAS",
+   "hook": "Wait. Men over 30 \u2014 drifting without discipline is quietly draining your money.",
+   "script": "Wait. Men over 30 \u2014 drifting without discipline is quietly draining your money. [pause 380ms] Look, picture it \u2014 well, you know this scene. Another week gone, same habits, same drift. [breath] That's the trap, and honestly, look, it doesn't announce itself. [pause 640ms] The Sovereign System builds your daily discipline system step by step \u2014 wait, I mean let me say that plainer. It shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff, honestly, you know? [breath] You get a daily system for focus and strength in 7 days, ranked by what pays back fastest, so you're not guessing anymore. [pause 460ms] Tap the link to start \u2014 no, actually, don't wait on this one. Well, another week of guessing costs more than *looking*.",
+   "cta": "Tap the link to start",
+   "avatar": "owner",
+   "headline": "Wait. Men over 30",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 0.39,
+     "text": "Wait."
+    },
+    {
+     "start": 0.67,
+     "end": 1.61,
+     "text": "Men over 30 \u2014"
+    },
+    {
+     "start": 1.61,
+     "end": 2.55,
+     "text": "drifting without discipline is"
+    },
+    {
+     "start": 2.55,
+     "end": 3.49,
+     "text": "quietly draining your money."
+    },
+    {
+     "start": 3.87,
+     "end": 4.61,
+     "text": "Look, picture it \u2014"
+    },
+    {
+     "start": 4.61,
+     "end": 5.35,
+     "text": "well, you know this"
+    },
+    {
+     "start": 5.35,
+     "end": 5.53,
+     "text": "scene."
+    },
+    {
+     "start": 5.87,
+     "end": 6.92,
+     "text": "Another week gone, same"
+    },
+    {
+     "start": 6.92,
+     "end": 7.71,
+     "text": "habits, same drift."
+    },
+    {
+     "start": 8.23,
+     "end": 9.16,
+     "text": "That's the trap, and"
+    },
+    {
+     "start": 9.16,
+     "end": 10.08,
+     "text": "honestly, look, it doesn't"
+    },
+    {
+     "start": 10.08,
+     "end": 10.54,
+     "text": "announce itself."
+    },
+    {
+     "start": 11.18,
+     "end": 11.85,
+     "text": "The Sovereign System builds"
+    },
+    {
+     "start": 11.85,
+     "end": 12.53,
+     "text": "your daily discipline system"
+    },
+    {
+     "start": 12.53,
+     "end": 13.2,
+     "text": "step by step \u2014"
+    },
+    {
+     "start": 13.2,
+     "end": 13.87,
+     "text": "wait, I mean let"
+    },
+    {
+     "start": 13.87,
+     "end": 14.54,
+     "text": "me say that plainer."
+    },
+    {
+     "start": 14.96,
+     "end": 15.8,
+     "text": "It shows you what's"
+    },
+    {
+     "start": 15.8,
+     "end": 16.64,
+     "text": "leaking, what's working, and"
+    },
+    {
+     "start": 16.64,
+     "end": 17.48,
+     "text": "what you'd fix first."
+    },
+    {
+     "start": 18.43,
+     "end": 19.22,
+     "text": "Straight questions."
+    },
+    {
+     "start": 19.74,
+     "end": 20.73,
+     "text": "No fluff, honestly, you"
+    },
+    {
+     "start": 20.73,
+     "end": 20.98,
+     "text": "know?"
+    },
+    {
+     "start": 21.33,
+     "end": 22.01,
+     "text": "You get a daily"
+    },
+    {
+     "start": 22.01,
+     "end": 22.69,
+     "text": "system for focus and"
+    },
+    {
+     "start": 22.69,
+     "end": 23.36,
+     "text": "strength in 7 days,"
+    },
+    {
+     "start": 23.36,
+     "end": 24.04,
+     "text": "ranked by what pays"
+    },
+    {
+     "start": 24.04,
+     "end": 24.71,
+     "text": "back fastest, so you're"
+    },
+    {
+     "start": 24.71,
+     "end": 25.22,
+     "text": "not guessing anymore."
+    },
+    {
+     "start": 25.68,
+     "end": 26.36,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 26.36,
+     "end": 27.04,
+     "text": "start \u2014 no, actually,"
+    },
+    {
+     "start": 27.04,
+     "end": 27.71,
+     "text": "don't wait on this"
+    },
+    {
+     "start": 27.71,
+     "end": 27.88,
+     "text": "one."
+    },
+    {
+     "start": 28.22,
+     "end": 29.22,
+     "text": "Well, another week of"
+    },
+    {
+     "start": 29.22,
+     "end": 30.22,
+     "text": "guessing costs more than"
+    },
+    {
+     "start": 30.22,
+     "end": 30.46,
+     "text": "looking."
+    }
+   ],
+   "score": {
+    "hook": 98,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 93.1,
+    "overall": 95,
+    "verdict": "PASS"
+   },
+   "voice_evidence": {
+    "engine": "tts:/opt/hatch/bin/tts",
+    "voice_name": "avocado_v2:vincent",
+    "avatar": "owner",
+    "edge_tts_used": false,
+    "generic": false,
+    "sfx_between_speech_count": 0,
+    "phrases": [
+     {
+      "text": "Wait.",
+      "speed": 103,
+      "pitch_factor": 1.028,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 0.392
+     },
+     {
+      "text": "Men over 30 \u2014 drifting without discipline is quietly draining your money.",
+      "speed": 97,
+      "pitch_factor": 1.0,
+      "gap_ms": 380,
+      "emphasis": false,
+      "start": 0.672,
+      "speech_sec": 2.816
+     },
+     {
+      "text": "Look, picture it \u2014 well, you know this scene.",
+      "speed": 104,
+      "pitch_factor": 1.025,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 3.868,
+      "speech_sec": 1.664
+     },
+     {
+      "text": "Another week gone, same habits, same drift.",
+      "speed": 92,
+      "pitch_factor": 0.98,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 5.872,
+      "speech_sec": 1.84
+     },
+     {
+      "text": "That's the trap, and honestly, look, it doesn't announce itself.",
+      "speed": 101,
+      "pitch_factor": 1.015,
+      "gap_ms": 640,
+      "emphasis": false,
+      "start": 8.232,
+      "speech_sec": 2.31
+     },
+     {
+      "text": "The Sovereign System builds your daily discipline system step by step \u2014 wait, I mean let me say that plainer.",
+      "speed": 108,
+      "pitch_factor": 0.97,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 11.182,
+      "speech_sec": 3.36
+     },
+     {
+      "text": "It shows you what's leaking, what's working, and what you'd fix first.",
+      "speed": 89,
+      "pitch_factor": 1.045,
+      "gap_ms": 950,
+      "emphasis": true,
+      "start": 14.962,
+      "speech_sec": 2.521
+     },
+     {
+      "text": "Straight questions.",
+      "speed": 102,
+      "pitch_factor": 0.99,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 18.434,
+      "speech_sec": 0.789
+     },
+     {
+      "text": "No fluff, honestly, you know?",
+      "speed": 90,
+      "pitch_factor": 1.02,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 19.743,
+      "speech_sec": 1.239
+     },
+     {
+      "text": "You get a daily system for focus and strength in 7 days, ranked by what pays back fastest, so you're not guessing anymore.",
+      "speed": 106,
+      "pitch_factor": 0.975,
+      "gap_ms": 460,
+      "emphasis": false,
+      "start": 21.332,
+      "speech_sec": 3.89
+     },
+     {
+      "text": "Tap the link to start \u2014 no, actually, don't wait on this one.",
+      "speed": 98,
+      "pitch_factor": 1.01,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 25.682,
+      "speech_sec": 2.199
+     },
+     {
+      "text": "Well, another week of guessing costs more than looking.",
+      "speed": 87,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 28.221,
+      "speech_sec": 2.244
+     }
+    ]
+   }
+  },
+  {
+   "id": "903d3fbf",
+   "framework": "comparison",
+   "hook": "Your competitor just fixed this. You haven't. Yet.",
+   "script": "Your competitor just fixed this. You haven't. Yet. [pause 375ms] The old way? Slow. Vague. Expensive, and honestly, you'd feel it. [breath] The Sovereign System? Well, that's specific, *ranked*, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand. [pause 645ms] You'd get a daily system for focus and strength, plus a fix list you'd start today, because it's already in order, in the order that actually pays back. [pause 950ms] Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody *wants* to show you. [breath] Tap the link to start \u2014 no, actually, see the *difference* yourself, you know, before another week *leaks* away. [pause 465ms]",
+   "cta": "Tap the link to start",
+   "avatar": "reginald",
+   "headline": "Your competitor just fixed this. You haven't. Yet.",
+   "product": "The Sovereign System",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.15,
+     "text": "Your competitor just fixed"
+    },
+    {
+     "start": 1.15,
+     "end": 1.44,
+     "text": "this."
+    },
+    {
+     "start": 1.72,
+     "end": 2.12,
+     "text": "You haven't."
+    },
+    {
+     "start": 2.54,
+     "end": 2.95,
+     "text": "Yet."
+    },
+    {
+     "start": 3.33,
+     "end": 4.03,
+     "text": "The old way?"
+    },
+    {
+     "start": 4.55,
+     "end": 5.01,
+     "text": "Slow."
+    },
+    {
+     "start": 5.29,
+     "end": 5.7,
+     "text": "Vague."
+    },
+    {
+     "start": 6.12,
+     "end": 7.2,
+     "text": "Expensive, and honestly, you'd"
+    },
+    {
+     "start": 7.2,
+     "end": 7.75,
+     "text": "feel it."
+    },
+    {
+     "start": 8.1,
+     "end": 9.05,
+     "text": "The Sovereign System?"
+    },
+    {
+     "start": 9.57,
+     "end": 10.17,
+     "text": "Well, that's specific, ranked,"
+    },
+    {
+     "start": 10.17,
+     "end": 10.78,
+     "text": "and done in 7"
+    },
+    {
+     "start": 10.78,
+     "end": 11.39,
+     "text": "days, and it doesn't"
+    },
+    {
+     "start": 11.39,
+     "end": 11.99,
+     "text": "make you sit through"
+    },
+    {
+     "start": 11.99,
+     "end": 12.6,
+     "text": "a sales call to"
+    },
+    {
+     "start": 12.6,
+     "end": 13.2,
+     "text": "find out where you"
+    },
+    {
+     "start": 13.2,
+     "end": 13.36,
+     "text": "stand."
+    },
+    {
+     "start": 14.0,
+     "end": 14.7,
+     "text": "You'd get a daily"
+    },
+    {
+     "start": 14.7,
+     "end": 15.4,
+     "text": "system for focus and"
+    },
+    {
+     "start": 15.4,
+     "end": 16.1,
+     "text": "strength, plus a fix"
+    },
+    {
+     "start": 16.1,
+     "end": 16.8,
+     "text": "list you'd start today,"
+    },
+    {
+     "start": 16.8,
+     "end": 17.5,
+     "text": "because it's already in"
+    },
+    {
+     "start": 17.5,
+     "end": 18.21,
+     "text": "order, in the order"
+    },
+    {
+     "start": 18.21,
+     "end": 18.91,
+     "text": "that actually pays back."
+    },
+    {
+     "start": 19.86,
+     "end": 20.62,
+     "text": "Honestly, that's the difference"
+    },
+    {
+     "start": 20.62,
+     "end": 21.39,
+     "text": "nobody shows you \u2014"
+    },
+    {
+     "start": 21.39,
+     "end": 22.15,
+     "text": "wait, I mean nobody"
+    },
+    {
+     "start": 22.15,
+     "end": 22.91,
+     "text": "wants to show you."
+    },
+    {
+     "start": 23.27,
+     "end": 23.98,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 23.98,
+     "end": 24.7,
+     "text": "start \u2014 no, actually,"
+    },
+    {
+     "start": 24.7,
+     "end": 25.41,
+     "text": "see the difference yourself,"
+    },
+    {
+     "start": 25.41,
+     "end": 26.13,
+     "text": "you know, before another"
+    },
+    {
+     "start": 26.13,
+     "end": 26.66,
+     "text": "week leaks away."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.5,
+    "overall": 95,
+    "verdict": "PASS"
+   },
+   "voice_evidence": {
+    "engine": "tts:/opt/hatch/bin/tts",
+    "voice_name": "avocado_v2:magnus",
+    "avatar": "reginald",
+    "edge_tts_used": false,
+    "generic": false,
+    "sfx_between_speech_count": 0,
+    "phrases": [
+     {
+      "text": "Your competitor just fixed this.",
+      "speed": 101,
+      "pitch_factor": 1.015,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 1.44
+     },
+     {
+      "text": "You haven't.",
+      "speed": 108,
+      "pitch_factor": 0.97,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 1.72,
+      "speech_sec": 0.398
+     },
+     {
+      "text": "Yet.",
+      "speed": 95,
+      "pitch_factor": 1.03,
+      "gap_ms": 375,
+      "emphasis": false,
+      "start": 2.539,
+      "speech_sec": 0.411
+     },
+     {
+      "text": "The old way?",
+      "speed": 102,
+      "pitch_factor": 0.99,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 3.325,
+      "speech_sec": 0.709
+     },
+     {
+      "text": "Slow.",
+      "speed": 90,
+      "pitch_factor": 1.02,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 4.554,
+      "speech_sec": 0.46
+     },
+     {
+      "text": "Vague.",
+      "speed": 106,
+      "pitch_factor": 0.975,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 5.294,
+      "speech_sec": 0.402
+     },
+     {
+      "text": "Expensive, and honestly, you'd feel it.",
+      "speed": 98,
+      "pitch_factor": 1.01,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 6.116,
+      "speech_sec": 1.633
+     },
+     {
+      "text": "The Sovereign System?",
+      "speed": 93,
+      "pitch_factor": 0.985,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 8.099,
+      "speech_sec": 0.95
+     },
+     {
+      "text": "Well, that's specific, ranked, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand.",
+      "speed": 97,
+      "pitch_factor": 1.043,
+      "gap_ms": 645,
+      "emphasis": true,
+      "start": 9.569,
+      "speech_sec": 3.786
+     },
+     {
+      "text": "You'd get a daily system for focus and strength, plus a fix list you'd start today, because it's already in order, in the order that actually pays back.",
+      "speed": 97,
+      "pitch_factor": 1.0,
+      "gap_ms": 950,
+      "emphasis": false,
+      "start": 13.999,
+      "speech_sec": 4.907
+     },
+     {
+      "text": "Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody wants to show you.",
+      "speed": 98,
+      "pitch_factor": 1.04,
+      "gap_ms": 350,
+      "emphasis": true,
+      "start": 19.856,
+      "speech_sec": 3.059
+     },
+     {
+      "text": "Tap the link to start \u2014 no, actually, see the difference yourself, you know, before another week leaks away.",
+      "speed": 86,
+      "pitch_factor": 0.995,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 23.266,
+      "speech_sec": 3.398
+     }
+    ]
+   }
+  },
+  {
+   "id": "ec60719f",
+   "framework": "4U",
+   "hook": "3 warning signs drifting without discipline is about to cost you real money.",
+   "script": "3 warning signs drifting without discipline is about to cost you real money. [pause 360ms] Look, sign one: results swing and nobody knows why. Sign two? [breath] Effort's up, payoff's down. [breath] Sign three \u2014 well, you know this one. Another week gone, same habits, same drift. [pause 660ms] Sound familiar? Honestly, look, it should, because that's exactly who The Sovereign System was built for. [pause 950ms] You'd get a daily system for focus and strength in 7 days, every weak spot scored, *ranked*, and fixable, so you're not throwing money at the wrong problem \u2014 wait, I mean the *expensive* problem. [breath] Find the leak. Fix the leak. [pause 470ms] Tap the link to start now \u2014 no, actually, don't, you know, wait until it costs you another month of *guessing*.",
+   "cta": "Tap the link to start",
+   "avatar": "maya",
+   "headline": "3 warning signs drifting without discipline is about to cost",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 0.93,
+     "text": "3 warning signs drifting"
+    },
+    {
+     "start": 0.93,
+     "end": 1.86,
+     "text": "without discipline is about"
+    },
+    {
+     "start": 1.86,
+     "end": 2.78,
+     "text": "to cost you real"
+    },
+    {
+     "start": 2.78,
+     "end": 3.02,
+     "text": "money."
+    },
+    {
+     "start": 3.38,
+     "end": 4.26,
+     "text": "Look, sign one: results"
+    },
+    {
+     "start": 4.26,
+     "end": 5.15,
+     "text": "swing and nobody knows"
+    },
+    {
+     "start": 5.15,
+     "end": 5.37,
+     "text": "why."
+    },
+    {
+     "start": 5.79,
+     "end": 6.38,
+     "text": "Sign two?"
+    },
+    {
+     "start": 6.73,
+     "end": 7.96,
+     "text": "Effort's up, payoff's down."
+    },
+    {
+     "start": 8.48,
+     "end": 9.12,
+     "text": "Sign three \u2014 well,"
+    },
+    {
+     "start": 9.12,
+     "end": 9.76,
+     "text": "you know this one."
+    },
+    {
+     "start": 10.04,
+     "end": 11.02,
+     "text": "Another week gone, same"
+    },
+    {
+     "start": 11.02,
+     "end": 11.75,
+     "text": "habits, same drift."
+    },
+    {
+     "start": 12.42,
+     "end": 13.28,
+     "text": "Sound familiar?"
+    },
+    {
+     "start": 13.62,
+     "end": 14.47,
+     "text": "Honestly, look, it should,"
+    },
+    {
+     "start": 14.47,
+     "end": 15.33,
+     "text": "because that's exactly who"
+    },
+    {
+     "start": 15.33,
+     "end": 16.18,
+     "text": "The Sovereign System was"
+    },
+    {
+     "start": 16.18,
+     "end": 16.6,
+     "text": "built for."
+    },
+    {
+     "start": 17.55,
+     "end": 18.3,
+     "text": "You'd get a daily"
+    },
+    {
+     "start": 18.3,
+     "end": 19.05,
+     "text": "system for focus and"
+    },
+    {
+     "start": 19.05,
+     "end": 19.8,
+     "text": "strength in 7 days,"
+    },
+    {
+     "start": 19.8,
+     "end": 20.55,
+     "text": "every weak spot scored,"
+    },
+    {
+     "start": 20.55,
+     "end": 21.3,
+     "text": "ranked, and fixable, so"
+    },
+    {
+     "start": 21.3,
+     "end": 22.04,
+     "text": "you're not throwing money"
+    },
+    {
+     "start": 22.04,
+     "end": 22.79,
+     "text": "at the wrong problem"
+    },
+    {
+     "start": 22.79,
+     "end": 23.54,
+     "text": "\u2014 wait, I mean"
+    },
+    {
+     "start": 23.54,
+     "end": 24.1,
+     "text": "the expensive problem."
+    },
+    {
+     "start": 24.45,
+     "end": 25.11,
+     "text": "Find the leak."
+    },
+    {
+     "start": 25.53,
+     "end": 26.09,
+     "text": "Fix the leak."
+    },
+    {
+     "start": 26.56,
+     "end": 27.18,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 27.18,
+     "end": 27.79,
+     "text": "start now \u2014 no,"
+    },
+    {
+     "start": 27.79,
+     "end": 28.4,
+     "text": "actually, don't, you know,"
+    },
+    {
+     "start": 28.4,
+     "end": 29.01,
+     "text": "wait until it costs"
+    },
+    {
+     "start": 29.01,
+     "end": 29.62,
+     "text": "you another month of"
+    },
+    {
+     "start": 29.62,
+     "end": 29.77,
+     "text": "guessing."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 91.1,
+    "overall": 95,
+    "verdict": "PASS"
+   },
+   "voice_evidence": {
+    "engine": "tts:/opt/hatch/bin/tts",
+    "voice_name": "avocado_v2:MAI_01",
+    "avatar": "maya",
+    "edge_tts_used": false,
+    "generic": false,
+    "sfx_between_speech_count": 0,
+    "phrases": [
+     {
+      "text": "3 warning signs drifting without discipline is about to cost you real money.",
+      "speed": 90,
+      "pitch_factor": 1.02,
+      "gap_ms": 360,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 3.015
+     },
+     {
+      "text": "Look, sign one: results swing and nobody knows why.",
+      "speed": 106,
+      "pitch_factor": 0.975,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 3.375,
+      "speech_sec": 1.995
+     },
+     {
+      "text": "Sign two?",
+      "speed": 98,
+      "pitch_factor": 1.01,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 5.79,
+      "speech_sec": 0.591
+     },
+     {
+      "text": "Effort's up, payoff's down.",
+      "speed": 93,
+      "pitch_factor": 0.985,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 6.731,
+      "speech_sec": 1.234
+     },
+     {
+      "text": "Sign three \u2014 well, you know this one.",
+      "speed": 103,
+      "pitch_factor": 1.028,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 8.485,
+      "speech_sec": 1.275
+     },
+     {
+      "text": "Another week gone, same habits, same drift.",
+      "speed": 97,
+      "pitch_factor": 1.0,
+      "gap_ms": 660,
+      "emphasis": false,
+      "start": 10.04,
+      "speech_sec": 1.715
+     },
+     {
+      "text": "Sound familiar?",
+      "speed": 104,
+      "pitch_factor": 1.025,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 12.416,
+      "speech_sec": 0.864
+     },
+     {
+      "text": "Honestly, look, it should, because that's exactly who The Sovereign System was built for.",
+      "speed": 92,
+      "pitch_factor": 0.98,
+      "gap_ms": 950,
+      "emphasis": false,
+      "start": 13.62,
+      "speech_sec": 2.985
+     },
+     {
+      "text": "You'd get a daily system for focus and strength in 7 days, every weak spot scored, ranked, and fixable, so you're not throwing money at the wrong problem \u2014 wait, I mean the expensive problem.",
+      "speed": 95,
+      "pitch_factor": 1.03,
+      "gap_ms": 350,
+      "emphasis": true,
+      "start": 17.555,
+      "speech_sec": 6.546
+     },
+     {
+      "text": "Find the leak.",
+      "speed": 108,
+      "pitch_factor": 0.97,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 24.451,
+      "speech_sec": 0.658
+     },
+     {
+      "text": "Fix the leak.",
+      "speed": 95,
+      "pitch_factor": 1.03,
+      "gap_ms": 470,
+      "emphasis": false,
+      "start": 25.53,
+      "speech_sec": 0.564
+     },
+     {
+      "text": "Tap the link to start now \u2014 no, actually, don't, you know, wait until it costs you another month of guessing.",
+      "speed": 96,
+      "pitch_factor": 1.005,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 26.564,
+      "speech_sec": 3.208
+     }
+    ]
+   }
+  },
+  {
+   "id": "2ba8e85f",
+   "framework": "BAB",
+   "hook": "What if a daily system for focus and strength started this week, not someday?",
+   "script": "What if a daily system for focus and strength started this week, not someday? [pause 420ms] Look, before? Guessing. Discounting. Hoping something sticks. [breath] After \u2014 well, honestly, that's a daily system for focus and strength, with a plan you'd actually follow on a busy week, not some fantasy schedule. [pause 680ms] The bridge is The Sovereign System, and it doesn't sugarcoat it. It scores what's working, exposes what isn't \u2014 wait, I mean it names the *exact* weak spot. [pause 950ms] Then it hands you the moves in order. First. Second. Third. [breath] Only $299. Tap the link to start \u2014 no, actually, start the *after* picture today, because, you know, *someday* isn't a plan. [pause 440ms]",
+   "cta": "Tap the link to start",
+   "avatar": "sofia",
+   "headline": "What if a daily system for focus and strength started this w",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "What if a daily"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "system for focus and"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "strength started this week,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "not someday? Look, before?"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Guessing. Discounting. Hoping something"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "sticks. After \u2014 well,"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "honestly, that's a daily"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "system for focus and"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "strength, with a plan"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "you'd actually follow on"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "a busy week, not"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "some fantasy schedule. The"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "bridge is The Sovereign"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "System, and it doesn't"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "sugarcoat it. It scores"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "what's working, exposes what"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "isn't \u2014 wait, I"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "mean it names the"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "exact weak spot. Then"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "it hands you the"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "moves in order. First."
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "Second. Third. Only $299."
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "start \u2014 no, actually,"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "start the after picture"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "today, because, you know,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "someday isn't a plan."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 91.8,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "c55b6f9b",
+   "framework": "UGC",
+   "hook": "POV: the leak finally has a name \u2014 and a fix.",
+   "script": "POV: the leak finally has a name \u2014 and a fix. [pause 370ms] Look, honestly, I expected another free download that doesn't really say anything. Wrong. [breath] The questions were about my shop, my customers, my numbers \u2014 well, you know, the stuff I actually lose sleep over. [pause 670ms] Then \u2014 [breath] boom. Weak spots in plain English, *ranked* by what they're costing me. [pause 950ms] I fixed number *one* that same week, and honestly, you know what? \u2014 wait, I mean I started it that week, and it wasn't even the thing I'd have guessed. [breath] The Sovereign System delivered a daily system for focus and strength, and that's not hype, that's just what happened. Tap the link to start, link's right there \u2014 no, actually, go *look* before you scroll, honestly, you know past it. [pause 440ms]",
+   "cta": "Tap the link to start",
+   "avatar": "derek",
+   "headline": "POV: the leak finally has a name",
+   "product": "The Sovereign System",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "POV: the leak finally"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "has a name \u2014"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "and a fix. Look,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "honestly, I expected another"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "free download that doesn't"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "really say anything. Wrong."
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "The questions were about"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "my shop, my customers,"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "my numbers \u2014 well,"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "you know, the stuff"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "I actually lose sleep"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "over. Then \u2014 boom."
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "Weak spots in plain"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "English, ranked by what"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "they're costing me. I"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "fixed number one that"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "same week, and honestly,"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "you know what? \u2014"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "wait, I mean I"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "started it that week,"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "and it wasn't even"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "the thing I'd have"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "guessed. The Sovereign System"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "delivered a daily system"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "for focus and strength,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "and that's not hype,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "that's just what happened."
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "start, link's right there"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "\u2014 no, actually, go"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "look before you scroll,"
+    },
+    {
+     "start": 47.69,
+     "end": 49.23,
+     "text": "honestly, you know past"
+    },
+    {
+     "start": 49.23,
+     "end": 50.13,
+     "text": "it."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.0,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "12ab4155",
+   "framework": "UGC",
+   "hook": "I almost skipped this. Biggest mistake I nearly made.",
+   "script": "I almost skipped this. Biggest mistake I nearly made. [pause 370ms] Look, honestly, I expected another free download that doesn't really say anything. Wrong. [breath] The questions were about my shop, my customers, my numbers \u2014 well, you know, the stuff I actually lose sleep over. [pause 670ms] Then \u2014 [breath] boom. Weak spots in plain English, *ranked* by what they're costing me. [pause 950ms] I fixed number *one* that same week, and honestly, you know what? \u2014 wait, I mean I started it that week, and it wasn't even the thing I'd have guessed. [breath] The Sovereign System delivered a daily system for focus and strength, and that's not hype, that's just what happened. Tap the link to start, link's right there \u2014 no, actually, go *look* before you scroll, honestly, you know past it. [pause 440ms]",
+   "cta": "Tap the link to start",
+   "avatar": "priya",
+   "headline": "I almost skipped this. Biggest mistake I nearly made.",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "I almost skipped this."
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "Biggest mistake I nearly"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "made. Look, honestly, I"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "expected another free download"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "that doesn't really say"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "anything. Wrong. The questions"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "were about my shop,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "my customers, my numbers"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "\u2014 well, you know,"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "the stuff I actually"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "lose sleep over. Then"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "\u2014 boom. Weak spots"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "in plain English, ranked"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "by what they're costing"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "me. I fixed number"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "one that same week,"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "and honestly, you know"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "what? \u2014 wait, I"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "mean I started it"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "that week, and it"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "wasn't even the thing"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "I'd have guessed. The"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "Sovereign System delivered a"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "and strength, and that's"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "not hype, that's just"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "what happened. Tap the"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "link to start, link's"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "right there \u2014 no,"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "actually, go look before"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "you scroll, honestly, you"
+    },
+    {
+     "start": 47.69,
+     "end": 48.85,
+     "text": "know past it."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.1,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "9dcd74a9",
+   "framework": "social-proof",
+   "hook": "Stop guessing. Start here. 1,000 already did.",
+   "script": "Stop guessing. Start here. 1,000 already did. [pause 385ms] Men over 30 aren't switching, look, because it's trendy. They're switching because guessing got too expensive. [breath] Well, you know how that math goes. [pause 655ms] The Sovereign System gives you a daily system for focus and strength \u2014 specific score, *ranked* fixes, plain English, none of that vague motivational stuff that doesn't change anything. [pause 950ms] Honestly, it's the order that matters most. Fix the wrong thing first and you're just busy \u2014 wait, I mean busy and still *leaking*. [breath] Only $299. Tap the link to start and join them \u2014 no, actually, get there, you know, before your *competitor* does. [pause 455ms]",
+   "cta": "Tap the link to start",
+   "avatar": "jake",
+   "headline": "Stop guessing. Start here. 1,000 already did.",
+   "product": "The Sovereign System",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Stop guessing. Start here."
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "1,000 already did. Men"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "over 30 aren't switching,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "look, because it's trendy."
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "They're switching because guessing"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "got too expensive. Well,"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "you know how that"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "math goes. The Sovereign"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "System gives you a"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "and strength \u2014 specific"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "score, ranked fixes, plain"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "English, none of that"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "vague motivational stuff that"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "doesn't change anything. Honestly,"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "it's the order that"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "matters most. Fix the"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "wrong thing first and"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "you're just busy \u2014"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "wait, I mean busy"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "and still leaking. Only"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "$299. Tap the link"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "to start and join"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "them \u2014 no, actually,"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "get there, you know,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "before your competitor does."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 92,
+    "liveliness": 95,
+    "specificity": 96,
+    "human_ness": 94.2,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "52633321",
+   "framework": "PAS",
+   "hook": "The 1 mistake hiding inside self-mastery right now.",
+   "script": "The 1 mistake hiding inside self-mastery right now. [pause 380ms] Look, picture it \u2014 well, you know this scene. Another week gone, same habits, same drift. [breath] That's the trap, and honestly, look, it doesn't announce itself. [pause 640ms] The Sovereign System builds your daily discipline system step by step \u2014 wait, I mean let me say that plainer. It shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff, honestly, you know? [breath] You get a daily system for focus and strength in 7 days, ranked by what pays back fastest, so you're not guessing anymore. [pause 460ms] Tap the link to start \u2014 no, actually, don't wait on this one. Well, another week of guessing costs more than *looking*.",
+   "cta": "Tap the link to start",
+   "avatar": "owner",
+   "headline": "The 1 mistake hiding inside self-mastery right now.",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "The 1 mistake hiding"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "inside self-mastery right now."
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "Look, picture it \u2014"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "well, you know this"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "scene. Another week gone,"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "same habits, same drift."
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "That's the trap, and"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "honestly, look, it doesn't"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "announce itself. The Sovereign"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "System builds your daily"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "discipline system step by"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "step \u2014 wait, I"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "mean let me say"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "that plainer. It shows"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "you what's leaking, what's"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "working, and what you'd"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "fix first. Straight questions."
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "No fluff, honestly, you"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "know? You get a"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "and strength in 7"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "days, ranked by what"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "pays back fastest, so"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "you're not guessing anymore."
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "start \u2014 no, actually,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "don't wait on this"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "one. Well, another week"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "of guessing costs more"
+    },
+    {
+     "start": 44.62,
+     "end": 45.52,
+     "text": "than looking."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 93.6,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "33a826d4",
+   "framework": "BAB",
+   "hook": "7 days. That's all this took to change a daily system for focus and strength.",
+   "script": "7 days. That's all this took to change a daily system for focus and strength. [pause 420ms] Look, before? Guessing. Discounting. Hoping something sticks. [breath] After \u2014 well, honestly, that's a daily system for focus and strength, with a plan you'd actually follow on a busy week, not some fantasy schedule. [pause 680ms] The bridge is The Sovereign System, and it doesn't sugarcoat it. It scores what's working, exposes what isn't \u2014 wait, I mean it names the *exact* weak spot. [pause 950ms] Then it hands you the moves in order. First. Second. Third. [breath] Only $299. Tap the link to start \u2014 no, actually, start the *after* picture today, because, you know, *someday* isn't a plan. [pause 440ms]",
+   "cta": "Tap the link to start",
+   "avatar": "maya",
+   "headline": "7 days. That's all this took to change a daily system for fo",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "7 days. That's all"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "this took to change"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "a daily system for"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "focus and strength. Look,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "before? Guessing. Discounting. Hoping"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "something sticks. After \u2014"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "well, honestly, that's a"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "daily system for focus"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "and strength, with a"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "plan you'd actually follow"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "on a busy week,"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "not some fantasy schedule."
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "The bridge is The"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "Sovereign System, and it"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "doesn't sugarcoat it. It"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "scores what's working, exposes"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "what isn't \u2014 wait,"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "I mean it names"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "the exact weak spot."
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "Then it hands you"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "the moves in order."
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "First. Second. Third. Only"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "$299. Tap the link"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "to start \u2014 no,"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "actually, start the after"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "picture today, because, you"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "know, someday isn't a"
+    },
+    {
+     "start": 41.54,
+     "end": 42.44,
+     "text": "plan."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 91.8,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "c6231d37",
+   "framework": "curiosity",
+   "hook": "Nobody shows you this part of self-mastery. Watch.",
+   "script": "Nobody shows you this part of self-mastery. Watch. [pause 400ms] The Sovereign System goes after the one part everyone ignores, and honestly, that's exactly where the money's hiding. [breath] Look, not the obvious stuff. The quiet stuff. [pause 660ms] The result is a daily system for focus and strength, and it doesn't make you decode a consultant's report to get there \u2014 wait, I mean you'll actually understand what you're reading. [pause 950ms] Want to see your *blind* spot? [breath] Well, that's the whole game, isn't it? You can't fix what you can't *see*. [pause 460ms] Tap the link to start and find out in minutes \u2014 no, actually, find out, you know, before your *competitor* fixes *theirs*.",
+   "cta": "Tap the link to start",
+   "avatar": "marcus",
+   "headline": "Nobody shows you this part of self-mastery. Watch.",
+   "product": "The Sovereign System",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Nobody shows you this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "part of self-mastery. Watch."
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "The Sovereign System goes"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "after the one part"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "everyone ignores, and honestly,"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "that's exactly where the"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "money's hiding. Look, not"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "the obvious stuff. The"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "quiet stuff. The result"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "is a daily system"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "for focus and strength,"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "and it doesn't make"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "you decode a consultant's"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "report to get there"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "\u2014 wait, I mean"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "you'll actually understand what"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "you're reading. Want to"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "see your blind spot?"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "Well, that's the whole"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "game, isn't it? You"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "can't fix what you"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "can't see. Tap the"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "link to start and"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "find out in minutes"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "\u2014 no, actually, find"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "out, you know, before"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "your competitor fixes theirs."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 93,
+    "human_ness": 90.9,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "a185ffc4",
+   "framework": "comparison",
+   "hook": "Before you spend another dollar on the old way, see this.",
+   "script": "Before you spend another dollar on the old way, see this. [pause 375ms] The old way? Slow. Vague. Expensive, and honestly, you'd feel it. [breath] The Sovereign System? Well, that's specific, *ranked*, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand. [pause 645ms] You'd get a daily system for focus and strength, plus a fix list you'd start today, because it's already in order, in the order that actually pays back. [pause 950ms] Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody *wants* to show you. [breath] Tap the link to start \u2014 no, actually, see the *difference* yourself, you know, before another week *leaks* away. [pause 465ms]",
+   "cta": "Tap the link to start",
+   "avatar": "reginald",
+   "headline": "Before you spend another dollar on the old way, see this.",
+   "product": "The Sovereign System",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Before you spend another"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "dollar on the old"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "way, see this. The"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "old way? Slow. Vague."
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Expensive, and honestly, you'd"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "feel it. The Sovereign"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "System? Well, that's specific,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "ranked, and done in"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "7 days, and it"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "doesn't make you sit"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "through a sales call"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "to find out where"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "you stand. You'd get"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "a daily system for"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "focus and strength, plus"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "a fix list you'd"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "start today, because it's"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "already in order, in"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "the order that actually"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "pays back. Honestly, that's"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "the difference nobody shows"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "you \u2014 wait, I"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "mean nobody wants to"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "show you. Tap the"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "link to start \u2014"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "no, actually, see the"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "difference yourself, you know,"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "before another week leaks"
+    },
+    {
+     "start": 43.08,
+     "end": 43.98,
+     "text": "away."
+    }
+   ],
+   "score": {
+    "hook": 89,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.0,
+    "overall": 94,
+    "verdict": "SEND_BACK"
+   }
+  },
+  {
+   "id": "8f4637c2",
+   "framework": "curiosity",
+   "hook": "Free, specific, and brutally honest. Here's the catch: none.",
+   "script": "Free, specific, and brutally honest. Here's the catch: none. [pause 400ms] The Sovereign System goes after the one part everyone ignores, and honestly, that's exactly where the money's hiding. [breath] Look, not the obvious stuff. The quiet stuff. [pause 660ms] The result is a daily system for focus and strength, and it doesn't make you decode a consultant's report to get there \u2014 wait, I mean you'll actually understand what you're reading. [pause 950ms] Want to see your *blind* spot? [breath] Well, that's the whole game, isn't it? You can't fix what you can't *see*. [pause 460ms] Tap the link to start and find out in minutes \u2014 no, actually, find out, you know, before your *competitor* fixes *theirs*.",
+   "cta": "Tap the link to start",
+   "avatar": "marcus",
+   "headline": "Free, specific, and brutally honest. Here's the catch: none.",
+   "product": "The Sovereign System",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Free, specific, and brutally"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "honest. Here's the catch:"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "none. The Sovereign System"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "goes after the one"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "part everyone ignores, and"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "honestly, that's exactly where"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "the money's hiding. Look,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "not the obvious stuff."
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "The quiet stuff. The"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "result is a daily"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "system for focus and"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "strength, and it doesn't"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "make you decode a"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "consultant's report to get"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "there \u2014 wait, I"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "mean you'll actually understand"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "what you're reading. Want"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "to see your blind"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "spot? Well, that's the"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "whole game, isn't it?"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "You can't fix what"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "you can't see. Tap"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "the link to start"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "and find out in"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "minutes \u2014 no, actually,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "find out, you know,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "before your competitor fixes"
+    },
+    {
+     "start": 41.54,
+     "end": 42.44,
+     "text": "theirs."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 93,
+    "human_ness": 90.9,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  }
+ ]
+}

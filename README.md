@@ -42,3 +42,15 @@ manifests for CTR learning). Motion: moving energy bars, scene-cut flash,
 bobbing headline, rotating enticement badge, bouncing CTA, kinetic pop
 captions (68px ASS scale-pop), lively arpeggio+beat music bed under voice.
 90-gate adds ctr_curiosity/liveliness/specificity parts, every part >90.
+
+## v4 humanized voice (owner 2026-12-27 15:13 ET "voice too robotic")
+Root cause fixed: single-pass TTS, edge-tts generic fallback on GitHub,
+flat scripts, no human-ness score, beat bed between words.
+- Spoken-human scripts: contractions, 1-2 false-start/self-correction per
+  ad, [pause 250-1100ms]/[breath] cues, varied sentence length, *emphasis*.
+- Per-phrase synth, varied rate/pitch/pauses, /opt/hatch/bin/tts named
+  voices only. NEVER edge-tts: no tts route = fail-closed SEND_BACK
+  (GitHub tick route retired until a VoiceForge/tts route exists there;
+  encode lane = adforge-v4-render.yml from committed voice files).
+- No beat bed/SFX between words ever. -14 LUFS. human_ness gate part in
+  score(): robotic script = SEND_BACK. Owner ear is final judge.
