@@ -22,13 +22,19 @@ def save(s):
 PRODUCTS=[
  {"key":"cfb","name":"Closed for Business Scorecard","pain":"guessing why sales are flat",
   "benefit":"a clear score and fix list","topic":"small business growth","price":"Free",
-  "audience":"small business owners","cta":"Tap the link — it's free"},
+  "audience":"small business owners","cta":"Tap the link — it's free",
+  "scene":"busy all week, register still short, money leaking where you can't see it",
+  "mechanism":"finds the cash leak and ranks the fixes"},
  {"key":"sovereign","name":"The Sovereign System","pain":"drifting without discipline",
   "benefit":"a daily system for focus and strength","topic":"self-mastery","price":"$299",
-  "audience":"men over 30","cta":"Tap the link to start"},
+  "audience":"men over 30","cta":"Tap the link to start",
+  "scene":"another week gone, same habits, same drift",
+  "mechanism":"builds your daily discipline system step by step"},
  {"key":"newark","name":"Newark AI Audit","pain":"losing customers to competitors online",
   "benefit":"a full AI audit of your marketing","topic":"local business marketing",
-  "price":"Free audit","audience":"Newark business owners","cta":"Tap the link — free audit"}]
+  "price":"Free audit","audience":"Newark business owners","cta":"Tap the link — free audit",
+  "scene":"customers searching online and choosing your competitor",
+  "mechanism":"audits your marketing and ranks every fix"}]
 
 def enqueue_next(key=None):
     """Enqueue next rotating product after the most recent queued/done job."""
@@ -55,7 +61,8 @@ def publish(pkg, job):
     for ch in job["channels"]:
         manifest={"channel":ch,"product":job["product"].get("name"),
           "ads":[{"file":m["render"]["file"],"hook":m["hook"],"caption":m["script"],
-                  "score":m["score"]["overall"]} for m in pkg["rendered"]],
+                  "score":m["score"]["overall"],"ab_group":m.get("ab_group"),
+                  "test_variable":m.get("test_variable"),"prompt_version":m.get("prompt_version")} for m in pkg["rendered"]],
           "status":"ready","note":"draft — owner approves any ad spend"}
         if ch=="meta" and not os.environ.get("META_ACCESS_TOKEN"):
             manifest["status"]="draft-no-token"
@@ -76,7 +83,7 @@ def run_job(job,s):
         raise RuntimeError("LOCAL_HEAVY_BLOCKED_GITHUB_ONLY: dispatch "
             f"`gh workflow run adforge.yml -f product={key}`, download "
             "adforge-outbox artifact, merge, mark local job superseded_by")
-    pkg=engine.package(job["product"], OUT/job["id"], n=10, render_top=3,
+    pkg=engine.package(job["product"], OUT/job["id"], n=12, render_top=3,
                        image=job["product"].get("image_file",""))
     passed=[v for v in pkg["variants"] if v["score"]["verdict"]=="PASS"]
     pub=publish(pkg,job)

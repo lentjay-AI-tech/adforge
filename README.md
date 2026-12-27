@@ -32,3 +32,13 @@ download the `adforge-outbox` artifact, merge outbox/queue/state into local
 (fix manifest paths to local), mark any local queued duplicate done with
 `superseded_by` = GitHub job id. Verify top-3 every part >90 PASS, manifests
 ready, ffprobe 1080x1920. No ad spend; Meta stays draft.
+
+## v3 lively CTR upgrade (owner 2026-12-27)
+Prompt/templates rebuilt for click-through: pattern-interrupt hooks (direct
+address, curiosity gap, specific number, open loop in first 2s), short punchy
+scene->mechanism->ranked-fix scripts with per-product scene/mechanism, CTA mid
++ end, 12 A/B variants/run (hook vs cta+motion test variable, stamped in
+manifests for CTR learning). Motion: moving energy bars, scene-cut flash,
+bobbing headline, rotating enticement badge, bouncing CTA, kinetic pop
+captions (68px ASS scale-pop), lively arpeggio+beat music bed under voice.
+90-gate adds ctr_curiosity/liveliness/specificity parts, every part >90.
