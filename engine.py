@@ -3,7 +3,7 @@
 Intake -> Brand DNA -> hooks/scripts (AIDA/PAS/BAB/4U/FAB) -> variants ->
 captions -> 90-gate score -> vertical video render -> export/publish queue ->
 analytics loop. Stdlib + ffmpeg only. No credits, no service fee."""
-import json, re, html, subprocess, hashlib, urllib.request, urllib.parse, pathlib
+import json, re, html, signal, subprocess, hashlib, urllib.request, urllib.parse, pathlib
 from pathlib import Path
 ROOT = Path(__file__).parent
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -177,7 +177,16 @@ def render(v, out, image="", seconds=None):
          *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
          "-movflags","+faststart",str(out)]
     r=subprocess.run(cmd,capture_output=True,text=True,stdin=subprocess.DEVNULL)
-    if r.returncode: raise RuntimeError(r.stderr[-800:])
+    if r.returncode:
+        # Prevention gate (2026-12-27): never raise empty RuntimeError.
+        # Local raw ffmpeg is SIGTERMed by the heavy-lock watchdog
+        # (rc=-15, stderr may be empty) — surface rc/signal + route.
+        sig=signal.Signals(-r.returncode).name if r.returncode<0 else ""
+        hint=(" killed by signal; local raw ffmpeg blocked by heavy-lock"
+              " watchdog, render via GitHub workflow adforge.yml (README)"
+              if r.returncode==-15 else "")
+        raise RuntimeError(f"ffmpeg render failed rc={r.returncode} {sig}{hint}"
+                           f" stderr_tail={r.stderr[-500:] or '(empty)'}")
     if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
     return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1)}
 

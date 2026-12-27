@@ -64,6 +64,18 @@ def publish(pkg, job):
     return res
 
 def run_job(job,s):
+    # Prevention gate (2026-12-27): on this box local raw ffmpeg renders
+    # are SIGTERMed by the heavy-lock watchdog (empty RuntimeError,
+    # job requeues forever). Fail fast before voice synth with the
+    # intended GitHub route (README "Render route"); CI renders local.
+    if os.environ.get("GITHUB_ACTIONS")!="true" and \
+       os.environ.get("ADFORGE_ALLOW_LOCAL_RENDER")!="1" and \
+       (ROOT.parent/"pipeline-core"/"heavy_lock.py").exists():
+        key=next((p["key"] for p in PRODUCTS
+                  if p["name"]==job["product"].get("name")),"sovereign")
+        raise RuntimeError("LOCAL_HEAVY_BLOCKED_GITHUB_ONLY: dispatch "
+            f"`gh workflow run adforge.yml -f product={key}`, download "
+            "adforge-outbox artifact, merge, mark local job superseded_by")
     pkg=engine.package(job["product"], OUT/job["id"], n=10, render_top=3,
                        image=job["product"].get("image_file",""))
     passed=[v for v in pkg["variants"] if v["score"]["verdict"]=="PASS"]
