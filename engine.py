@@ -170,8 +170,8 @@ def render(v, out, image="", seconds=None):
       "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+ev+"\n")
     badge=["WATCH THIS","FREE SCORE","FIX LIST INSIDE","TAP THE LINK"]
     vf=[# moving diagonal energy bars (scene motion every frame)
-        f"drawbox=x='mod(t*260,1500)-300':y=0:w=140:h=1920:color={acc}@0.10:t=fill",
-        f"drawbox=x='mod(t*170+700,1500)-300':y=0:w=70:h=1920:color=white@0.06:t=fill",
+        f"drawbox=x='mod(t*120,1500)-300':y=0:w=90:h=1920:color={acc}@0.10:t=fill",
+        f"drawbox=x='mod(t*80+700,1500)-300':y=0:w=70:h=1920:color=white@0.06:t=fill",
         # scene-cut flash bar every 2.5s
         f"drawbox=x=0:y=700:w=1080:h=10:color={acc}@0.85:t=fill:enable='lt(mod(t,2.5),0.18)'",
         # bobbing headline
@@ -199,7 +199,7 @@ def render(v, out, image="", seconds=None):
            f"+0.025*sin(2*PI*660*t)*(0.5+0.5*sin(2*PI*2*t))':s=48000:d={dur}")
     fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]volume=1.0[vo];[2:a]lowpass=f=900,volume=0.30[sc];[vo][sc]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
     cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),"-f","lavfi","-i",score,
-         *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
+         *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","veryfast","-crf","28","-maxrate","2500k","-bufsize","5000k","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
          "-movflags","+faststart",str(out)]
     r=subprocess.run(cmd,capture_output=True,text=True,stdin=subprocess.DEVNULL)
     if r.returncode:
