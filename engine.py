@@ -116,14 +116,17 @@ def _wrap(t,n=18):
 
 VOICES={"owner":"avocado_v2:vincent","reginald":"avocado_v2:magnus","maya":"avocado_v2:MAI_01","marcus":"avocado_v2:casper","sofia":"avocado_v2:MAI_01","derek":"avocado_v2:ronan","priya":"avocado_v2:MAI_01","jake":"avocado_v2:chip"}
 def _dur(f):
-    r=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(f)],capture_output=True,text=True)
+    r=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",str(f)],capture_output=True,text=True,stdin=subprocess.DEVNULL)
     return float(r.stdout.strip() or 0)
 def _mean_db(f):
-    r=subprocess.run(["ffmpeg","-i",str(f),"-af","volumedetect","-f","null","-"],capture_output=True,text=True)
+    r=subprocess.run(["ffmpeg","-nostdin","-i",str(f),"-af","volumedetect","-f","null","-"],capture_output=True,text=True,stdin=subprocess.DEVNULL)
     m=re.search(r"mean_volume:\s*(-?[\d.]+) dB",r.stderr); return float(m.group(1)) if m else -99.0
 def synth_voice(v,out):
     """Audible humanized voice, fail-closed: silent/short audio = SEND_BACK."""
-    wav=Path("/tmp")/(Path(out).stem+".voice.mp3")
+    # Prevention gate (2026-12-25): never hardcode /tmp — 512M tmpfs fills and
+    # kills voice synth (ENOSPC). Render voice beside output on workspace disk.
+    wav=Path(out).parent/(Path(out).stem+".voice.mp3")
+    wav.parent.mkdir(parents=True,exist_ok=True)
     import shutil
     if shutil.which("/opt/hatch/bin/tts") or pathlib.Path("/opt/hatch/bin/tts").exists():
         r=subprocess.run(["/opt/hatch/bin/tts","speak","--voice",VOICES.get(v.get("avatar"),"avocado_v2:vincent"),"--output",str(wav),"--text-stdin"],input=v["script"],capture_output=True,text=True,timeout=300)
@@ -155,7 +158,9 @@ def render(v, out, image="", seconds=None):
         f"drawbox=x=90:y=760:w=900:h=420:color={acc}@0.16:t=fill",
         f"drawtext=fontfile={FONT}:text='{_esc(v['product'].upper())}':fontsize=72:fontcolor=white:x=(w-text_w)/2:y=880:line_spacing=12",
         f"drawtext=fontfile={FONT}:text='FREE SCORE + FIX LIST':fontsize=54:fontcolor={acc}:x=(w-text_w)/2:y=1030",
-        f"drawbox=x=0:y=1860:w='1080*t/{dur}':h=18:color={acc}:t=fill",
+        # Prevention gate (2026-12-26): w=0 at t=0 is Invalid argument in
+        # this ffmpeg and kills the whole render; clamp progress bar >=2px.
+        f"drawbox=x=0:y=1860:w='max(2,1080*t/{dur})':h=18:color={acc}:t=fill",
         f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize=64:fontcolor=black:"
         f"box=1:boxcolor={acc}:boxborderw=28:x=(w-text_w)/2:y=1680"]
     base=f"color=c={bg}:s=540x960:r=24:d={dur}"
@@ -168,10 +173,10 @@ def render(v, out, image="", seconds=None):
     else: fc=["-vf",chain]
     score=f"aevalsrc=0.05*sin(2*PI*220*t)+0.04*sin(2*PI*277.18*t)+0.03*sin(2*PI*329.63*t):s=48000:d={dur}"
     fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]volume=1.0[vo];[2:a]lowpass=f=900,volume=0.35[sc];[vo][sc]amix=inputs=2:duration=longest:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"]
-    cmd=["ffmpeg","-y",*inputs,"-i",str(voice),"-f","lavfi","-i",score,
+    cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),"-f","lavfi","-i",score,
          *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
          "-movflags","+faststart",str(out)]
-    r=subprocess.run(cmd,capture_output=True,text=True)
+    r=subprocess.run(cmd,capture_output=True,text=True,stdin=subprocess.DEVNULL)
     if r.returncode: raise RuntimeError(r.stderr[-800:])
     if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
     return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1)}
@@ -182,8 +187,8 @@ def package(p, outdir, n=10, render_top=1, image=""):
     for v in [x for x in vs if x["score"]["verdict"]=="PASS"][:render_top]:
         mp4=out/f"ad-{v['id']}.mp4"; info=render(v,mp4,image)
         (out/f"ad-{v['id']}.srt").write_text(srt(v["captions"]))
-        subprocess.run(["ffmpeg","-y","-ss","1","-i",str(mp4),"-frames:v","1",str(out/f"ad-{v['id']}.jpg")],
-                       capture_output=True)
+        subprocess.run(["ffmpeg","-nostdin","-y","-ss","1","-i",str(mp4),"-frames:v","1",str(out/f"ad-{v['id']}.jpg")],
+                       capture_output=True,stdin=subprocess.DEVNULL)
         made.append({**v,"render":info})
     (out/"variants.json").write_text(json.dumps({"product":p,"variants":vs},indent=1))
     return {"variants":vs,"rendered":made,"dir":str(out)}
