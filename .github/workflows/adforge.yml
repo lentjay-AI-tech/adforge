@@ -38,7 +38,7 @@ jobs:
                   print("AUDIO PASS",f,mean)
           print("PASS", [(m["product"],[a["score"] for a in m["ads"]]) for m in mans])
           PY
-      - name: Stage newest job only (prevention: whole-outbox artifact hit 69MB, download starved)
+      - name: "Stage newest job only (prevention - whole-outbox artifact hit 69MB)"
         run: |
           mkdir -p artifact-out/outbox artifact-out/queue
           JOB=$(ls -td outbox/job-* | head -1); echo "newest $JOB"
