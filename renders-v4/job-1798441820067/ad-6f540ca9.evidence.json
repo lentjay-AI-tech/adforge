@@ -1,0 +1,118 @@
+{
+ "engine": "tts:/opt/hatch/bin/tts",
+ "voice_name": "avocado_v2:magnus",
+ "avatar": "reginald",
+ "edge_tts_used": false,
+ "generic": false,
+ "sfx_between_speech_count": 0,
+ "phrases": [
+  {
+   "text": "Your competitor just fixed this.",
+   "speed": 104,
+   "pitch_factor": 1.025,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 1.227
+  },
+  {
+   "text": "You haven't.",
+   "speed": 92,
+   "pitch_factor": 0.98,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 1.507,
+   "speech_sec": 0.828
+  },
+  {
+   "text": "Yet.",
+   "speed": 101,
+   "pitch_factor": 1.015,
+   "gap_ms": 375,
+   "emphasis": false,
+   "start": 2.756,
+   "speech_sec": 0.331
+  },
+  {
+   "text": "The old way?",
+   "speed": 108,
+   "pitch_factor": 0.97,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 3.462,
+   "speech_sec": 0.644
+  },
+  {
+   "text": "Slow.",
+   "speed": 95,
+   "pitch_factor": 1.03,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 4.626,
+   "speech_sec": 0.372
+  },
+  {
+   "text": "Vague.",
+   "speed": 102,
+   "pitch_factor": 0.99,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.278,
+   "speech_sec": 0.414
+  },
+  {
+   "text": "Expensive, and honestly, you'd feel it.",
+   "speed": 90,
+   "pitch_factor": 1.02,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 6.112,
+   "speech_sec": 1.749
+  },
+  {
+   "text": "Newark AI Audit?",
+   "speed": 106,
+   "pitch_factor": 0.975,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 8.211,
+   "speech_sec": 0.945
+  },
+  {
+   "text": "Well, that's specific, ranked, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand.",
+   "speed": 92,
+   "pitch_factor": 1.025,
+   "gap_ms": 645,
+   "emphasis": true,
+   "start": 9.676,
+   "speech_sec": 4.017
+  },
+  {
+   "text": "You'd get a full AI audit of your marketing, plus a fix list you'd start today, because it's already in order, in the order that actually pays back.",
+   "speed": 93,
+   "pitch_factor": 0.985,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 14.337,
+   "speech_sec": 5.199
+  },
+  {
+   "text": "Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody wants to show you.",
+   "speed": 97,
+   "pitch_factor": 1.043,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 20.486,
+   "speech_sec": 3.023
+  },
+  {
+   "text": "Tap the link \u2014 free audit \u2014 no, actually, see the difference yourself, you know, before another week leaks away.",
+   "speed": 91,
+   "pitch_factor": 1.015,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 23.86,
+   "speech_sec": 3.844
+  }
+ ]
+}

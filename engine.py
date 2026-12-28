@@ -3,7 +3,7 @@
 Intake -> Brand DNA -> hooks/scripts (AIDA/PAS/BAB/4U/FAB) -> variants ->
 captions -> 90-gate score -> vertical video render -> export/publish queue ->
 analytics loop. Stdlib + ffmpeg only. No credits, no service fee."""
-import json, re, html, signal, subprocess, hashlib, urllib.request, urllib.parse, pathlib
+import json, re, html, signal, subprocess, hashlib, urllib.request, urllib.parse, pathlib, time
 from pathlib import Path
 ROOT = Path(__file__).parent
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -200,6 +200,9 @@ def synth_voice(v,out):
     """Per-phrase humanized synth via /opt/hatch/bin/tts named voices,
     varied rate/pitch/pauses. FAIL-CLOSED: no tts route = SEND_BACK.
     NEVER edge-tts/generic fallback (owner 2026-12-27). Silent = SEND_BACK."""
+    # Prevention gate (2026-12-28): tts resolves relative --output
+    # against ~/workspace, not cwd -> ok/rc=0 but file elsewhere.
+    out=Path(out).resolve()
     wav=Path(out).parent/(Path(out).stem+".voice.mp3")
     wav.parent.mkdir(parents=True,exist_ok=True)
     if not pathlib.Path(TTS_BIN).exists():
@@ -213,11 +216,17 @@ def synth_voice(v,out):
         speed=speeds[(i+seed)%len(speeds)]-(6 if emph else 0)
         pitch=pitches[(i+seed)%len(pitches)]+(0.015 if emph else 0)
         raw=wav.parent/f".{Path(out).stem}.ph{i}.mp3"
-        r=subprocess.run([TTS_BIN,"speak","--voice",voice,"--speed",str(speed),
-                          "--output",str(raw),"--text-stdin"],input=txt,
-                         capture_output=True,text=True,timeout=300)
+        # Prevention gate (2026-12-28): intermittent disk quota makes tts
+        # report ok/rc=0 with missing/short file; retry with backoff
+        # instead of SEND_BACK on first transient write failure.
+        for attempt in range(6):
+            r=subprocess.run([TTS_BIN,"speak","--voice",voice,"--speed",str(speed),
+                              "--output",str(raw),"--text-stdin"],input=txt,
+                             capture_output=True,text=True,timeout=300)
+            if not r.returncode and raw.exists() and _dur(raw)>=0.3: break
+            time.sleep(15*(attempt+1))
         if r.returncode or not raw.exists() or _dur(raw)<0.3:
-            raise RuntimeError(f"AUDIO GATE SEND_BACK phrase {i} synth failed rc={r.returncode} {r.stderr[-300:]}")
+            raise RuntimeError(f"AUDIO GATE SEND_BACK phrase {i} synth failed rc={r.returncode} out={r.stdout[-200:]} err={r.stderr[-300:]}")
         seg=wav.parent/f".{Path(out).stem}.seg{i}.wav"
         # pitch shift without tempo change; then exact silence gap (no SFX)
         fc=(f"asetrate=48000*{pitch:.4f},aresample=48000,atempo={1/pitch:.4f},"

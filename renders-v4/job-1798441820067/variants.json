@@ -1,0 +1,2511 @@
+{
+ "product": {
+  "name": "Newark AI Audit",
+  "pain": "losing customers to competitors online",
+  "benefit": "a full AI audit of your marketing",
+  "topic": "local business marketing",
+  "price": "Free audit",
+  "audience": "Newark business owners",
+  "cta": "Tap the link \u2014 free audit",
+  "scene": "customers searching online and choosing your competitor",
+  "mechanism": "audits your marketing and ranks every fix"
+ },
+ "variants": [
+  {
+   "id": "3b42e3c0",
+   "framework": "PAS",
+   "hook": "Wait. Newark business owners \u2014 losing customers to competitors online is quietly draining your money.",
+   "script": "Wait. Newark business owners \u2014 losing customers to competitors online is quietly draining your money. [pause 380ms] Look, picture it \u2014 well, you know this scene. Customers searching online and choosing your competitor. [breath] That's the trap, and honestly, look, it doesn't announce itself. [pause 640ms] Newark AI Audit audits your marketing and ranks every fix \u2014 wait, I mean let me say that plainer. It shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff, honestly, you know? [breath] You get a full AI audit of your marketing in 7 days, ranked by what pays back fastest, so you're not guessing anymore. [pause 460ms] Tap the link \u2014 free audit \u2014 no, actually, don't wait on this one. Well, another week of guessing costs more than *looking*.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "owner",
+   "headline": "Wait. Newark business owners",
+   "product": "Newark AI Audit",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Wait. Newark business owners"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "\u2014 losing customers to"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "competitors online is quietly"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "draining your money. Look,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "picture it \u2014 well,"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "you know this scene."
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "Customers searching online and"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "choosing your competitor. That's"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "the trap, and honestly,"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "look, it doesn't announce"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "itself. Newark AI Audit"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "audits your marketing and"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "ranks every fix \u2014"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "wait, I mean let"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "me say that plainer."
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "It shows you what's"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "leaking, what's working, and"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "what you'd fix first."
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "Straight questions. No fluff,"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "honestly, you know? You"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "get a full AI"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "audit of your marketing"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "in 7 days, ranked"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "by what pays back"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "fastest, so you're not"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "guessing anymore. Tap the"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "link \u2014 free audit"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "\u2014 no, actually, don't"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "wait on this one."
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "Well, another week of"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "guessing costs more than"
+    },
+    {
+     "start": 47.69,
+     "end": 48.59,
+     "text": "looking."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.8,
+    "overall": 95,
+    "verdict": "PASS"
+   },
+   "voice_evidence": {
+    "engine": "tts:/opt/hatch/bin/tts",
+    "voice_name": "avocado_v2:vincent",
+    "avatar": "owner",
+    "edge_tts_used": false,
+    "generic": false,
+    "sfx_between_speech_count": 0,
+    "phrases": [
+     {
+      "text": "Wait.",
+      "speed": 108,
+      "pitch_factor": 0.97,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 0.507
+     },
+     {
+      "text": "Newark business owners \u2014 losing customers to competitors online is quietly draining your money.",
+      "speed": 95,
+      "pitch_factor": 1.03,
+      "gap_ms": 380,
+      "emphasis": false,
+      "start": 0.787,
+      "speech_sec": 3.415
+     },
+     {
+      "text": "Look, picture it \u2014 well, you know this scene.",
+      "speed": 102,
+      "pitch_factor": 0.99,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 4.581,
+      "speech_sec": 1.584
+     },
+     {
+      "text": "Customers searching online and choosing your competitor.",
+      "speed": 90,
+      "pitch_factor": 1.02,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 6.505,
+      "speech_sec": 2.309
+     },
+     {
+      "text": "That's the trap, and honestly, look, it doesn't announce itself.",
+      "speed": 106,
+      "pitch_factor": 0.975,
+      "gap_ms": 640,
+      "emphasis": false,
+      "start": 9.334,
+      "speech_sec": 2.205
+     },
+     {
+      "text": "Newark AI Audit audits your marketing and ranks every fix \u2014 wait, I mean let me say that plainer.",
+      "speed": 98,
+      "pitch_factor": 1.01,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 12.179,
+      "speech_sec": 3.459
+     },
+     {
+      "text": "It shows you what's leaking, what's working, and what you'd fix first.",
+      "speed": 87,
+      "pitch_factor": 1.0,
+      "gap_ms": 950,
+      "emphasis": true,
+      "start": 16.058,
+      "speech_sec": 2.626
+     },
+     {
+      "text": "Straight questions.",
+      "speed": 103,
+      "pitch_factor": 1.028,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 19.634,
+      "speech_sec": 0.761
+     },
+     {
+      "text": "No fluff, honestly, you know?",
+      "speed": 97,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 20.916,
+      "speech_sec": 1.211
+     },
+     {
+      "text": "You get a full AI audit of your marketing in 7 days, ranked by what pays back fastest, so you're not guessing anymore.",
+      "speed": 104,
+      "pitch_factor": 1.025,
+      "gap_ms": 460,
+      "emphasis": false,
+      "start": 22.476,
+      "speech_sec": 4.035
+     },
+     {
+      "text": "Tap the link \u2014 free audit \u2014 no, actually, don't wait on this one.",
+      "speed": 92,
+      "pitch_factor": 0.98,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 26.971,
+      "speech_sec": 2.443
+     },
+     {
+      "text": "Well, another week of guessing costs more than looking.",
+      "speed": 95,
+      "pitch_factor": 1.03,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 29.754,
+      "speech_sec": 2.152
+     }
+    ]
+   }
+  },
+  {
+   "id": "6f540ca9",
+   "framework": "comparison",
+   "hook": "Your competitor just fixed this. You haven't. Yet.",
+   "script": "Your competitor just fixed this. You haven't. Yet. [pause 375ms] The old way? Slow. Vague. Expensive, and honestly, you'd feel it. [breath] Newark AI Audit? Well, that's specific, *ranked*, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand. [pause 645ms] You'd get a full AI audit of your marketing, plus a fix list you'd start today, because it's already in order, in the order that actually pays back. [pause 950ms] Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody *wants* to show you. [breath] Tap the link \u2014 free audit \u2014 no, actually, see the *difference* yourself, you know, before another week *leaks* away. [pause 465ms]",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "reginald",
+   "headline": "Your competitor just fixed this. You haven't. Yet.",
+   "product": "Newark AI Audit",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Your competitor just fixed"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "this. You haven't. Yet."
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "The old way? Slow."
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Vague. Expensive, and honestly,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "you'd feel it. Newark"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "AI Audit? Well, that's"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "specific, ranked, and done"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "in 7 days, and"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "it doesn't make you"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "sit through a sales"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "call to find out"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "where you stand. You'd"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "get a full AI"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "audit of your marketing,"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "plus a fix list"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "you'd start today, because"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "it's already in order,"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "in the order that"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "actually pays back. Honestly,"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "that's the difference nobody"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "shows you \u2014 wait,"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "I mean nobody wants"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "to show you. Tap"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "the link \u2014 free"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "audit \u2014 no, actually,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "see the difference yourself,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "you know, before another"
+    },
+    {
+     "start": 41.54,
+     "end": 42.69,
+     "text": "week leaks away."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.5,
+    "overall": 95,
+    "verdict": "PASS"
+   },
+   "voice_evidence": {
+    "engine": "tts:/opt/hatch/bin/tts",
+    "voice_name": "avocado_v2:magnus",
+    "avatar": "reginald",
+    "edge_tts_used": false,
+    "generic": false,
+    "sfx_between_speech_count": 0,
+    "phrases": [
+     {
+      "text": "Your competitor just fixed this.",
+      "speed": 104,
+      "pitch_factor": 1.025,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 1.227
+     },
+     {
+      "text": "You haven't.",
+      "speed": 92,
+      "pitch_factor": 0.98,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 1.507,
+      "speech_sec": 0.828
+     },
+     {
+      "text": "Yet.",
+      "speed": 101,
+      "pitch_factor": 1.015,
+      "gap_ms": 375,
+      "emphasis": false,
+      "start": 2.756,
+      "speech_sec": 0.331
+     },
+     {
+      "text": "The old way?",
+      "speed": 108,
+      "pitch_factor": 0.97,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 3.462,
+      "speech_sec": 0.644
+     },
+     {
+      "text": "Slow.",
+      "speed": 95,
+      "pitch_factor": 1.03,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 4.626,
+      "speech_sec": 0.372
+     },
+     {
+      "text": "Vague.",
+      "speed": 102,
+      "pitch_factor": 0.99,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 5.278,
+      "speech_sec": 0.414
+     },
+     {
+      "text": "Expensive, and honestly, you'd feel it.",
+      "speed": 90,
+      "pitch_factor": 1.02,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 6.112,
+      "speech_sec": 1.749
+     },
+     {
+      "text": "Newark AI Audit?",
+      "speed": 106,
+      "pitch_factor": 0.975,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 8.211,
+      "speech_sec": 0.945
+     },
+     {
+      "text": "Well, that's specific, ranked, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand.",
+      "speed": 92,
+      "pitch_factor": 1.025,
+      "gap_ms": 645,
+      "emphasis": true,
+      "start": 9.676,
+      "speech_sec": 4.017
+     },
+     {
+      "text": "You'd get a full AI audit of your marketing, plus a fix list you'd start today, because it's already in order, in the order that actually pays back.",
+      "speed": 93,
+      "pitch_factor": 0.985,
+      "gap_ms": 950,
+      "emphasis": false,
+      "start": 14.337,
+      "speech_sec": 5.199
+     },
+     {
+      "text": "Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody wants to show you.",
+      "speed": 97,
+      "pitch_factor": 1.043,
+      "gap_ms": 350,
+      "emphasis": true,
+      "start": 20.486,
+      "speech_sec": 3.023
+     },
+     {
+      "text": "Tap the link \u2014 free audit \u2014 no, actually, see the difference yourself, you know, before another week leaks away.",
+      "speed": 91,
+      "pitch_factor": 1.015,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 23.86,
+      "speech_sec": 3.844
+     }
+    ]
+   }
+  },
+  {
+   "id": "175c401b",
+   "framework": "4U",
+   "hook": "3 warning signs losing customers to competitors online is about to cost you real money.",
+   "script": "3 warning signs losing customers to competitors online is about to cost you real money. [pause 360ms] Look, sign one: results swing and nobody knows why. Sign two? [breath] Effort's up, payoff's down. [breath] Sign three \u2014 well, you know this one. Customers searching online and choosing your competitor. [pause 660ms] Sound familiar? Honestly, look, it should, because that's exactly who Newark AI Audit was built for. [pause 950ms] You'd get a full AI audit of your marketing in 7 days, every weak spot scored, *ranked*, and fixable, so you're not throwing money at the wrong problem \u2014 wait, I mean the *expensive* problem. [breath] Find the leak. Fix the leak. [pause 470ms] Tap the link \u2014 free audit now \u2014 no, actually, don't, you know, wait until it costs you another month of *guessing*.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "maya",
+   "headline": "3 warning signs losing customers to competitors online is ab",
+   "product": "Newark AI Audit",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "3 warning signs losing"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "customers to competitors online"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "is about to cost"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "you real money. Look,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "sign one: results swing"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "and nobody knows why."
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "Sign two? Effort's up,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "payoff's down. Sign three"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "\u2014 well, you know"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "this one. Customers searching"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "online and choosing your"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "competitor. Sound familiar? Honestly,"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "look, it should, because"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "that's exactly who Newark"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "AI Audit was built"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "for. You'd get a"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "your marketing in 7"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "days, every weak spot"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "scored, ranked, and fixable,"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "so you're not throwing"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "money at the wrong"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "problem \u2014 wait, I"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "mean the expensive problem."
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "Find the leak. Fix"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "the leak. Tap the"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "link \u2014 free audit"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "now \u2014 no, actually,"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "don't, you know, wait"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "until it costs you"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "another month of guessing."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 90.6,
+    "overall": 95,
+    "verdict": "PASS"
+   },
+   "voice_evidence": {
+    "engine": "tts:/opt/hatch/bin/tts",
+    "voice_name": "avocado_v2:MAI_01",
+    "avatar": "maya",
+    "edge_tts_used": false,
+    "generic": false,
+    "sfx_between_speech_count": 0,
+    "phrases": [
+     {
+      "text": "3 warning signs losing customers to competitors online is about to cost you real money.",
+      "speed": 103,
+      "pitch_factor": 1.028,
+      "gap_ms": 360,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 2.968
+     },
+     {
+      "text": "Look, sign one: results swing and nobody knows why.",
+      "speed": 97,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 3.328,
+      "speech_sec": 2.127
+     },
+     {
+      "text": "Sign two?",
+      "speed": 104,
+      "pitch_factor": 1.025,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 5.874,
+      "speech_sec": 0.65
+     },
+     {
+      "text": "Effort's up, payoff's down.",
+      "speed": 92,
+      "pitch_factor": 0.98,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 6.874,
+      "speech_sec": 1.242
+     },
+     {
+      "text": "Sign three \u2014 well, you know this one.",
+      "speed": 101,
+      "pitch_factor": 1.015,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 8.636,
+      "speech_sec": 1.323
+     },
+     {
+      "text": "Customers searching online and choosing your competitor.",
+      "speed": 108,
+      "pitch_factor": 0.97,
+      "gap_ms": 660,
+      "emphasis": false,
+      "start": 10.239,
+      "speech_sec": 1.536
+     },
+     {
+      "text": "Sound familiar?",
+      "speed": 95,
+      "pitch_factor": 1.03,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 12.436,
+      "speech_sec": 0.647
+     },
+     {
+      "text": "Honestly, look, it should, because that's exactly who Newark AI Audit was built for.",
+      "speed": 102,
+      "pitch_factor": 0.99,
+      "gap_ms": 950,
+      "emphasis": false,
+      "start": 13.423,
+      "speech_sec": 2.713
+     },
+     {
+      "text": "You'd get a full AI audit of your marketing in 7 days, every weak spot scored, ranked, and fixable, so you're not throwing money at the wrong problem \u2014 wait, I mean the expensive problem.",
+      "speed": 84,
+      "pitch_factor": 1.035,
+      "gap_ms": 350,
+      "emphasis": true,
+      "start": 17.086,
+      "speech_sec": 7.28
+     },
+     {
+      "text": "Find the leak.",
+      "speed": 106,
+      "pitch_factor": 0.975,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 24.716,
+      "speech_sec": 0.606
+     },
+     {
+      "text": "Fix the leak.",
+      "speed": 98,
+      "pitch_factor": 1.01,
+      "gap_ms": 470,
+      "emphasis": false,
+      "start": 25.742,
+      "speech_sec": 0.636
+     },
+     {
+      "text": "Tap the link \u2014 free audit now \u2014 no, actually, don't, you know, wait until it costs you another month of guessing.",
+      "speed": 87,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 26.848,
+      "speech_sec": 3.556
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3b33930",
+   "framework": "BAB",
+   "hook": "What if a full AI audit of your marketing started this week, not someday?",
+   "script": "What if a full AI audit of your marketing started this week, not someday? [pause 420ms] Look, before? Guessing. Discounting. Hoping something sticks. [breath] After \u2014 well, honestly, that's a full AI audit of your marketing, with a plan you'd actually follow on a busy week, not some fantasy schedule. [pause 680ms] The bridge is Newark AI Audit, and it doesn't sugarcoat it. It scores what's working, exposes what isn't \u2014 wait, I mean it names the *exact* weak spot. [pause 950ms] Then it hands you the moves in order. First. Second. Third. [breath] Only Free audit. Tap the link \u2014 free audit \u2014 no, actually, start the *after* picture today, because, you know, *someday* isn't a plan. [pause 440ms]",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "sofia",
+   "headline": "What if a full AI audit of your marketing started this week,",
+   "product": "Newark AI Audit",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "What if a full"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "AI audit of your"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "marketing started this week,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "not someday? Look, before?"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Guessing. Discounting. Hoping something"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "sticks. After \u2014 well,"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "honestly, that's a full"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "AI audit of your"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "marketing, with a plan"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "you'd actually follow on"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "a busy week, not"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "some fantasy schedule. The"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "bridge is Newark AI"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "Audit, and it doesn't"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "sugarcoat it. It scores"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "what's working, exposes what"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "isn't \u2014 wait, I"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "mean it names the"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "exact weak spot. Then"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "it hands you the"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "moves in order. First."
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "Second. Third. Only Free"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "audit. Tap the link"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "\u2014 free audit \u2014"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "no, actually, start the"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "after picture today, because,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "you know, someday isn't"
+    },
+    {
+     "start": 41.54,
+     "end": 42.44,
+     "text": "a plan."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 91.2,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "d34bc8f3",
+   "framework": "UGC",
+   "hook": "POV: the leak finally has a name \u2014 and a fix.",
+   "script": "POV: the leak finally has a name \u2014 and a fix. [pause 370ms] Look, honestly, I expected another free download that doesn't really say anything. Wrong. [breath] The questions were about my shop, my customers, my numbers \u2014 well, you know, the stuff I actually lose sleep over. [pause 670ms] Then \u2014 [breath] boom. Weak spots in plain English, *ranked* by what they're costing me. [pause 950ms] I fixed number *one* that same week, and honestly, you know what? \u2014 wait, I mean I started it that week, and it wasn't even the thing I'd have guessed. [breath] Newark AI Audit delivered a full AI audit of your marketing, and that's not hype, that's just what happened. Tap the link \u2014 free audit, link's right there \u2014 no, actually, go *look* before you scroll, honestly, you know past it. [pause 440ms]",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "derek",
+   "headline": "POV: the leak finally has a name",
+   "product": "Newark AI Audit",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "POV: the leak finally"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "has a name \u2014"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "and a fix. Look,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "honestly, I expected another"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "free download that doesn't"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "really say anything. Wrong."
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "The questions were about"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "my shop, my customers,"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "my numbers \u2014 well,"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "you know, the stuff"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "I actually lose sleep"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "over. Then \u2014 boom."
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "Weak spots in plain"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "English, ranked by what"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "they're costing me. I"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "fixed number one that"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "same week, and honestly,"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "you know what? \u2014"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "wait, I mean I"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "started it that week,"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "and it wasn't even"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "the thing I'd have"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "guessed. Newark AI Audit"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "delivered a full AI"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "audit of your marketing,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "and that's not hype,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "that's just what happened."
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "free audit, link's right"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "there \u2014 no, actually,"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "go look before you"
+    },
+    {
+     "start": 47.69,
+     "end": 49.23,
+     "text": "scroll, honestly, you know"
+    },
+    {
+     "start": 49.23,
+     "end": 50.13,
+     "text": "past it."
+    }
+   ],
+   "score": {
+    "hook": 95,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.0,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "4ee96ff5",
+   "framework": "UGC",
+   "hook": "I almost skipped this. Biggest mistake I nearly made.",
+   "script": "I almost skipped this. Biggest mistake I nearly made. [pause 370ms] Look, honestly, I expected another free download that doesn't really say anything. Wrong. [breath] The questions were about my shop, my customers, my numbers \u2014 well, you know, the stuff I actually lose sleep over. [pause 670ms] Then \u2014 [breath] boom. Weak spots in plain English, *ranked* by what they're costing me. [pause 950ms] I fixed number *one* that same week, and honestly, you know what? \u2014 wait, I mean I started it that week, and it wasn't even the thing I'd have guessed. [breath] Newark AI Audit delivered a full AI audit of your marketing, and that's not hype, that's just what happened. Tap the link \u2014 free audit, link's right there \u2014 no, actually, go *look* before you scroll, honestly, you know past it. [pause 440ms]",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "priya",
+   "headline": "I almost skipped this. Biggest mistake I nearly made.",
+   "product": "Newark AI Audit",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "I almost skipped this."
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "Biggest mistake I nearly"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "made. Look, honestly, I"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "expected another free download"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "that doesn't really say"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "anything. Wrong. The questions"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "were about my shop,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "my customers, my numbers"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "\u2014 well, you know,"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "the stuff I actually"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "lose sleep over. Then"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "\u2014 boom. Weak spots"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "in plain English, ranked"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "by what they're costing"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "me. I fixed number"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "one that same week,"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "and honestly, you know"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "what? \u2014 wait, I"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "mean I started it"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "that week, and it"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "wasn't even the thing"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "I'd have guessed. Newark"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "AI Audit delivered a"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "your marketing, and that's"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "not hype, that's just"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "what happened. Tap the"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "link \u2014 free audit,"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "link's right there \u2014"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "no, actually, go look"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "before you scroll, honestly,"
+    },
+    {
+     "start": 47.69,
+     "end": 49.23,
+     "text": "you know past it."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.1,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "87437a17",
+   "framework": "social-proof",
+   "hook": "Stop guessing. Start here. 1,000 already did.",
+   "script": "Stop guessing. Start here. 1,000 already did. [pause 385ms] Newark business owners aren't switching, look, because it's trendy. They're switching because guessing got too expensive. [breath] Well, you know how that math goes. [pause 655ms] Newark AI Audit gives you a full AI audit of your marketing \u2014 specific score, *ranked* fixes, plain English, none of that vague motivational stuff that doesn't change anything. [pause 950ms] Honestly, it's the order that matters most. Fix the wrong thing first and you're just busy \u2014 wait, I mean busy and still *leaking*. [breath] Only Free audit. Tap the link \u2014 free audit and join them \u2014 no, actually, get there, you know, before your *competitor* does. [pause 455ms]",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "jake",
+   "headline": "Stop guessing. Start here. 1,000 already did.",
+   "product": "Newark AI Audit",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Stop guessing. Start here."
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "1,000 already did. Newark"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "business owners aren't switching,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "look, because it's trendy."
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "They're switching because guessing"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "got too expensive. Well,"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "you know how that"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "math goes. Newark AI"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "Audit gives you a"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "your marketing \u2014 specific"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "score, ranked fixes, plain"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "English, none of that"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "vague motivational stuff that"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "doesn't change anything. Honestly,"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "it's the order that"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "matters most. Fix the"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "wrong thing first and"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "you're just busy \u2014"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "wait, I mean busy"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "and still leaking. Only"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "Free audit. Tap the"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "link \u2014 free audit"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "and join them \u2014"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "no, actually, get there,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "you know, before your"
+    },
+    {
+     "start": 40.0,
+     "end": 40.9,
+     "text": "competitor does."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 92,
+    "liveliness": 95,
+    "specificity": 96,
+    "human_ness": 93.6,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "c9a17a0c",
+   "framework": "PAS",
+   "hook": "The 1 mistake hiding inside local business marketing right now.",
+   "script": "The 1 mistake hiding inside local business marketing right now. [pause 380ms] Look, picture it \u2014 well, you know this scene. Customers searching online and choosing your competitor. [breath] That's the trap, and honestly, look, it doesn't announce itself. [pause 640ms] Newark AI Audit audits your marketing and ranks every fix \u2014 wait, I mean let me say that plainer. It shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff, honestly, you know? [breath] You get a full AI audit of your marketing in 7 days, ranked by what pays back fastest, so you're not guessing anymore. [pause 460ms] Tap the link \u2014 free audit \u2014 no, actually, don't wait on this one. Well, another week of guessing costs more than *looking*.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "owner",
+   "headline": "The 1 mistake hiding inside local business marketing right n",
+   "product": "Newark AI Audit",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "The 1 mistake hiding"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "inside local business marketing"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "right now. Look, picture"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "it \u2014 well, you"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "know this scene. Customers"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "searching online and choosing"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "your competitor. That's the"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "trap, and honestly, look,"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "it doesn't announce itself."
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "Newark AI Audit audits"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "your marketing and ranks"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "every fix \u2014 wait,"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "I mean let me"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "say that plainer. It"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "shows you what's leaking,"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "what's working, and what"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "you'd fix first. Straight"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "questions. No fluff, honestly,"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "you know? You get"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "a full AI audit"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "of your marketing in"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "7 days, ranked by"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "what pays back fastest,"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "so you're not guessing"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "anymore. Tap the link"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "\u2014 free audit \u2014"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "no, actually, don't wait"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "on this one. Well,"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "another week of guessing"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "costs more than looking."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 93.6,
+    "overall": 95,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "47f093c5",
+   "framework": "curiosity",
+   "hook": "Nobody shows you this part of local business marketing. Watch.",
+   "script": "Nobody shows you this part of local business marketing. Watch. [pause 400ms] Newark AI Audit goes after the one part everyone ignores, and honestly, that's exactly where the money's hiding. [breath] Look, not the obvious stuff. The quiet stuff. [pause 660ms] The result is a full AI audit of your marketing, and it doesn't make you decode a consultant's report to get there \u2014 wait, I mean you'll actually understand what you're reading. [pause 950ms] Want to see your *blind* spot? [breath] Well, that's the whole game, isn't it? You can't fix what you can't *see*. [pause 460ms] Tap the link \u2014 free audit and find out in minutes \u2014 no, actually, find out, you know, before your *competitor* fixes *theirs*.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "marcus",
+   "headline": "Nobody shows you this part of local business marketing. Watc",
+   "product": "Newark AI Audit",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Nobody shows you this"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "part of local business"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "marketing. Watch. Newark AI"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Audit goes after the"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "one part everyone ignores,"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "and honestly, that's exactly"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "where the money's hiding."
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "Look, not the obvious"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "stuff. The quiet stuff."
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "The result is a"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "your marketing, and it"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "doesn't make you decode"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "a consultant's report to"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "get there \u2014 wait,"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "I mean you'll actually"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "understand what you're reading."
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "Want to see your"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "blind spot? Well, that's"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "the whole game, isn't"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "it? You can't fix"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "what you can't see."
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "free audit and find"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "out in minutes \u2014"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "no, actually, find out,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "you know, before your"
+    },
+    {
+     "start": 41.54,
+     "end": 42.69,
+     "text": "competitor fixes theirs."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 93,
+    "human_ness": 90.6,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "dc892daa",
+   "framework": "comparison",
+   "hook": "Before you spend another dollar on the old way, see this.",
+   "script": "Before you spend another dollar on the old way, see this. [pause 375ms] The old way? Slow. Vague. Expensive, and honestly, you'd feel it. [breath] Newark AI Audit? Well, that's specific, *ranked*, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand. [pause 645ms] You'd get a full AI audit of your marketing, plus a fix list you'd start today, because it's already in order, in the order that actually pays back. [pause 950ms] Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody *wants* to show you. [breath] Tap the link \u2014 free audit \u2014 no, actually, see the *difference* yourself, you know, before another week *leaks* away. [pause 465ms]",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "reginald",
+   "headline": "Before you spend another dollar on the old way, see this.",
+   "product": "Newark AI Audit",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Before you spend another"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "dollar on the old"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "way, see this. The"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "old way? Slow. Vague."
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "Expensive, and honestly, you'd"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "feel it. Newark AI"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "Audit? Well, that's specific,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "ranked, and done in"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "7 days, and it"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "doesn't make you sit"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "through a sales call"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "to find out where"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "you stand. You'd get"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "a full AI audit"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "of your marketing, plus"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "a fix list you'd"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "start today, because it's"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "already in order, in"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "the order that actually"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "pays back. Honestly, that's"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "the difference nobody shows"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "you \u2014 wait, I"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "mean nobody wants to"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "show you. Tap the"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "link \u2014 free audit"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "\u2014 no, actually, see"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "the difference yourself, you"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "know, before another week"
+    },
+    {
+     "start": 43.08,
+     "end": 43.98,
+     "text": "leaks away."
+    }
+   ],
+   "score": {
+    "hook": 89,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.0,
+    "overall": 94,
+    "verdict": "SEND_BACK"
+   }
+  },
+  {
+   "id": "bd139a3b",
+   "framework": "BAB",
+   "hook": "7 days. That's all this took to change a full AI audit of your marketing.",
+   "script": "7 days. That's all this took to change a full AI audit of your marketing. [pause 420ms] Look, before? Guessing. Discounting. Hoping something sticks. [breath] After \u2014 well, honestly, that's a full AI audit of your marketing, with a plan you'd actually follow on a busy week, not some fantasy schedule. [pause 680ms] The bridge is Newark AI Audit, and it doesn't sugarcoat it. It scores what's working, exposes what isn't \u2014 wait, I mean it names the *exact* weak spot. [pause 950ms] Then it hands you the moves in order. First. Second. Third. [breath] Only Free audit. Tap the link \u2014 free audit \u2014 no, actually, start the *after* picture today, because, you know, *someday* isn't a plan. [pause 440ms]",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "maya",
+   "headline": "7 days. That's all this took to change a full AI audit of yo",
+   "product": "Newark AI Audit",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "7 days. That's all"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "this took to change"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "a full AI audit"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "of your marketing. Look,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "before? Guessing. Discounting. Hoping"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "something sticks. After \u2014"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "well, honestly, that's a"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "full AI audit of"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "your marketing, with a"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "plan you'd actually follow"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "on a busy week,"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "not some fantasy schedule."
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "The bridge is Newark"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "AI Audit, and it"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "doesn't sugarcoat it. It"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "scores what's working, exposes"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "what isn't \u2014 wait,"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "I mean it names"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "the exact weak spot."
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "Then it hands you"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "the moves in order."
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "First. Second. Third. Only"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "Free audit. Tap the"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "link \u2014 free audit"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "\u2014 no, actually, start"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "the after picture today,"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "because, you know, someday"
+    },
+    {
+     "start": 41.54,
+     "end": 42.69,
+     "text": "isn't a plan."
+    }
+   ],
+   "score": {
+    "hook": 92,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 91.2,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  },
+  {
+   "id": "5d9bb26a",
+   "framework": "curiosity",
+   "hook": "Free, specific, and brutally honest. Here's the catch: none.",
+   "script": "Free, specific, and brutally honest. Here's the catch: none. [pause 400ms] Newark AI Audit goes after the one part everyone ignores, and honestly, that's exactly where the money's hiding. [breath] Look, not the obvious stuff. The quiet stuff. [pause 660ms] The result is a full AI audit of your marketing, and it doesn't make you decode a consultant's report to get there \u2014 wait, I mean you'll actually understand what you're reading. [pause 950ms] Want to see your *blind* spot? [breath] Well, that's the whole game, isn't it? You can't fix what you can't *see*. [pause 460ms] Tap the link \u2014 free audit and find out in minutes \u2014 no, actually, find out, you know, before your *competitor* fixes *theirs*.",
+   "cta": "Tap the link \u2014 free audit",
+   "avatar": "marcus",
+   "headline": "Free, specific, and brutally honest. Here's the catch: none.",
+   "product": "Newark AI Audit",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Free, specific, and brutally"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "honest. Here's the catch:"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "none. Newark AI Audit"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "goes after the one"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "part everyone ignores, and"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "honestly, that's exactly where"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "the money's hiding. Look,"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "not the obvious stuff."
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "The quiet stuff. The"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "result is a full"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "AI audit of your"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "marketing, and it doesn't"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "make you decode a"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "consultant's report to get"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "there \u2014 wait, I"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "mean you'll actually understand"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "what you're reading. Want"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "to see your blind"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "spot? Well, that's the"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "whole game, isn't it?"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "You can't fix what"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "you can't see. Tap"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "the link \u2014 free"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "audit and find out"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "in minutes \u2014 no,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "actually, find out, you"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "know, before your competitor"
+    },
+    {
+     "start": 41.54,
+     "end": 42.44,
+     "text": "fixes theirs."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 93,
+    "human_ness": 90.9,
+    "overall": 94,
+    "verdict": "PASS"
+   }
+  }
+ ]
+}

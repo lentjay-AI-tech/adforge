@@ -50,6 +50,14 @@ def enqueue_next(key=None):
     return enqueue({k:v for k,v in prod.items() if k!="key"})
 
 def enqueue(product, when=None, channels=("outbox","shorts","reels","tiktok")):
+    # Prevention gate (2026-12-28): never stack duplicates of a product
+    # already queued (7 stale CFB duplicates accumulated 2026-12-27).
+    for f in sorted(Q.glob("job-*.json")):
+        try: old=json.loads(f.read_text())
+        except Exception: continue
+        if old.get("status")=="queued" and \
+           old.get("product",{}).get("name")==product.get("name"):
+            return {**old,"deduped":True}
     jid=f"job-{int(time.time()*1000)}"
     job={"id":jid,"product":product,"channels":list(channels),
          "run_at":when or datetime.now(timezone.utc).isoformat(),"status":"queued"}
@@ -80,9 +88,12 @@ def run_job(job,s):
        (ROOT.parent/"pipeline-core"/"heavy_lock.py").exists():
         key=next((p["key"] for p in PRODUCTS
                   if p["name"]==job["product"].get("name")),"sovereign")
-        raise RuntimeError("LOCAL_HEAVY_BLOCKED_GITHUB_ONLY: dispatch "
-            f"`gh workflow run adforge.yml -f product={key}`, download "
-            "adforge-outbox artifact, merge, mark local job superseded_by")
+        # v4: GitHub tick retired (no tts route there, edge-tts banned).
+        # Sanctioned route: local tick inside heavy_lock admission.
+        raise RuntimeError("LOCAL_HEAVY_BLOCKED: run tick inside heavy-lock: "
+            "ADFORGE_ALLOW_LOCAL_RENDER=1 python3 "
+            "~/workspace/pipeline-core/heavy_lock.py long "
+            f"adforge-{key} -- python3 automation.py tick")
     pkg=engine.package(job["product"], OUT/job["id"], n=12, render_top=3,
                        image=job["product"].get("image_file",""))
     passed=[v for v in pkg["variants"] if v["score"]["verdict"]=="PASS"]
@@ -107,7 +118,12 @@ def tick():
     s=state(); now=datetime.now(timezone.utc); did=0
     for f in sorted(Q.glob("job-*.json")):
         try: job=json.loads(f.read_text())
-        except Exception: continue
+        except Exception as e:
+            # Prevention gate (2026-12-28): corrupt queue file was
+            # silently skipped forever (0-byte job-1798399849648).
+            # Quarantine-mark it (no deletion) so state is visible.
+            f.write_text(json.dumps({"id":f.stem,"status":"quarantined",
+                "error":f"corrupt queue json: {e}"},indent=1)); continue
         if job.get("status")!="queued": continue
         if datetime.fromisoformat(job["run_at"].replace("Z","+00:00"))>now: continue
         job["status"]="running"; f.write_text(json.dumps(job,indent=1))

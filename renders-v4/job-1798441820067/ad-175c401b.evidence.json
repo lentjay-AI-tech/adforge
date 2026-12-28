@@ -1,0 +1,118 @@
+{
+ "engine": "tts:/opt/hatch/bin/tts",
+ "voice_name": "avocado_v2:MAI_01",
+ "avatar": "maya",
+ "edge_tts_used": false,
+ "generic": false,
+ "sfx_between_speech_count": 0,
+ "phrases": [
+  {
+   "text": "3 warning signs losing customers to competitors online is about to cost you real money.",
+   "speed": 103,
+   "pitch_factor": 1.028,
+   "gap_ms": 360,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 2.968
+  },
+  {
+   "text": "Look, sign one: results swing and nobody knows why.",
+   "speed": 97,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 3.328,
+   "speech_sec": 2.127
+  },
+  {
+   "text": "Sign two?",
+   "speed": 104,
+   "pitch_factor": 1.025,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 5.874,
+   "speech_sec": 0.65
+  },
+  {
+   "text": "Effort's up, payoff's down.",
+   "speed": 92,
+   "pitch_factor": 0.98,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 6.874,
+   "speech_sec": 1.242
+  },
+  {
+   "text": "Sign three \u2014 well, you know this one.",
+   "speed": 101,
+   "pitch_factor": 1.015,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 8.636,
+   "speech_sec": 1.323
+  },
+  {
+   "text": "Customers searching online and choosing your competitor.",
+   "speed": 108,
+   "pitch_factor": 0.97,
+   "gap_ms": 660,
+   "emphasis": false,
+   "start": 10.239,
+   "speech_sec": 1.536
+  },
+  {
+   "text": "Sound familiar?",
+   "speed": 95,
+   "pitch_factor": 1.03,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 12.436,
+   "speech_sec": 0.647
+  },
+  {
+   "text": "Honestly, look, it should, because that's exactly who Newark AI Audit was built for.",
+   "speed": 102,
+   "pitch_factor": 0.99,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 13.423,
+   "speech_sec": 2.713
+  },
+  {
+   "text": "You'd get a full AI audit of your marketing in 7 days, every weak spot scored, ranked, and fixable, so you're not throwing money at the wrong problem \u2014 wait, I mean the expensive problem.",
+   "speed": 84,
+   "pitch_factor": 1.035,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 17.086,
+   "speech_sec": 7.28
+  },
+  {
+   "text": "Find the leak.",
+   "speed": 106,
+   "pitch_factor": 0.975,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 24.716,
+   "speech_sec": 0.606
+  },
+  {
+   "text": "Fix the leak.",
+   "speed": 98,
+   "pitch_factor": 1.01,
+   "gap_ms": 470,
+   "emphasis": false,
+   "start": 25.742,
+   "speech_sec": 0.636
+  },
+  {
+   "text": "Tap the link \u2014 free audit now \u2014 no, actually, don't, you know, wait until it costs you another month of guessing.",
+   "speed": 87,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 26.848,
+   "speech_sec": 3.556
+  }
+ ]
+}
