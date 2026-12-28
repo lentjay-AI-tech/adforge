@@ -4,7 +4,7 @@ publish adapters -> analytics loop -> watchdog. Runs forever, self-heals.
 Publish adapters: outbox (always), Postiz/YouTube/Meta when creds present in env
 (POSTIZ_API_KEY / YT_TOKEN_FILE / META_ACCESS_TOKEN) — never invents creds,
 never spends ad money (campaign launch = draft only, owner approves spend)."""
-import json, os, time, sys, traceback
+import json, os, re, time, sys, traceback
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 ROOT=Path(__file__).parent; sys.path.insert(0,str(ROOT))
@@ -63,14 +63,34 @@ def enqueue(product, when=None, channels=("outbox","shorts","reels","tiktok")):
          "run_at":when or datetime.now(timezone.utc).isoformat(),"status":"queued"}
     (Q/f"{jid}.json").write_text(json.dumps(job,indent=1)); return job
 
+_STAGE_CUE=re.compile(r"\[[^\]]*\]|\*")
+def _publish_text(text):
+    """Spoken words only: strip TTS stage cues/emphasis (2026-12-28 gate:
+    raw script was posted as caption verbatim, cues included)."""
+    return re.sub(r"\s+"," ",_STAGE_CUE.sub(" ",engine.spoken(text or ""))).strip()
+def _publish_ad(m, job):
+    # Link ONLY from an existing verified product/job field; never invent
+    # a destination. Absent verified source -> explicit null + flag.
+    prod=job.get("product",{})
+    link=next((prod[k] for k in ("link","url","destination_url") if prod.get(k)),None)
+    if link is not None and not re.match(r"https?://\S+$",str(link)):
+        raise ValueError(f"PUBLISH GATE SEND_BACK invalid destination link: {link!r}")
+    ad={"file":m["render"]["file"],"title":_publish_text(m.get("hook")),
+        "hook":m["hook"],"caption":_publish_text(m.get("script")),
+        "link":link,"link_status":"verified" if link else "missing-verified-source",
+        "score":m["score"]["overall"],"ab_group":m.get("ab_group"),
+        "test_variable":m.get("test_variable"),"prompt_version":m.get("prompt_version")}
+    # Prevention gate: nothing publish-dirty may be written as ready.
+    if not ad["title"] or not ad["caption"] or _STAGE_CUE.search(ad["title"]+ad["caption"]):
+        raise ValueError("PUBLISH GATE SEND_BACK title/caption empty or stage cues remain")
+    return ad
+
 def publish(pkg, job):
     """Export publish-ready packages per channel; live-post only with real creds."""
-    res=[]
+    res=[]; ads=[_publish_ad(m,job) for m in pkg["rendered"]]
     for ch in job["channels"]:
         manifest={"channel":ch,"product":job["product"].get("name"),
-          "ads":[{"file":m["render"]["file"],"hook":m["hook"],"caption":m["script"],
-                  "score":m["score"]["overall"],"ab_group":m.get("ab_group"),
-                  "test_variable":m.get("test_variable"),"prompt_version":m.get("prompt_version")} for m in pkg["rendered"]],
+          "ads":ads,
           "status":"ready","note":"draft — owner approves any ad spend"}
         if ch=="meta" and not os.environ.get("META_ACCESS_TOKEN"):
             manifest["status"]="draft-no-token"

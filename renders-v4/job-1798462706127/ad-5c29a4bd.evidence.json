@@ -1,0 +1,118 @@
+{
+ "engine": "tts:/opt/hatch/bin/tts",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "edge_tts_used": false,
+ "generic": false,
+ "sfx_between_speech_count": 0,
+ "phrases": [
+  {
+   "text": "Wait.",
+   "speed": 98,
+   "pitch_factor": 1.01,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 0.535
+  },
+  {
+   "text": "Small business owners \u2014 guessing why sales are flat is quietly draining your money.",
+   "speed": 93,
+   "pitch_factor": 0.985,
+   "gap_ms": 380,
+   "emphasis": false,
+   "start": 0.815,
+   "speech_sec": 2.887
+  },
+  {
+   "text": "Look, picture it \u2014 well, you know this scene.",
+   "speed": 103,
+   "pitch_factor": 1.028,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 4.082,
+   "speech_sec": 1.413
+  },
+  {
+   "text": "Busy all week, register still short, money leaking where you can't see it.",
+   "speed": 97,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 5.835,
+   "speech_sec": 2.612
+  },
+  {
+   "text": "That's the trap, and honestly, look, it doesn't announce itself.",
+   "speed": 104,
+   "pitch_factor": 1.025,
+   "gap_ms": 640,
+   "emphasis": false,
+   "start": 8.967,
+   "speech_sec": 2.35
+  },
+  {
+   "text": "Closed for Business Scorecard finds the cash leak and ranks the fixes \u2014 wait, I mean let me say that plainer.",
+   "speed": 92,
+   "pitch_factor": 0.98,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 11.957,
+   "speech_sec": 3.984
+  },
+  {
+   "text": "It shows you what's leaking, what's working, and what you'd fix first.",
+   "speed": 95,
+   "pitch_factor": 1.03,
+   "gap_ms": 950,
+   "emphasis": true,
+   "start": 16.361,
+   "speech_sec": 2.405
+  },
+  {
+   "text": "Straight questions.",
+   "speed": 108,
+   "pitch_factor": 0.97,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 19.715,
+   "speech_sec": 0.789
+  },
+  {
+   "text": "No fluff, honestly, you know?",
+   "speed": 95,
+   "pitch_factor": 1.03,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 21.024,
+   "speech_sec": 1.11
+  },
+  {
+   "text": "You get a clear score and fix list in 7 days, ranked by what pays back fastest, so you're not guessing anymore.",
+   "speed": 102,
+   "pitch_factor": 0.99,
+   "gap_ms": 460,
+   "emphasis": false,
+   "start": 22.484,
+   "speech_sec": 3.663
+  },
+  {
+   "text": "Tap the link \u2014 it's free \u2014 no, actually, don't wait on this one.",
+   "speed": 90,
+   "pitch_factor": 1.02,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 26.607,
+   "speech_sec": 2.472
+  },
+  {
+   "text": "Well, another week of guessing costs more than looking.",
+   "speed": 100,
+   "pitch_factor": 0.99,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 29.419,
+   "speech_sec": 1.96
+  }
+ ]
+}

@@ -26,3 +26,21 @@ assert "edge-tts\"," not in src and "[\"edge-tts\"" not in src and "en-US-Christ
 assert "beat-bed" not in src and "aevalsrc" not in src  # no beat bed between words
 assert engine.human_ness("The store closed because of debt. The shelves became empty over time. Customers stopped coming to the store.")<=90
 print("PASS v4 no edge-tts route, no beat bed, robotic script SEND_BACK")
+
+# Publish-clean gate (2026-12-28): caption/title carry spoken words only,
+# link only from verified product field, else explicit null + flag.
+import json as _json, pathlib as _pl, tempfile as _tf
+with _tf.TemporaryDirectory() as _td:
+    _out=automation.OUT; automation.OUT=_pl.Path(_td)
+    try:
+        _job={"id":"job-test","product":{"name":"Newark AI Audit"},"channels":["outbox"]}
+        _pkg={"rendered":[{"render":{"file":"/x/ad.mp4"},"hook":"Hook *here*.",
+          "script":"Hook here. [pause 380ms] Tap the link. [breath] *Now*.",
+          "score":{"overall":95},"ab_group":"A","test_variable":"hook","prompt_version":"t"}]}
+        automation.publish(_pkg,_job)
+        _ad=_json.loads((_pl.Path(_td)/"job-test-outbox.json").read_text())["ads"][0]
+        assert _ad["caption"]=="Hook here. Tap the link. Now.", _ad
+        assert _ad["title"]=="Hook here." and _ad["link"] is None
+        assert _ad["link_status"]=="missing-verified-source"
+    finally: automation.OUT=_out
+print("PASS publish-clean gate: cues/emphasis stripped, title set, unverified link null")

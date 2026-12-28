@@ -1,0 +1,118 @@
+{
+ "engine": "tts:/opt/hatch/bin/tts",
+ "voice_name": "avocado_v2:magnus",
+ "avatar": "reginald",
+ "edge_tts_used": false,
+ "generic": false,
+ "sfx_between_speech_count": 0,
+ "phrases": [
+  {
+   "text": "Your competitor just fixed this.",
+   "speed": 98,
+   "pitch_factor": 1.01,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 1.566
+  },
+  {
+   "text": "You haven't.",
+   "speed": 93,
+   "pitch_factor": 0.985,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 1.846,
+   "speech_sec": 0.884
+  },
+  {
+   "text": "Yet.",
+   "speed": 103,
+   "pitch_factor": 1.028,
+   "gap_ms": 375,
+   "emphasis": false,
+   "start": 3.15,
+   "speech_sec": 0.344
+  },
+  {
+   "text": "The old way?",
+   "speed": 97,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 3.868,
+   "speech_sec": 0.702
+  },
+  {
+   "text": "Slow.",
+   "speed": 104,
+   "pitch_factor": 1.025,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 5.09,
+   "speech_sec": 0.325
+  },
+  {
+   "text": "Vague.",
+   "speed": 92,
+   "pitch_factor": 0.98,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.695,
+   "speech_sec": 0.44
+  },
+  {
+   "text": "Expensive, and honestly, you'd feel it.",
+   "speed": 101,
+   "pitch_factor": 1.015,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 6.555,
+   "speech_sec": 1.498
+  },
+  {
+   "text": "Closed for Business Scorecard?",
+   "speed": 108,
+   "pitch_factor": 0.97,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 8.403,
+   "speech_sec": 0.999
+  },
+  {
+   "text": "Well, that's specific, ranked, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand.",
+   "speed": 89,
+   "pitch_factor": 1.045,
+   "gap_ms": 645,
+   "emphasis": true,
+   "start": 9.923,
+   "speech_sec": 4.216
+  },
+  {
+   "text": "You'd get a clear score and fix list, plus a fix list you'd start today, because it's already in order, in the order that actually pays back.",
+   "speed": 102,
+   "pitch_factor": 0.99,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 14.783,
+   "speech_sec": 4.094
+  },
+  {
+   "text": "Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody wants to show you.",
+   "speed": 84,
+   "pitch_factor": 1.035,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 19.827,
+   "speech_sec": 3.519
+  },
+  {
+   "text": "Tap the link \u2014 it's free \u2014 no, actually, see the difference yourself, you know, before another week leaks away.",
+   "speed": 100,
+   "pitch_factor": 0.99,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 23.697,
+   "speech_sec": 3.038
+  }
+ ]
+}
