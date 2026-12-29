@@ -672,7 +672,7 @@ def render(v, out, image="", seconds=None, product=None):
     _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],60,_tw-84,FONT)
     _badge=_offer["badge"]
     _badge_fs=text_fit_gate.fit_font_size(_badge,50,_tw-60,FONT)
-    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],64,(_tw-6)/CAPTION_POP,FONT)
+    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],64,(860-6)/CAPTION_POP,FONT)  # caption pop width 860: pan edge 982<994, phone-readable
     _cap_widest=max((c["text"] for c in cues),key=lambda t:text_fit_gate.measure_line(t,_cap_fs,FONT),default="x")
     _cap_y=1320
     _blocks=[
