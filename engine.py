@@ -495,17 +495,22 @@ def render(v, out, image="", seconds=None, product=None):
     if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
     # POST-RENDER MEASURED GATE (Burtt 2026-12-28): LUFS -14+/-0.4, TP<=-1,
     # measured on final file; one gain-trim re-encode, else SEND_BACK.
-    for _try in range(3):
+    # ADAPTIVE trim (2026-12-29 run 52532676231): fixed I=-13.2
+    # overshot Sovereign voice -15.3 -> measured -13.49, and re-applying
+    # the same target can never converge. Start -13.2 (proven CFB:
+    # -> -14.34/-1.34, -13.81/-1.53; I=-14 undershoots 0.5-0.9 LU),
+    # then shift target by measured error each pass: -13.49 measured
+    # -> next target -13.71 -> lands -14. TP tightens if peak fails.
+    _target=-13.2; _tp=-1.6
+    for _try in range(5):
         _m=_measure(out)
         if _m["lufs"] is not None and -14.4<=_m["lufs"]<=-13.6 and (_m["true_peak_dbtp"] or 0)<=-1.0: break
-        if _try>=2 or _m["lufs"] is None: break
+        if _try>=4 or _m["lufs"] is None: break
+        if _try: _target=round(_target+(-14.0-_m["lufs"]),2)
+        if (_m["true_peak_dbtp"] or 0)>-1.0: _tp=round(_tp-0.5,2)
         _tmp=Path(str(out)+".trim.mp4")
-        # Trim chain proven locally 2026-12-28 on ad-6dd82bc1/468ae116
-        # voice: loudnorm I=-13.2:TP=-1.6 -> -14.34/-1.34, -13.81/-1.53
-        # (gate -14+/-0.4, TP<=-1). I=-14 targets undershoot 0.5-0.9 LU;
-        # volume+alimiter squashes LUFS. Do not "correct" target to -14.
         _r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(out),
-            "-c:v","copy","-af","loudnorm=I=-13.2:TP=-1.6:LRA=11,aresample=48000",
+            "-c:v","copy","-af",f"loudnorm=I={_target}:TP={_tp}:LRA=11,aresample=48000",
             "-c:a","aac","-b:a","160k","-movflags","+faststart",str(_tmp)],
             capture_output=True,text=True,stdin=subprocess.DEVNULL)
         if _r.returncode or not _tmp.exists(): break

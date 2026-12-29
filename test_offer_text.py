@@ -60,7 +60,7 @@ print("PASS offer gate SEND_BACK paid+FREE / wrong price")
 
 # Loudness contract pinned in the encode path (trim + measured gate)
 src = (pathlib.Path(__file__).parent / "engine.py").read_text()
-assert "loudnorm=I=-13.2:TP=-1.6" in src          # proven trim target
+assert "_target=-13.2" in src and "_target+(-14.0-_m[\"lufs\"])" in src  # adaptive trim, fixed target overshot -13.49 run 52532676231
 assert "-14.4<=_m[\"lufs\"]<=-13.6" in src        # -14 +/-0.4 final gate
 assert "(_m[\"true_peak_dbtp\"] or 0)<=-1.0" in src
 assert "AUDIO GATE SEND_BACK measured LUFS" in src
