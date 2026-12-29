@@ -15,7 +15,7 @@
    "gap_ms": 280,
    "emphasis": false,
    "start": 0.0,
-   "speech_sec": 1.892
+   "speech_sec": 1.729
   },
   {
    "text": "You haven't.",
@@ -23,8 +23,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 420,
    "emphasis": false,
-   "start": 1.892,
-   "speech_sec": 0.757
+   "start": 1.729,
+   "speech_sec": 0.692
   },
   {
    "text": "Yet.",
@@ -32,8 +32,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 375,
    "emphasis": false,
-   "start": 2.649,
-   "speech_sec": 0.378
+   "start": 2.421,
+   "speech_sec": 0.346
   },
   {
    "text": "The old way?",
@@ -41,8 +41,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 520,
    "emphasis": false,
-   "start": 3.027,
-   "speech_sec": 1.135
+   "start": 2.766,
+   "speech_sec": 1.037
   },
   {
    "text": "Slow.",
@@ -50,8 +50,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 280,
    "emphasis": false,
-   "start": 4.162,
-   "speech_sec": 0.378
+   "start": 3.804,
+   "speech_sec": 0.346
   },
   {
    "text": "Vague.",
@@ -59,8 +59,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 420,
    "emphasis": false,
-   "start": 4.541,
-   "speech_sec": 0.378
+   "start": 4.15,
+   "speech_sec": 0.346
   },
   {
    "text": "Expensive, and honestly, you'd feel it.",
@@ -68,8 +68,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 350,
    "emphasis": false,
-   "start": 4.919,
-   "speech_sec": 2.27
+   "start": 4.495,
+   "speech_sec": 2.075
   },
   {
    "text": "Closed for Business Scorecard?",
@@ -77,8 +77,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 520,
    "emphasis": false,
-   "start": 7.189,
-   "speech_sec": 1.514
+   "start": 6.57,
+   "speech_sec": 1.383
   },
   {
    "text": "Well, that's specific, ranked, and done in 7 days, and it doesn't make you sit through a sales call to find out where you stand.",
@@ -86,17 +86,17 @@
    "pitch_factor": 1.0,
    "gap_ms": 645,
    "emphasis": true,
-   "start": 8.703,
-   "speech_sec": 9.459
+   "start": 7.953,
+   "speech_sec": 8.645
   },
   {
-   "text": "You'd get a clear score and fix list, plus a fix list you'd start today, because it's already in order, in the order that actually pays back.",
+   "text": "You'd get a clear score and fix list you'd start today, because it's already in order \u2014 the order that actually pays back.",
    "speed": 100,
    "pitch_factor": 1.0,
    "gap_ms": 950,
    "emphasis": false,
-   "start": 18.162,
-   "speech_sec": 10.216
+   "start": 16.598,
+   "speech_sec": 7.953
   },
   {
    "text": "Honestly, that's the difference nobody shows you \u2014 wait, I mean nobody wants to show you.",
@@ -104,8 +104,8 @@
    "pitch_factor": 1.0,
    "gap_ms": 350,
    "emphasis": true,
-   "start": 28.378,
-   "speech_sec": 6.054
+   "start": 24.551,
+   "speech_sec": 5.533
   },
   {
    "text": "Tap the link \u2014 it's free \u2014 no, actually, see the difference yourself, you know, before another week leaks away.",
@@ -113,14 +113,15 @@
    "pitch_factor": 1.0,
    "gap_ms": 120,
    "emphasis": true,
-   "start": 34.432,
-   "speech_sec": 7.568
+   "start": 30.084,
+   "speech_sec": 6.916
   }
  ],
- "script_hash": "fd6fd78265274a56742401351763979d92059bc393bf490b2410abc0ec97433d",
+ "script_hash": "37d926b266690b3ff58c4f78fbe80916bd981d8e89cbe76979bedd8a40e16d60",
  "voice_file": "ad-6dd82bc1.voice.mp3",
- "voice_sha256": "50edcc363bf962218a7359bc310d8ea784e70ffcb20e864902cc522c5cb3ae53",
- "voice_bytes": 842031,
+ "voice_sha256": "642a26c393553ee9378db80086621fcd4849681228ee9a5f0db0fbf6b9d04b06",
+ "voice_bytes": 742191,
+ "duration_sec": 37.0,
  "job_id": "job-1798467216722",
  "score": {
   "hook": 93,

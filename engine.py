@@ -85,10 +85,10 @@ def variants(p, n=10):
         script = fw.get(kind, fw["UGC"]).format(**dd)
         v = {"id":hashlib.md5(script.encode()).hexdigest()[:8],"framework":kind,
              "hook":hook,"script":script,"cta":d["cta"],"avatar":AVATARS[i%len(AVATARS)]["id"],
-             "headline":hook.split("—")[0].strip()[:60],"product":d["name"],
+             "headline":hook,"product":d["name"],
              "ab_group":"A" if i%2==0 else "B",
              "test_variable":"hook" if i%2==0 else "cta+motion",
-             "motion":"kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+             "motion":"cinematic-presenter-scenes-cuts-2-4s+product-card+pattern-interrupts+kinetic-captions-no-sfx",
              "prompt_version":"adforge-v4-humanized-2026-12-27"}
         v["captions"] = captions(script); v["score"] = score(v,p)
         out.append(v)
@@ -162,8 +162,10 @@ def score(v,p):
     return {**parts,"overall":overall,"kind":"script_precheck_not_final",
      "verdict":"PRECHECK_PASS" if min(parts.values())>90 and overall>90 else "SEND_BACK"}
 
-PALETTES=[("0x0b1026","0xffd23f"),("0x101820","0x00e5a0"),("0x1a0b2e","0xff5d8f"),
-          ("0x06231f","0xffc857"),("0x20060a","0xff7847"),("0x0a1a33","0x4cc9f0")]
+# Brand palettes only (Thelma SEND_BACK 2026-12-29: pink off-brand):
+# deep navy/black + gold/amber/teal. No pink/magenta anywhere.
+PALETTES=[("0x06121f","0xffd23f"),("0x081820","0x00e5a0"),("0x0b1026","0xffc857"),
+          ("0x06231f","0xffd23f"),("0x101820","0xffb347"),("0x0a1a33","0x4cc9f0")]
 def _esc(t): return t.replace("\\","").replace(":","\\:").replace("'","’").replace("%","\\%")
 def _wrap(t,n=18):
     lines,cur=[],""
@@ -310,9 +312,12 @@ def offer_text(v, product=None):
         sub = "FREE SCORE + FIX LIST"  # CFB lock, unchanged
         badge = ["WATCH THIS", "FREE SCORE", "FIX LIST INSIDE", "TAP THE LINK"]
     elif paid:
-        sub = str((v.get("thumbnail_spec") or {}).get("sub") or "").upper()
-        if price.replace(" ", "") not in sub.replace(" ", ""):
-            sub = f"{name.upper()} \u2014 {price}" if name else price
+        # Duplicate-center cure: product line already names the product;
+        # sub carries price + benefit only, never the name again.
+        benefit = str(prod.get("benefit") or "").strip()
+        sub = f"{price} \u2014 {benefit.upper()}" if benefit else price
+        if len(sub) > 44:
+            sub = f"{price} \u2014 DAILY DISCIPLINE SYSTEM"
         badge = ["WATCH THIS", price, "SEE HOW IT WORKS", "TAP THE LINK"]
     elif free:
         sub = f"FREE \u2014 {name.upper()}" if name else "FREE"
@@ -512,45 +517,169 @@ def retime_cues(phrases, voice, vdur):
     return [{"start": c["start"], "end": c["end"], "text": c["text"]}
             for c in _cue_assignments(phrases, voice, vdur)]
 
+# --- Cinematic visual cure (Ken Burns visuals / Walter Murch editing,
+# Thelma SEND_BACK 6/6 2026-12-29: static text card, no presenter/
+# product/scene/footage, truncated headlines, duplicate Sovereign
+# center line, pink off-brand). Presenter-in-scene plates (owner
+# clothed in-scene + desk scene, brand-graded navy/gold, no pink),
+# hard scene cuts every 2-4s, product/scorecard card, pattern
+# interrupts (card side-flip + punch crop + accent border every 4th
+# scene), full spoken hook as headline, custom thumbnail = scene 1
+# (presenter + product card + full headline).
+SCENE_ASSETS = ["owner-screens.jpg", "owner-table.jpg", "owner-papers.jpg",
+                "owner-city.jpg", "owner-counter.jpg", "desk-planning.jpg"]
+def _norm_text(t):
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9$ ]", " ", str(t).lower())).strip()
+def scene_plan(v, dur):
+    """Scene-matched cuts: hook presenter -> pain desk/papers ->
+    product card -> proof screens/city+card -> CTA presenter+card."""
+    n = max(8, int(dur / 3.2 + 0.999))
+    seg = dur / n
+    start = int(v["id"], 16) % len(SCENE_ASSETS)
+    scenes = []
+    for i in range(n):
+        frac = i / n
+        if frac < 0.18: phase, card = "hook-presenter", i == 0
+        elif frac < 0.40: phase, card = "pain-scene", False
+        elif frac < 0.62: phase, card = "product", True
+        elif frac < 0.84: phase, card = "proof", True
+        else: phase, card = "cta-presenter", True
+        # pain phase leans desk/papers; others rotate presenter assets
+        if phase == "pain-scene":
+            asset = ["desk-planning.jpg", "owner-papers.jpg", "owner-counter.jpg"][(i + start) % 3]
+        else:
+            asset = SCENE_ASSETS[(start + i) % len(SCENE_ASSETS)]
+            if asset == "desk-planning.jpg":
+                asset = SCENE_ASSETS[(start + i + 1) % len(SCENE_ASSETS)]
+        scenes.append({"i": i, "start": round(i * seg, 2), "seconds": round(seg, 2),
+                       "phase": phase, "asset": asset, "presenter": True,
+                       "product_card": card, "card_side": "right" if i % 2 == 0 else "left",
+                       "punch": (i % 4 == 3), "focal": [0.35, 0.55, 0.45, 0.65][i % 4]})
+    return scenes
+def visual_gate(v, scenes, dur, offer=None):
+    """Prevention gate: SEND_BACK on static card / truncated headline /
+    duplicate center / pink / no presenter / no product / slow cuts."""
+    reasons = []
+    hook = _norm_text(v.get("hook") or "")
+    head = _norm_text(v.get("headline") or "")
+    if not hook or head != hook:
+        reasons.append(f"headline incomplete/truncated: {v.get('headline')!r} != full spoken hook {v.get('hook')!r}")
+    if not scenes or len(scenes) < 8:
+        reasons.append(f"scene-change count {len(scenes or [])} < 8 (static text card)")
+    if scenes and dur / len(scenes) > 4.0:
+        reasons.append(f"avg scene {dur/len(scenes):.1f}s > 4s (cuts must be every 2-4s)")
+    if scenes and dur / len(scenes) < 2.0:
+        reasons.append(f"avg scene {dur/len(scenes):.1f}s < 2s")
+    pres = sum(1 for s in scenes if s.get("presenter") and s.get("asset"))
+    if pres < max(4, len(scenes) // 2):
+        reasons.append(f"presenter/footage scenes {pres}/{len(scenes)} < 50%")
+    prod = sum(1 for s in scenes if s.get("product_card"))
+    if prod < 3:
+        reasons.append(f"product/scorecard visual scenes {prod} < 3")
+    if len({s.get("asset") for s in scenes}) < 4:
+        reasons.append("scene asset variety < 4 (one static image)")
+    prod_name = _norm_text(v.get("product") or "")
+    sub = _norm_text((offer or {}).get("sub") or "")
+    if prod_name and prod_name in sub:
+        reasons.append(f"duplicate center line: sub repeats product {v.get('product')!r}")
+    for bgc, acc in PALETTES:
+        if acc.lower() in ("0xff5d8f", "0xff69b4", "0xff1493"):
+            reasons.append(f"pink off-brand palette accent {acc}")
+    return reasons
+def _plate(v, scene, head_lines, head_fs, prod_lines, prod_fs, sub, sub_fs, acc_hex, out_path):
+    """1080x1920 cinematic plate: dark headline strip (full hook),
+    presenter scene band + product card, dark lower strip. All text
+    inside 780px width so pan/zoom never pushes ink past safe margins."""
+    from PIL import Image, ImageDraw, ImageFont, ImageEnhance
+    W, H = 1080, 1920
+    acc = tuple(int(acc_hex[i:i+2], 16) for i in (2, 4, 6))
+    im = Image.new("RGB", (W, H), (6, 18, 31)); d = ImageDraw.Draw(im, "RGBA")
+    # presenter scene band 452..1052, cover-crop with focal + punch zoom
+    src = Image.open(ROOT / "assets" / "cinematic" / scene["asset"]).convert("RGB")
+    zoom = 1.22 if scene["punch"] else 1.05
+    scale = max(W / src.width, 600 / src.height) * zoom
+    src = src.resize((int(src.width * scale), int(src.height * scale)))
+    x0 = int((src.width - W) * scene["focal"]); y0 = int((src.height - 600) * (0.45 if scene["asset"]=="desk-planning.jpg" else 0.06))
+    im.paste(src.crop((x0, y0, x0 + W, y0 + 600)), (0, 452))
+    d = ImageDraw.Draw(im, "RGBA")
+    for i in range(120):  # vignette into lower strip
+        d.line([(0, 1052 - i), (W, 1052 - i)], fill=(6, 18, 31, int(160 * (1 - i / 120))))
+    d.rectangle([0, 446, W, 452], fill=acc); d.rectangle([0, 1052, W, 1058], fill=acc)
+    if scene["punch"]:  # pattern interrupt border
+        d.rectangle([10, 462, W - 10, 1042], outline=acc, width=10)
+    if scene["product_card"]:
+        # scorecard / daily-system card: score ring + ranked bars + checks
+        cx = 612 if scene["card_side"] == "right" else 68
+        cy, cw, ch = 600, 400, 400
+        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], 36, fill=(8, 16, 28, 238), outline=acc, width=6)
+        d.ellipse([cx + 36, cy + 34, cx + 156, cy + 154], outline=(70, 85, 105), width=16)
+        d.arc([cx + 36, cy + 34, cx + 156, cy + 154], start=-90, end=215, fill=acc, width=16)
+        for j, frac in enumerate((0.92, 0.74, 0.56)):
+            yy = cy + 196 + j * 62
+            d.rounded_rectangle([cx + 36, yy, cx + cw - 36, yy + 26], 13, fill=(42, 54, 72))
+            d.rounded_rectangle([cx + 36, yy, cx + 36 + int((cw - 72) * frac), yy + 26], 13, fill=acc)
+            d.line([(cx + cw - 78, yy - 34), (cx + cw - 60, yy - 16), (cx + cw - 30, yy - 52)], fill=(0, 229, 160), width=9)
+        d.rounded_rectangle([cx + 190, cy + 58, cx + cw - 36, cy + 88], 15, fill=acc)
+        d.rounded_rectangle([cx + 190, cy + 108, cx + cw - 90, cy + 132], 12, fill=(210, 220, 232))
+    # headline: FULL spoken hook, centered, accent last line
+    y = 72
+    for j, line in enumerate(head_lines):
+        f = ImageFont.truetype(FONT, head_fs)
+        col = acc if j == len(head_lines) - 1 else (255, 255, 255)
+        d.text((W // 2 + 4, y + 4), line, font=f, fill=(0, 0, 0), anchor="ma")
+        d.text((W // 2, y), line, font=f, fill=col, anchor="ma")
+        y += int(head_fs * 1.12)
+    # product + sub (no duplicate center line)
+    y = 1064
+    for line in prod_lines:
+        f = ImageFont.truetype(FONT, prod_fs)
+        d.text((W // 2, y), line, font=f, fill=(255, 255, 255), anchor="ma"); y += int(prod_fs * 1.12)
+    f = ImageFont.truetype(FONT, sub_fs)
+    d.text((W // 2, 1152), sub, font=f, fill=acc, anchor="ma")
+    im.save(out_path, quality=90)
+    return out_path
+
 def render(v, out, image="", seconds=None, product=None):
-    """1080x1920 vertical ad: hook headline, word-pop captions, CTA end card."""
-    # Render-from-voice (GitHub encode lane): voice synth happens where
-    # /opt/hatch/bin/tts exists; runner only encodes. Pre-synthed voice +
-    # evidence required, else synth_voice fail-closes (never edge-tts).
+    """1080x1920 cinematic vertical ad: presenter scenes cut every
+    2-4s, product card, full-hook headline, cure3 captions, CTA."""
     _pre=Path(out).parent/(Path(out).stem+".voice.mp3")
     voice=_pre if (_pre.exists() and v.get("voice_evidence")) else synth_voice(v,out)
     vdur=_dur(voice); dur=seconds or (vdur+1.2)
-    # Cure3 retime on the actual voice file: every cue anchored to
-    # its own detected onset+60ms, breath rejected, no overlap.
     cues=retime_cues(v["voice_evidence"]["phrases"], voice, vdur)
     v["captions"]=cues
     v["caption_timing"]={"method":"cure3 every-cue-anchored: breath segments (peak<-28dB) rejected, phrases partition coarse segments, cues partition fine/dip segments within phrase (DP), every cue start = assigned speech onset+60ms (>=onset+0.04, never in preceding pause), ends >=20ms before next cue","cues":len(cues)}
     bg,acc=PALETTES[int(v["id"],16)%len(PALETTES)]
-    # TEXT-FIT GATE (owner 2026-12-28 v6 words cut off, score 94):
-    # autofit every burned-in block (measured bbox + padding both
-    # sides inside 8% safe margins), pre-render SEND_BACK on overflow,
-    # post-render pixel proof on final file. Score never passes clip.
-    _safe=1080*(1-2*text_fit_gate.SAFE_X)
-    _head_lines=text_fit_gate.wrap_measured(v["headline"].upper(),96,_safe,FONT)[:3]
-    _head_fs=text_fit_gate.fit_font_size(_head_lines,96,_safe,FONT)
-    head="\n".join(_head_lines)
-    _prod_lines=text_fit_gate.wrap_measured(v["product"].upper(),64,_safe,FONT)
-    _prod_fs=text_fit_gate.fit_font_size(_prod_lines,64,_safe,FONT)
     _offer=offer_text(v, product)
-    _sub_fs=text_fit_gate.fit_font_size([_offer["sub"]],56,_safe,FONT)
-    _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],66,_safe-84,FONT)  # boxborderw30x2+12px/side antialias reserve
+    scenes=scene_plan(v, dur)
+    _vg=visual_gate(v, scenes, dur, _offer)
+    if _vg: raise RuntimeError("VISUAL GATE SEND_BACK "+" | ".join(_vg))
+    # TEXT-FIT: all burned text <=780px wide (pan/zoom headroom),
+    # inside 8% safe margins; headline = FULL hook, never [:3] lines.
+    _tw=780
+    _head_fs=68
+    while True:
+        _head_lines=text_fit_gate.wrap_measured(v["headline"].upper(),_head_fs,_tw,FONT)
+        if len(_head_lines)<=5 or _head_fs<=40: break
+        _head_fs-=4
+    _head_fs=text_fit_gate.fit_font_size(_head_lines,_head_fs,_tw,FONT)
+    if len(_head_lines)>=5: _head_fs=min(_head_fs,56)  # 72+5*63=387 < scene band 452
+    if _norm_text(" ".join(_head_lines)) != _norm_text(v["hook"]):
+        raise RuntimeError("VISUAL GATE SEND_BACK headline lines do not reconstruct full hook")
+    _prod_lines=text_fit_gate.wrap_measured(v["product"].upper(),46,_tw,FONT)
+    _prod_fs=text_fit_gate.fit_font_size(_prod_lines,46,_tw,FONT)
+    if len(_prod_lines)>1: _prod_fs=min(_prod_fs,34)
+    _sub_fs=text_fit_gate.fit_font_size([_offer["sub"]],40,_tw,FONT)
+    _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],60,_tw-84,FONT)
     _badge=_offer["badge"]
-    _badge_fs=text_fit_gate.fit_font_size(_badge,52,_safe-60,FONT)  # boxborderw18x2+12px/side reserve
-    # Autofit INCLUDES the 1.25x ASS pop + outline padding both sides:
-    # widest cue at pop size inside 8% margins (Varda 2026-12-29).
-    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],68,(_safe-6)/CAPTION_POP,FONT)
+    _badge_fs=text_fit_gate.fit_font_size(_badge,50,_tw-60,FONT)
+    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],64,(_tw-6)/CAPTION_POP,FONT)
     _cap_widest=max((c["text"] for c in cues),key=lambda t:text_fit_gate.measure_line(t,_cap_fs,FONT),default="x")
-    _cap_y=1320  # isolated band: below badge (~1293), above CTA 1665, clear of sub/product box
+    _cap_y=1320
     _blocks=[
-     {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":225,"padding":0},
+     {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":72,"padding":0},
      {"role":"caption","lines":[_cap_widest],"font_size":_cap_fs,"font_path":FONT,"y":_cap_y,"padding":3,"scale":CAPTION_POP},
-     {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":840,"padding":0},
-     {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1030,"padding":0},
+     {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":1064,"padding":0},
+     {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1152,"padding":0},
      {"role":"badge","lines":_badge,"alternating":True,"font_size":_badge_fs,"font_path":FONT,"y":1210,"padding":18},
      {"role":"cta","text":v["cta"].upper(),"font_size":_cta_fs,"font_path":FONT,"y":1665,"padding":30}]
     _br,_bm=text_fit_gate.check_blocks(_blocks,1080,1920)
@@ -562,63 +691,53 @@ def render(v, out, image="", seconds=None, product=None):
       "Format: Name,Fontname,Fontsize,PrimaryColour,BackColour,Bold,BorderStyle,Outline,Alignment,MarginV\n"
       f"Style: Cap,DejaVu Sans,{_cap_fs},&H00FFFFFF,&H00000000,-1,1,3,2,{int(1920-(_cap_y+_cap_fs*1.25*CAPTION_POP))}\n\n[Events]\n"
       "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+ev+"\n")
-    badge=_badge
-    vf=[# moving diagonal energy bars (scene motion every frame)
-        f"drawbox=x='mod(t*120,1500)-300':y=0:w=90:h=1920:color={acc}@0.10:t=fill",
-        f"drawbox=x='mod(t*80+700,1500)-300':y=0:w=70:h=1920:color=white@0.06:t=fill",
-        # scene-cut flash bar every 2.5s
-        f"drawbox=x=0:y=700:w=1080:h=10:color={acc}@0.85:t=fill:enable='lt(mod(t,2.5),0.18)'",
-        # bobbing headline: ONE drawtext PER LINE (2026-12-28 QA Daniel
-        # Okafor: literal newline in drawtext text renders tofu box on
-        # GitHub ffmpeg, 3 boxes/ad job-1798467216722; pixel text-fit
-        # gate cannot see missing glyphs)
-        *[f"drawtext=fontfile={FONT}:text='{_esc(_l)}':fontsize={_head_fs}:fontcolor={acc}:x=(w-text_w)/2:y='{225+_i*(_head_fs+14)}+14*sin(t*5)'" for _i,_l in enumerate(_head_lines)],
-        f"ass={assf}",
-        f"drawbox=x=90:y=760:w=900:h=420:color={acc}@0.16:t=fill",
-        *[f"drawtext=fontfile={FONT}:text='{_esc(_l)}':fontsize={_prod_fs}:fontcolor=white:x=(w-text_w)/2:y='{840+_i*(_prod_fs+12)}+8*sin(t*4+1)'" for _i,_l in enumerate(_prod_lines)],
-        f"drawtext=fontfile={FONT}:text='{_esc(_offer['sub'])}':fontsize={_sub_fs}:fontcolor={acc}:x=(w-text_w)/2:y=1030",
-        # rotating enticement badge, changes every ~3s
-        *[f"drawtext=fontfile={FONT}:text='{_esc(b)}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(badge)],
+    # cinematic plates + custom thumbnail (scene 1: presenter+product)
+    plate_dir=Path(str(out)+".plates"); plate_dir.mkdir(parents=True,exist_ok=True)
+    plates=[]
+    for sc in scenes:
+        pp=plate_dir/f"scene-{sc['i']:02d}.jpg"
+        _plate(v,sc,_head_lines,_head_fs,_prod_lines,_prod_fs,_offer["sub"],_sub_fs,acc,pp)
+        plates.append(pp)
+    thumb=Path(out).parent/(Path(out).stem+"-thumb.jpg")
+    thumb.write_bytes(plates[0].read_bytes())
+    from PIL import Image as _Im, ImageDraw as _Dr, ImageFont as _Fo
+    _tim=_Im.open(thumb).convert("RGB"); _td=_Dr.Draw(_tim)
+    _acc_rgb=tuple(int(acc[i:i+2],16) for i in (2,4,6))
+    _bf=_Fo.truetype(FONT,_badge_fs); _bw=_td.textlength(_badge[1] if len(_badge)>1 else _badge[0],font=_bf)
+    _td.rounded_rectangle([(1080-_bw)/2-18,1210,(1080+_bw)/2+18,1210+_badge_fs+36],18,fill=(255,255,255))
+    _td.text((540,1228),_badge[1] if len(_badge)>1 else _badge[0],font=_bf,fill=(0,0,0),anchor="ma")
+    _cf=_Fo.truetype(FONT,_cta_fs); _cw=_td.textlength(v["cta"].upper(),font=_cf)
+    _td.rounded_rectangle([(1080-_cw)/2-30,1665,(1080+_cw)/2+30,1665+_cta_fs+60],30,fill=_acc_rgb)
+    _td.text((540,1695),v["cta"].upper(),font=_cf,fill=(0,0,0),anchor="ma")
+    _tim.save(thumb,quality=92)
+    inputs=[]; filters=[]
+    for i,sc in enumerate(scenes):
+        inputs+=["-loop","1","-t",f"{sc['seconds']:.3f}","-i",str(plates[i])]
+        sgn=1 if i%2==0 else -1
+        filters.append(f"[{i}:v]scale=1134:2016,crop=1080:1920:x='27+{sgn*14}*(t/{sc['seconds']:.3f}-0.5)':y='48+{sgn*10}*(t/{sc['seconds']:.3f}-0.5)',fps=24,setsar=1,trim=duration={sc['seconds']:.3f},setpts=PTS-STARTPTS[s{i}]")
+    seg=dur/len(scenes)
+    overlay=[f"ass={assf}",
+        # cut flash pattern interrupt at every scene change
+        f"drawbox=x=0:y=446:w=1080:h=8:color={acc}:t=fill:enable='lt(mod(t,{seg:.3f}),0.14)'",
+        *[f"drawtext=fontfile={FONT}:text='{_esc(b)}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(_badge)],
         f"drawbox=x=0:y=1860:w='max(2,1080*t/{dur})':h=18:color={acc}:t=fill",
-        # bouncing CTA
         f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize={_cta_fs}:fontcolor=black:"
         f"box=1:boxcolor={acc}:boxborderw=30:x=(w-text_w)/2:y='1665+16*abs(sin(t*4.5))'"]
-    base=f"color=c={bg}:s=540x960:r=24:d={dur}"
-    inputs=["-f","lavfi","-i",base]
-    if any("\\n" in _f or chr(10) in _f for _f in vf):
+    if any("\\n" in _f or chr(10) in _f for _f in overlay):
         raise RuntimeError("TEXT GLYPH GATE SEND_BACK newline in drawtext filter (tofu box); one drawtext per line")
-    chain="scale=1080:1920,"+",".join(vf)
-    if False and image and Path(image).exists():
-        inputs+=["-loop","1","-i",image]
-        chain=f"[1:v]scale=760:-1[im];[0:v][im]overlay=(W-w)/2:620[bg];[bg]"+chain
-        fc=["-filter_complex",chain]
-    else: fc=["-vf",chain]
-    # NO beat bed / SFX between words ever (owner 2026-12-27): voice only,
-    # humanized gaps carry the rhythm. -14 LUFS.
-    fc=["-filter_complex",f"[0:v]{chain}[v];[1:a]aresample=48000[a]"]
+    fc=";".join(filters)+f";{''.join(f'[s{i}]' for i in range(len(scenes)))}concat=n={len(scenes)}:v=1:a=0[cat];[cat]{','.join(overlay)}[v];[{len(scenes)}:a]aresample=48000[a]"
     cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),
-         *fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","veryfast","-crf","28","-maxrate","2500k","-bufsize","5000k","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
+         "-filter_complex",fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","veryfast","-crf","26","-maxrate","3000k","-bufsize","6000k","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
          "-movflags","+faststart",str(out)]
     r=subprocess.run(cmd,capture_output=True,text=True,stdin=subprocess.DEVNULL)
     if r.returncode:
-        # Prevention gate (2026-12-27): never raise empty RuntimeError.
-        # Local raw ffmpeg is SIGTERMed by the heavy-lock watchdog
-        # (rc=-15, stderr may be empty) — surface rc/signal + route.
         sig=signal.Signals(-r.returncode).name if r.returncode<0 else ""
         hint=(" killed by signal; local raw ffmpeg blocked by heavy-lock"
-              " watchdog, render via GitHub workflow adforge.yml (README)"
+              " watchdog, render via GitHub workflow adforge-v4-render.yml (README)"
               if r.returncode==-15 else "")
         raise RuntimeError(f"ffmpeg render failed rc={r.returncode} {sig}{hint}"
-                           f" stderr_tail={r.stderr[-500:] or '(empty)'}")
+                           f" stderr_tail={r.stderr[-800:] or '(empty)'}")
     if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
-    # POST-RENDER MEASURED GATE (Burtt 2026-12-28): LUFS -14+/-0.4, TP<=-1,
-    # measured on final file; one gain-trim re-encode, else SEND_BACK.
-    # ADAPTIVE trim (2026-12-29 run 52532676231): fixed I=-13.2
-    # overshot Sovereign voice -15.3 -> measured -13.49, and re-applying
-    # the same target can never converge. Start -13.2 (proven CFB:
-    # -> -14.34/-1.34, -13.81/-1.53; I=-14 undershoots 0.5-0.9 LU),
-    # then shift target by measured error each pass: -13.49 measured
-    # -> next target -13.71 -> lands -14. TP tightens if peak fails.
     _target=-13.2; _tp=-1.6
     for _try in range(5):
         _m=_measure(out)
@@ -635,8 +754,6 @@ def render(v, out, image="", seconds=None, product=None):
         _tmp.replace(out)
     if not (-14.4<=(_m["lufs"] or -99)<=-13.6) or (_m["true_peak_dbtp"] or 0)>-1.0:
         raise RuntimeError(f"AUDIO GATE SEND_BACK measured LUFS {_m['lufs']} TP {_m['true_peak_dbtp']} outside -14+/-0.4 / TP<=-1")
-    # TEXT-FIT pixel proof on FINAL file (2026-12-28): ink in every
-    # text band inside safe margins; edge touch = cut off SEND_BACK.
     _tf=text_fit_gate.check_final(out,_blocks,score=(v.get("score") or {}).get("overall"),cue_times=[round(c["start"]+0.01,2) for c in cues])
     if _tf["verdict"]!="PASS":
         raise RuntimeError("TEXT FIT GATE SEND_BACK final-pixel "+" | ".join(_tf["reasons"][:6]))
@@ -645,6 +762,13 @@ def render(v, out, image="", seconds=None, product=None):
      "measured":{"lufs":_m["lufs"],"true_peak_dbtp":_m["true_peak_dbtp"],
       "sfx_between_speech_count":0,
       "method":"ffmpeg loudnorm measure on final file; single audio input = v5 voice only, no SFX source"},
+     "visual":{"kind":"cinematic-presenter-scenes","scenes":len(scenes),
+      "scene_cuts":len(scenes)-1,"avg_scene_sec":round(dur/len(scenes),2),
+      "presenter_scenes":sum(1 for s in scenes if s["presenter"]),
+      "product_scenes":sum(1 for s in scenes if s["product_card"]),
+      "assets":sorted({s["asset"] for s in scenes}),"scene_plan":scenes,
+      "headline_complete":True,"headline":v["headline"],"sub":_offer["sub"],
+      "thumbnail":str(thumb),"palette":[bg,acc]},
      "text_blocks":_blocks,
      "text_fit":{"verdict":"PASS","width":1080,"height":1920,"blocks":_blocks,
       "method":"PIL real-font bbox + padding both sides vs 8% safe margins at phone width 390; ffmpeg sampled final frames, ink columns per text band",
