@@ -1,0 +1,141 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:MAI_01",
+ "voice_name": "avocado_v2:MAI_01",
+ "avatar": "maya",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "3 warning signs guessing why sales are flat is about to cost you real money.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 360,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 5.723
+  },
+  {
+   "text": "Look, sign one: results swing and nobody knows why.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.723,
+   "speech_sec": 3.434
+  },
+  {
+   "text": "Sign two?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 9.157,
+   "speech_sec": 0.763
+  },
+  {
+   "text": "Effort's up, payoff's down.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 9.92,
+   "speech_sec": 1.526
+  },
+  {
+   "text": "Sign three \u2014 well, you know this one.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 11.446,
+   "speech_sec": 3.052
+  },
+  {
+   "text": "Busy all week, register still short, money leaking where you can't see it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 660,
+   "emphasis": false,
+   "start": 14.498,
+   "speech_sec": 4.96
+  },
+  {
+   "text": "Sound familiar?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 19.458,
+   "speech_sec": 0.763
+  },
+  {
+   "text": "Honestly, look, it should, because that's exactly who Closed for Business Scorecard was built for.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 20.222,
+   "speech_sec": 5.723
+  },
+  {
+   "text": "You'd get a clear score and fix list in 7 days, every weak spot scored, ranked, and fixable, so you're not throwing money at the wrong problem \u2014 wait, I mean the expensive problem.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 25.945,
+   "speech_sec": 12.972
+  },
+  {
+   "text": "Find the leak.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 38.917,
+   "speech_sec": 1.145
+  },
+  {
+   "text": "Fix the leak.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 470,
+   "emphasis": false,
+   "start": 40.062,
+   "speech_sec": 1.145
+  },
+  {
+   "text": "Tap the link \u2014 it's free now \u2014 no, actually, don't, you know, wait until it costs you another month of guessing.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 41.206,
+   "speech_sec": 8.394
+  }
+ ],
+ "script_hash": "e84fdaae539da9aed0b8bbe20002b43c1af713acff6d49565c28f1dc2b104066",
+ "voice_file": "ad-468ae116.voice.mp3",
+ "voice_sha256": "404a7c526d935874a09293089066fa55042c9c13501812fafea8dec99d8eee56",
+ "voice_bytes": 994191,
+ "job_id": "job-1798467216722",
+ "score": {
+  "hook": 96,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 94,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 91.3,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

@@ -8,7 +8,7 @@ import json, os, re, time, sys, traceback
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 ROOT=Path(__file__).parent; sys.path.insert(0,str(ROOT))
-import engine
+import engine, voice_gate, text_fit_gate
 Q=ROOT/"queue"; OUT=ROOT/"outbox"; STATE=ROOT/"state.json"
 for d in (Q,OUT): d.mkdir(exist_ok=True)
 
@@ -68,6 +68,58 @@ def _publish_text(text):
     """Spoken words only: strip TTS stage cues/emphasis (2026-12-28 gate:
     raw script was posted as caption verbatim, cues included)."""
     return re.sub(r"\s+"," ",_STAGE_CUE.sub(" ",engine.spoken(text or ""))).strip()
+def _voice_gate(m, job):
+    """VOICE HUMAN-EAR GATE (owner 2026-12-28, job-1798462706127 score95
+    generic): named Muse voice_id + humanizer ear-pass bound to final
+    sha256, or SEND_BACK before publish/DONE/report. Score never passes
+    alone. Ear-pass source: variant, else job ear_pass_by_sha[sha]."""
+    f=m["render"]["file"]; sha=voice_gate.file_sha256(f) if Path(f).exists() else m["render"].get("sha256")
+    ep=m.get("humanizer_ear_pass") or (job.get("ear_pass_by_sha") or {}).get(sha) \
+        or job.get("humanizer_ear_pass")
+    ev={"is_ad":True,"voice":m.get("voice_evidence") or {},
+        "final_file_sha256":sha,"humanizer_ear_pass":ep,
+        "judge_voice_score":(m.get("score") or {}).get("overall"),
+        "measured":m["render"].get("measured"),
+        "google_key_unlock_ruling":job.get("google_key_unlock_ruling") is True}
+    res=voice_gate.check_evidence(ev,"teccore-ads",final_path=f if Path(f).exists() else None)
+    # SEND_BACK carryover by script-hash+route (Burtt 2026-12-28): same
+    # script+route+final sha previously sent back stays SEND_BACK until
+    # fresh independent ear-pass on a NEW final sha.
+    ledger_p=ROOT/"voice_send_back_ledger.json"
+    try: ledger=json.loads(ledger_p.read_text())
+    except Exception: ledger={}
+    key=voice_gate.carryover_key(m.get("script",""),
+        (m.get("voice_evidence") or {}).get("route_id",""))
+    prior=ledger.get(key)
+    if prior and prior.get("final_file_sha256")==sha and res["verdict"]!="PASS":
+        res["reasons"].append("voice_human_ear: SEND_BACK carryover script-hash+route, same final sha SEND_BACK")
+    if res["verdict"]!="PASS":
+        ledger[key]={"final_file_sha256":sha,"reasons":res["reasons"][:6],
+                     "at":datetime.now(timezone.utc).isoformat()}
+        ledger_p.write_text(json.dumps(ledger,indent=1))
+        raise ValueError("VOICE GATE SEND_BACK "+" | ".join(res["reasons"]))
+    return {"verdict":"PASS","voice_id":res["voice_id"],"final_file_sha256":sha,
+            "humanizer":(ep or {}).get("name")}
+def _text_fit_gate(m, job):
+    """TEXT-FIT GATE (owner 2026-12-28 v6 words cut off, score 94):
+    measured bbox + padding both sides inside 8% safe margins at
+    phone size AND pixel proof re-run on the FINAL file, sha-bound,
+    or SEND_BACK before publish/DONE/report. Score never passes."""
+    f=m["render"]["file"]; ev=m["render"].get("text_fit") or m.get("text_fit")
+    blocks=(ev or {}).get("blocks") or m["render"].get("text_blocks") or m.get("text_blocks")
+    if not blocks:
+        raise ValueError("TEXT FIT GATE SEND_BACK no measured text blocks evidence (readability score never substitutes)")
+    if not Path(f).exists():
+        raise ValueError("TEXT FIT GATE SEND_BACK final file missing, pixel proof impossible")
+    res=text_fit_gate.check_final(f,blocks,score=(m.get("score") or {}).get("overall"))
+    if ev and ev.get("final_file_sha256") and ev["final_file_sha256"]!=res["final_file_sha256"]:
+        res["reasons"].append("text_fit: stored proof sha != final sha (rebuild voids proof) SEND_BACK")
+        res["verdict"]="SEND_BACK"
+    if res["verdict"]!="PASS":
+        raise ValueError("TEXT FIT GATE SEND_BACK "+" | ".join(res["reasons"][:6]))
+    return {"verdict":"PASS","final_file_sha256":res["final_file_sha256"],
+            "measured_blocks":res["measured_blocks"],"frames":res["frames"]}
+
 def _publish_ad(m, job):
     # Link ONLY from an existing verified product/job field; never invent
     # a destination. Absent verified source -> explicit null + flag.
@@ -78,7 +130,8 @@ def _publish_ad(m, job):
     ad={"file":m["render"]["file"],"title":_publish_text(m.get("hook")),
         "hook":m["hook"],"caption":_publish_text(m.get("script")),
         "link":link,"link_status":"verified" if link else "missing-verified-source",
-        "score":m["score"]["overall"],"ab_group":m.get("ab_group"),
+        "score":m["score"]["overall"],"text_fit_gate":_text_fit_gate(m,job),"voice_gate":_voice_gate(m,job),
+        "ab_group":m.get("ab_group"),
         "test_variable":m.get("test_variable"),"prompt_version":m.get("prompt_version")}
     # Prevention gate: nothing publish-dirty may be written as ready.
     if not ad["title"] or not ad["caption"] or _STAGE_CUE.search(ad["title"]+ad["caption"]):
@@ -98,6 +151,39 @@ def publish(pkg, job):
         res.append({"channel":ch,"manifest":str(p),"status":manifest["status"]})
     return res
 
+def validate_packet(job_id):
+    """Prevention gate (2026-12-28 Priya): voice-first v4 packet must be
+    provably dispatchable before encode dispatch, else exact missing
+    pieces named (never silent stall / unbundled TERMINAL_SEND_BACK).
+    Dispatchable = renders-v4/<job>/variants.json with exactly top-3
+    PRECHECK_PASS >90 carrying v5 single-pass named-voice evidence
+    (edge_tts_used False) + committed voice file present, sha matches
+    evidence file. Ear-pass/publish gates still apply post-encode."""
+    import hashlib
+    d=ROOT/"renders-v4"/job_id; reasons=[]; ads=[]
+    try: data=json.loads((d/"variants.json").read_text())
+    except Exception as e: return {"job_id":job_id,"dispatchable":False,
+        "reasons":[f"variants.json missing/unreadable: {e}"],"ads":[]}
+    voiced=[v for v in data.get("variants",[]) if v.get("voice_evidence")]
+    if len(voiced)!=3: reasons.append(f"voiced variants {len(voiced)}/3")
+    for v in voiced:
+        ev=v["voice_evidence"]; vf=d/f"ad-{v['id']}.voice.mp3"
+        ok=True
+        if (v.get("score") or {}).get("overall",0)<=90: ok=False; reasons.append(f"{v['id']} score<=90")
+        if ev.get("route_id")!=engine.ROUTE_V5 or ev.get("synth_mode")!="single_pass" \
+           or ev.get("per_phrase_synth") is not False or ev.get("edge_tts_used") is not False \
+           or not ev.get("voice_id"): ok=False; reasons.append(f"{v['id']} voice evidence not v5 single-pass named")
+        if not vf.exists() or vf.stat().st_size<10000: ok=False; reasons.append(f"{v['id']} voice file missing/small")
+        else:
+            try: ef=json.loads((d/f"ad-{v['id']}.evidence.json").read_text())
+            except Exception: ef={}
+            if ef.get("voice_sha256")!=hashlib.sha256(vf.read_bytes()).hexdigest():
+                ok=False; reasons.append(f"{v['id']} voice sha != evidence sha")
+        ads.append({"id":v["id"],"score":(v.get("score") or {}).get("overall"),
+                    "voice_id":ev.get("voice_id"),"ok":ok})
+    return {"job_id":job_id,"dispatchable":not reasons,"reasons":reasons,"ads":ads,
+            "route":"gh workflow run adforge-v4-render.yml -f job="+job_id}
+
 def run_job(job,s):
     # Prevention gate (2026-12-27): on this box local raw ffmpeg renders
     # are SIGTERMed by the heavy-lock watchdog (empty RuntimeError,
@@ -110,14 +196,22 @@ def run_job(job,s):
                   if p["name"]==job["product"].get("name")),"sovereign")
         # v4: GitHub tick retired (no tts route there, edge-tts banned).
         # Sanctioned route: local tick inside heavy_lock admission.
-        raise RuntimeError("LOCAL_HEAVY_BLOCKED: run tick inside heavy-lock: "
-            "ADFORGE_ALLOW_LOCAL_RENDER=1 python3 "
-            "~/workspace/pipeline-core/heavy_lock.py long "
-            f"adforge-{key} -- python3 automation.py tick")
+        # Prevention gate (2026-12-28 19:54 ET run): heavy_lock now
+        # returns LOCAL_HEAVY_BLOCKED_GITHUB_ONLY (exit 78, unbundled
+        # packet TERMINAL_SEND_BACK) and the GitHub tick route is
+        # retired (v4: no tts route there, edge-tts banned). Do not
+        # loop either route; job stays queued until a bundled
+        # dispatch / voice-first v4 encode packet exists.
+        pkt=validate_packet(job["id"])
+        raise RuntimeError("LOCAL_HEAVY_BLOCKED_GITHUB_ONLY: local tick "
+            "blocked, GitHub tick retired v4 (no tts route, edge-tts banned); "
+            f"adforge-{key} packet dispatchable={pkt['dispatchable']} "
+            f"reasons={pkt['reasons']}; sanctioned route: {pkt.get('route','bundle voice-first packet first')} "
+            "(encode only, ear-pass gate post-encode)")
     pkg=engine.package(job["product"], OUT/job["id"], n=12, render_top=3,
                        image=job["product"].get("image_file",""))
-    passed=[v for v in pkg["variants"] if v["score"]["verdict"]=="PASS"]
-    pub=publish(pkg,job)
+    passed=[v for v in pkg["variants"] if v["score"]["verdict"]=="PRECHECK_PASS"]
+    pub=publish(pkg,job)  # voice gate inside; SEND_BACK raises, never done/ready
     s["jobs"][job["id"]]={"status":"done","variants":len(pkg["variants"]),
         "pass":len(passed),"rendered":len(pkg["rendered"]),
         "top_score":pkg["variants"][0]["score"]["overall"] if pkg["variants"] else 0,
@@ -150,7 +244,10 @@ def tick():
         try:
             run_job(job,s); job["status"]="done"; did+=1
         except Exception as e:
-            job["status"]="queued"; job["error"]=str(e)[:300]  # retry next tick
+            # Voice-gate SEND_BACK never requeues silently (2026-12-28):
+            # visible send_back until named-voice + ear-pass evidence lands.
+            job["status"]="send_back" if ("VOICE GATE SEND_BACK" in str(e) or "TEXT FIT GATE SEND_BACK" in str(e)) else "queued"
+            job["error"]=str(e)[:500]
             traceback.print_exc()
         f.write_text(json.dumps(job,indent=1))
     save(s); return {"processed":did,"heartbeat":s["heartbeat"]}
@@ -159,13 +256,29 @@ def watchdog(max_age_min=30):
     s=state(); hb=s.get("heartbeat")
     if not hb: return {"ok":False,"reason":"never ran"}
     age=(datetime.now(timezone.utc)-datetime.fromisoformat(hb)).total_seconds()/60
-    return {"ok":age<=max_age_min,"age_min":round(age,1)}
+    # Prevention gate (2026-12-28): voice/text-fit lists were the same
+    # list object, masking which gate failed. Track separately; a
+    # missing gate stamp (legacy manifest) still counts as not PASS.
+    bad_v=[]; bad_t=[]
+    for f in sorted(OUT.glob("job-*.json")):
+        try: man=json.loads(f.read_text())
+        except Exception: continue
+        if any((ad.get("voice_gate") or {}).get("verdict")!="PASS"
+               for ad in man.get("ads",[])): bad_v.append(f.name)
+        if any((ad.get("text_fit_gate") or {}).get("verdict")!="PASS"
+               for ad in man.get("ads",[])): bad_t.append(f.name)
+    return {"ok":age<=max_age_min and not bad_v and not bad_t,
+            "age_min":round(age,1),
+            "voice_gate_send_back_manifests":bad_v,
+            "text_fit_gate_send_back_manifests":bad_t}
 
 if __name__=="__main__":
     # Prevention gate (2026-12-27): --help/unknown args must never tick
     # (previously any unrecognized arg fell through to tick()).
     if len(sys.argv)>1 and sys.argv[1] in ("-h","--help","help"):
-        print("usage: automation.py [tick|watchdog|enqueue-next [cfb|sovereign|newark]|loop]")
+        print("usage: automation.py [tick|watchdog|packet-validate <job-id>|enqueue-next [cfb|sovereign|newark]|loop]")
+    elif len(sys.argv)>1 and sys.argv[1]=="packet-validate":
+        r=validate_packet(sys.argv[2]); print(json.dumps(r)); sys.exit(0 if r["dispatchable"] else 3)
     elif len(sys.argv)>1 and sys.argv[1]=="watchdog": print(json.dumps(watchdog()))
     elif len(sys.argv)>1 and sys.argv[1]=="enqueue-next":
         print(json.dumps(enqueue_next(sys.argv[2] if len(sys.argv)>2 else None)))

@@ -4,6 +4,10 @@ name: adforge-v4-render
 # committed voice files (local heavy-lock blocks raw ffmpeg encodes).
 on:
   workflow_dispatch:
+    inputs:
+      job:
+        description: "single job id e.g. job-1798467216722 (required: scoped, never re-render SEND_BACK sets)"
+        required: true
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -18,7 +22,8 @@ jobs:
           sys.path.insert(0, ".")
           import engine
           made = []
-          for jobdir in sorted(pathlib.Path("renders-v4").glob("job-*")):
+          job="${{ inputs.job }}"; assert job.startswith("job-") and "/" not in job, job
+          for jobdir in [pathlib.Path("renders-v4")/job]:
               data = json.loads((jobdir / "variants.json").read_text())
               for v in data["variants"]:
                   if not v.get("voice_evidence"):
@@ -33,11 +38,11 @@ jobs:
                   v["render"] = info; made.append((jobdir.name, v["id"], info))
                   print("RENDERED", jobdir.name, v["id"], info)
               (jobdir / "variants.json").write_text(json.dumps(data, indent=1))
-          expected=sum(1 for jd in pathlib.Path("renders-v4").glob("job-*") for v in json.loads((jd/"variants.json").read_text())["variants"] if v.get("voice_evidence"))
+          expected=sum(1 for v in json.loads((pathlib.Path("renders-v4")/job/"variants.json").read_text())["variants"] if v.get("voice_evidence"))
           assert len(made) == expected and expected >= 3, (made, expected)
           print(f"PASS {len(made)}/{expected} rendered, LUFS", [m[2]["lufs"] for m in made])
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: adforge-v4-renders
-          path: renders-v4
+          path: renders-v4/${{ inputs.job }}

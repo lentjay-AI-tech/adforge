@@ -6,6 +6,8 @@ analytics loop. Stdlib + ffmpeg only. No credits, no service fee."""
 import json, re, html, signal, subprocess, hashlib, urllib.request, urllib.parse, pathlib, time
 from pathlib import Path
 ROOT = Path(__file__).parent
+import sys as _sys; _sys.path.insert(0,str(ROOT))
+import text_fit_gate
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 AVATARS = [  # presenter roster (filterable like Zeely's 1,200; ours free)
@@ -155,7 +157,10 @@ def score(v,p):
     parts["human_ness"]=human_ness(s)  # <=90 = robotic SEND_BACK (v4)
     parts={k:min(98,vv) for k,vv in parts.items()}
     overall=round(sum(parts.values())/len(parts))
-    return {**parts,"overall":overall,"verdict":"PASS" if min(parts.values())>90 and overall>90 else "SEND_BACK"}
+    # PRECHECK ONLY (Burtt audit 2026-12-28): pre-synth script regex
+    # score; never final PASS. Final = post-render measured + ear-pass.
+    return {**parts,"overall":overall,"kind":"script_precheck_not_final",
+     "verdict":"PRECHECK_PASS" if min(parts.values())>90 and overall>90 else "SEND_BACK"}
 
 PALETTES=[("0x0b1026","0xffd23f"),("0x101820","0x00e5a0"),("0x1a0b2e","0xff5d8f"),
           ("0x06231f","0xffc857"),("0x20060a","0xff7847"),("0x0a1a33","0x4cc9f0")]
@@ -196,69 +201,48 @@ def _phrases(script):
     if out: out[-1][1]=120
     return [(t,g,e) for t,g,e in out]
 
+ROUTE_V5="adforge-cinematic-v5-muse-voice"  # ONLY ad voice route
 def synth_voice(v,out):
-    """Per-phrase humanized synth via /opt/hatch/bin/tts named voices,
-    varied rate/pitch/pauses. FAIL-CLOSED: no tts route = SEND_BACK.
-    NEVER edge-tts/generic fallback (owner 2026-12-27). Silent = SEND_BACK."""
-    # Prevention gate (2026-12-28): tts resolves relative --output
-    # against ~/workspace, not cwd -> ok/rc=0 but file elsewhere.
+    """v5 route ONLY (Burtt audit 2026-12-28): single-pass whole-script
+    Muse voice via /opt/hatch/bin/tts, natural prosody. BANNED, fail-
+    closed: per-phrase isolated synth, speed/pitch cycling, asetrate,
+    hard silence concat (robotized named voices, job-1798462706127),
+    edge-tts/generic/Google-TTS-for-ads. No route = SEND_BACK."""
     out=Path(out).resolve()
     wav=Path(out).parent/(Path(out).stem+".voice.mp3")
     wav.parent.mkdir(parents=True,exist_ok=True)
     if not pathlib.Path(TTS_BIN).exists():
-        raise RuntimeError("AUDIO GATE SEND_BACK no VoiceForge/tts route "
-                           f"({TTS_BIN} missing); edge-tts banned, fail-closed")
+        raise RuntimeError("AUDIO GATE SEND_BACK no v5 Muse voice route "
+                           f"({TTS_BIN} missing); fail-closed, no fallback")
     voice=VOICES.get(v.get("avatar"),"avocado_v2:vincent")
-    speeds=[97,104,92,101,108,95,102,90,106,98,93,103]
-    pitches=[1.0,1.025,0.98,1.015,0.97,1.03,0.99,1.02,0.975,1.01,0.985,1.028]
-    seed=int(v["id"],16); segs=[]; evidence=[]; t_cursor=0.0
-    for i,(txt,gap,emph) in enumerate(_phrases(v["script"])):
-        speed=speeds[(i+seed)%len(speeds)]-(6 if emph else 0)
-        pitch=pitches[(i+seed)%len(pitches)]+(0.015 if emph else 0)
-        raw=wav.parent/f".{Path(out).stem}.ph{i}.mp3"
-        # Prevention gate (2026-12-28): intermittent disk quota makes tts
-        # report ok/rc=0 with missing/short file; retry with backoff
-        # instead of SEND_BACK on first transient write failure.
-        for attempt in range(6):
-            r=subprocess.run([TTS_BIN,"speak","--voice",voice,"--speed",str(speed),
-                              "--output",str(raw),"--text-stdin"],input=txt,
-                             capture_output=True,text=True,timeout=300)
-            if not r.returncode and raw.exists() and _dur(raw)>=0.3: break
-            time.sleep(15*(attempt+1))
-        if r.returncode or not raw.exists() or _dur(raw)<0.3:
-            raise RuntimeError(f"AUDIO GATE SEND_BACK phrase {i} synth failed rc={r.returncode} out={r.stdout[-200:]} err={r.stderr[-300:]}")
-        seg=wav.parent/f".{Path(out).stem}.seg{i}.wav"
-        # pitch shift without tempo change; then exact silence gap (no SFX)
-        fc=(f"asetrate=48000*{pitch:.4f},aresample=48000,atempo={1/pitch:.4f},"
-            f"apad=pad_dur={gap/1000:.3f}")
-        r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(raw),
-                          "-af",fc,"-ar","48000","-ac","1",str(seg)],
-                         capture_output=True,text=True,stdin=subprocess.DEVNULL)
-        raw.unlink(missing_ok=True)
-        if r.returncode or not seg.exists():
-            raise RuntimeError(f"AUDIO GATE SEND_BACK phrase {i} pitch/gap failed {r.stderr[-300:]}")
-        dur=_dur(seg); speech=dur-gap/1000.0
-        evidence.append({"text":txt,"speed":speed,"pitch_factor":round(pitch,4),
-                         "gap_ms":gap,"emphasis":emph,"start":round(t_cursor,3),
-                         "speech_sec":round(speech,3)})
-        t_cursor+=dur; segs.append(seg)
-    lst=wav.parent/f".{Path(out).stem}.concat.txt"
-    lst.write_text("".join(f"file '{x.name}'\n" for x in segs))
-    joined=wav.parent/f".{Path(out).stem}.joined.wav"
-    r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-f","concat","-safe","0",
-                      "-i",str(lst),"-ar","48000","-ac","1",str(joined)],
-                     capture_output=True,text=True,stdin=subprocess.DEVNULL)
-    if r.returncode or not joined.exists():
-        raise RuntimeError(f"AUDIO GATE SEND_BACK voice join failed rc={r.returncode} {r.stderr[-300:]}")
-    r=_loudnorm2(joined,wav)  # two-pass: single-pass undershoots -14 LUFS
-    joined.unlink(missing_ok=True)
-    for x in segs: x.unlink(missing_ok=True)
-    lst.unlink(missing_ok=True)
+    # Cues become natural punctuation pauses in ONE synth pass.
+    text=re.sub(r"\[pause\s+(\d+)ms\]",lambda m:" ... " if int(m.group(1))>=600 else " .. ",v["script"])
+    text=spoken(text.replace("[breath]"," .. "))
+    raw=wav.parent/f".{Path(out).stem}.v5raw.mp3"
+    for attempt in range(6):
+        r=subprocess.run([TTS_BIN,"speak","--voice",voice,
+                          "--output",str(raw),"--text-stdin"],input=text,
+                         capture_output=True,text=True,timeout=300)
+        if not r.returncode and raw.exists() and _dur(raw)>=3: break
+        time.sleep(15*(attempt+1))
+    if r.returncode or not raw.exists() or _dur(raw)<3:
+        raise RuntimeError(f"AUDIO GATE SEND_BACK v5 single-pass synth failed rc={r.returncode} out={r.stdout[-200:]} err={r.stderr[-300:]}")
+    r=_loudnorm2(raw,wav); raw.unlink(missing_ok=True)
     if r.returncode or not wav.exists() or _dur(wav)<3 or _mean_db(wav)<-40:
-        raise RuntimeError(f"AUDIO GATE SEND_BACK voice concat failed/silent rc={r.returncode} {r.stderr[-300:]}")
-    v["voice_evidence"]={"engine":"tts:/opt/hatch/bin/tts","voice_name":voice,
-        "avatar":v.get("avatar"),"edge_tts_used":False,"generic":False,
-        "sfx_between_speech_count":0,"phrases":evidence}
+        raise RuntimeError(f"AUDIO GATE SEND_BACK v5 voice loudnorm/silent rc={r.returncode} {r.stderr[-300:]}")
+    # Caption timing only (NOT synth phrases): word-proportional estimate.
+    total=_dur(wav); ph=_phrases(v["script"]); words=sum(len(x[0].split()) for x in ph) or 1
+    timing=[]; cur=0.0
+    for txt,gap,emph in ph:
+        speech=total*len(txt.split())/words
+        timing.append({"text":txt,"speed":100,"pitch_factor":1.0,"gap_ms":gap,
+                       "emphasis":emph,"start":round(cur,3),"speech_sec":round(speech,3)})
+        cur+=speech
+    v["voice_evidence"]={"engine":"muse:/opt/hatch/bin/tts","voice_id":voice,
+        "voice_name":voice,"avatar":v.get("avatar"),"route_id":ROUTE_V5,
+        "synth_mode":"single_pass","per_phrase_synth":False,
+        "edge_tts_used":False,"phrases":timing,
+        "script_hash":hashlib.sha256(v["script"].encode()).hexdigest()}
     return wav
 
 def _loudnorm2(src,dst):
@@ -294,6 +278,13 @@ def _lufs(f):
     m=re.search(r'"input_i"\s*:\s*"(-?[\d.]+)"',r.stderr)
     return float(m.group(1)) if m else None
 
+def _measure(f):
+    r=subprocess.run(["ffmpeg","-nostdin","-i",str(f),"-af",
+        "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json","-f","null","-"],
+        capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    g=lambda k:(re.search(rf'"{k}"\s*:\s*"(-?[\d.]+)"',r.stderr) or [None,None])[1]
+    return {"lufs":float(g("input_i")) if g("input_i") else None,
+            "true_peak_dbtp":float(g("input_tp")) if g("input_tp") else None}
 def render(v, out, image="", seconds=None):
     """1080x1920 vertical ad: hook headline, word-pop captions, CTA end card."""
     # Render-from-voice (GitHub encode lane): voice synth happens where
@@ -311,31 +302,54 @@ def render(v, out, image="", seconds=None):
             cues.append({"start":round(t,2),"end":round(t+cd,2),"text":chunk}); t+=cd
     v["captions"]=cues
     bg,acc=PALETTES[int(v["id"],16)%len(PALETTES)]
-    head="\n".join(_wrap(v["headline"].upper(),16)[:3])
+    # TEXT-FIT GATE (owner 2026-12-28 v6 words cut off, score 94):
+    # autofit every burned-in block (measured bbox + padding both
+    # sides inside 8% safe margins), pre-render SEND_BACK on overflow,
+    # post-render pixel proof on final file. Score never passes clip.
+    _safe=1080*(1-2*text_fit_gate.SAFE_X)
+    _head_lines=text_fit_gate.wrap_measured(v["headline"].upper(),96,_safe,FONT)[:3]
+    _head_fs=text_fit_gate.fit_font_size(_head_lines,96,_safe,FONT)
+    head="\n".join(_head_lines)
+    _prod_lines=text_fit_gate.wrap_measured(v["product"].upper(),64,_safe,FONT)
+    _prod_fs=text_fit_gate.fit_font_size(_prod_lines,64,_safe,FONT)
+    _sub_fs=text_fit_gate.fit_font_size(["FREE SCORE + FIX LIST"],56,_safe,FONT)
+    _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],66,_safe-60,FONT)
+    _badge=["WATCH THIS","FREE SCORE","FIX LIST INSIDE","TAP THE LINK"]
+    _badge_fs=text_fit_gate.fit_font_size(_badge,52,_safe-36,FONT)
+    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],68,_safe,FONT)
+    _blocks=[
+     {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":225,"padding":0},
+     {"role":"caption","lines":[max((c["text"] for c in cues),key=len,default="x")],"font_size":_cap_fs,"font_path":FONT,"y":1080,"padding":3},
+     {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":840,"padding":0},
+     {"role":"sub","text":"FREE SCORE + FIX LIST","font_size":_sub_fs,"font_path":FONT,"y":1030,"padding":0},
+     {"role":"badge","lines":_badge,"font_size":_badge_fs,"font_path":FONT,"y":1210,"padding":18},
+     {"role":"cta","text":v["cta"].upper(),"font_size":_cta_fs,"font_path":FONT,"y":1665,"padding":30}]
+    _br,_bm=text_fit_gate.check_blocks(_blocks,1080,1920)
+    if _br: raise RuntimeError("TEXT FIT GATE SEND_BACK pre-render "+" | ".join(_br))
     assf=Path(str(out)+".ass")
     f=lambda x:f"{int(x//3600)}:{int(x%3600//60):02}:{x%60:05.2f}"
     ev="\n".join(f"Dialogue: 0,{f(c['start'])},{f(c['end'])},Cap,,0,0,0,,{{\\fscx125\\fscy125\\t(0,130,\\fscx100\\fscy100)}}{c['text']}" for c in cues)
     assf.write_text("[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\n"
       "Format: Name,Fontname,Fontsize,PrimaryColour,BackColour,Bold,BorderStyle,Outline,Alignment,MarginV\n"
-      "Style: Cap,DejaVu Sans,68,&H00FFFFFF,&H00000000,-1,1,3,2,760\n\n[Events]\n"
+      f"Style: Cap,DejaVu Sans,{_cap_fs},&H00FFFFFF,&H00000000,-1,1,3,2,760\n\n[Events]\n"
       "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+ev+"\n")
-    badge=["WATCH THIS","FREE SCORE","FIX LIST INSIDE","TAP THE LINK"]
+    badge=_badge
     vf=[# moving diagonal energy bars (scene motion every frame)
         f"drawbox=x='mod(t*120,1500)-300':y=0:w=90:h=1920:color={acc}@0.10:t=fill",
         f"drawbox=x='mod(t*80+700,1500)-300':y=0:w=70:h=1920:color=white@0.06:t=fill",
         # scene-cut flash bar every 2.5s
         f"drawbox=x=0:y=700:w=1080:h=10:color={acc}@0.85:t=fill:enable='lt(mod(t,2.5),0.18)'",
         # bobbing headline
-        f"drawtext=fontfile={FONT}:text='{_esc(head)}':fontsize=96:fontcolor={acc}:x=(w-text_w)/2:y='225+14*sin(t*5)':line_spacing=14",
+        f"drawtext=fontfile={FONT}:text='{_esc(head)}':fontsize={_head_fs}:fontcolor={acc}:x=(w-text_w)/2:y='225+14*sin(t*5)':line_spacing=14",
         f"ass={assf}",
         f"drawbox=x=90:y=760:w=900:h=420:color={acc}@0.16:t=fill",
-        f"drawtext=fontfile={FONT}:text='{_esc(v['product'].upper())}':fontsize=74:fontcolor=white:x=(w-text_w)/2:y='872+8*sin(t*4+1)':line_spacing=12",
-        f"drawtext=fontfile={FONT}:text='FREE SCORE + FIX LIST':fontsize=56:fontcolor={acc}:x=(w-text_w)/2:y=1030",
+        f"drawtext=fontfile={FONT}:text='{_esc(chr(10).join(_prod_lines))}':fontsize={_prod_fs}:fontcolor=white:x=(w-text_w)/2:y='840+8*sin(t*4+1)':line_spacing=12",
+        f"drawtext=fontfile={FONT}:text='FREE SCORE + FIX LIST':fontsize={_sub_fs}:fontcolor={acc}:x=(w-text_w)/2:y=1030",
         # rotating enticement badge, changes every ~3s
-        *[f"drawtext=fontfile={FONT}:text='{b}':fontsize=52:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(badge)],
+        *[f"drawtext=fontfile={FONT}:text='{b}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(badge)],
         f"drawbox=x=0:y=1860:w='max(2,1080*t/{dur})':h=18:color={acc}:t=fill",
         # bouncing CTA
-        f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize=66:fontcolor=black:"
+        f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize={_cta_fs}:fontcolor=black:"
         f"box=1:boxcolor={acc}:boxborderw=30:x=(w-text_w)/2:y='1665+16*abs(sin(t*4.5))'"]
     base=f"color=c={bg}:s=540x960:r=24:d={dur}"
     inputs=["-f","lavfi","-i",base]
@@ -363,12 +377,42 @@ def render(v, out, image="", seconds=None):
         raise RuntimeError(f"ffmpeg render failed rc={r.returncode} {sig}{hint}"
                            f" stderr_tail={r.stderr[-500:] or '(empty)'}")
     if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
-    return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1),"lufs":_lufs(out),"sfx_between_speech_count":0}
+    # POST-RENDER MEASURED GATE (Burtt 2026-12-28): LUFS -14+/-0.4, TP<=-1,
+    # measured on final file; one gain-trim re-encode, else SEND_BACK.
+    for _try in range(2):
+        _m=_measure(out)
+        if _m["lufs"] is not None and -14.4<=_m["lufs"]<=-13.6 and (_m["true_peak_dbtp"] or 0)<=-1.0: break
+        if _try or _m["lufs"] is None: break
+        _tmp=Path(str(out)+".trim.mp4"); _g=-14.0-_m["lufs"]
+        _r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(out),
+            "-c:v","copy","-af",f"volume={_g:.2f}dB,alimiter=limit=0.841:level=false",
+            "-c:a","aac","-b:a","160k","-movflags","+faststart",str(_tmp)],
+            capture_output=True,text=True,stdin=subprocess.DEVNULL)
+        if _r.returncode or not _tmp.exists(): break
+        _tmp.replace(out)
+    if not (-14.4<=(_m["lufs"] or -99)<=-13.6) or (_m["true_peak_dbtp"] or 0)>-1.0:
+        raise RuntimeError(f"AUDIO GATE SEND_BACK measured LUFS {_m['lufs']} TP {_m['true_peak_dbtp']} outside -14+/-0.4 / TP<=-1")
+    # TEXT-FIT pixel proof on FINAL file (2026-12-28): ink in every
+    # text band inside safe margins; edge touch = cut off SEND_BACK.
+    _tf=text_fit_gate.check_final(out,_blocks,score=(v.get("score") or {}).get("overall"))
+    if _tf["verdict"]!="PASS":
+        raise RuntimeError("TEXT FIT GATE SEND_BACK final-pixel "+" | ".join(_tf["reasons"][:6]))
+    return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1),"lufs":_m["lufs"],
+     "true_peak_dbtp":_m["true_peak_dbtp"],
+     "measured":{"lufs":_m["lufs"],"true_peak_dbtp":_m["true_peak_dbtp"],
+      "sfx_between_speech_count":0,
+      "method":"ffmpeg loudnorm measure on final file; single audio input = v5 voice only, no SFX source"},
+     "text_blocks":_blocks,
+     "text_fit":{"verdict":"PASS","width":1080,"height":1920,"blocks":_blocks,
+      "method":"PIL real-font bbox + padding both sides vs 8% safe margins at phone width 390; ffmpeg sampled final frames, ink columns per text band",
+      "final_file_sha256":_tf["final_file_sha256"],"measured_blocks":_tf["measured_blocks"],
+      "frames":_tf["frames"]},
+     "sha256":hashlib.sha256(Path(out).read_bytes()).hexdigest()}
 
 def package(p, outdir, n=10, render_top=1, image=""):
     out=Path(outdir); out.mkdir(parents=True,exist_ok=True)
     vs=variants(p,n); made=[]
-    for v in [x for x in vs if x["score"]["verdict"]=="PASS"][:render_top]:
+    for v in [x for x in vs if x["score"]["verdict"]=="PRECHECK_PASS"][:render_top]:
         mp4=out/f"ad-{v['id']}.mp4"; info=render(v,mp4,image)
         (out/f"ad-{v['id']}.srt").write_text(srt(v["captions"]))
         subprocess.run(["ffmpeg","-nostdin","-y","-ss","1","-i",str(mp4),"-frames:v","1",str(out/f"ad-{v['id']}.jpg")],
