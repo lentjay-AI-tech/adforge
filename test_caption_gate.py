@@ -6,7 +6,13 @@
 2) Gate sampled 15/50/85% frames, caption band contaminated by sub
    line: caption band isolated (y1320), gate samples cue-start frames.
 3) Word-proportional timing ran 0.32-0.51s ahead of speech + 10ms cue
-   overlaps: silence-aware retime, +60ms guard, >=20ms cue gaps."""
+   overlaps: silence-aware retime, +60ms guard, >=20ms cue gaps.
+4) Cure3 (Varda 2026-12-29): phrase-anchor PASS 5/6, CFB 468ae116
+   breath-anchor ahead 0.14/0.23s, mid-phrase cues ahead 6/6 worst
+   0.25-0.45s. Never-ahead binds EVERY cue: breath segments (peak
+   ~-35dB) rejected, every cue DP-anchored to its own speech onset
+   within its phrase, start >= onset+0.04 (target +60ms), never in
+   the preceding pause, monotonic, ends before next cue."""
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import engine, text_fit_gate as tfg
@@ -40,9 +46,9 @@ assert "cue_times" in gsrc and "scale=float" in gsrc
 assert 1320 - 16 > 1293 and 1320 + 68 * 1.25 * 1.25 < 1665
 print("PASS caption band isolated y1320, gate samples cue-start frames")
 
-# 3) retime on every real voice file in both jobs: monotonic, no
-#    overlap (>=20ms gap), first cue not before first speech, cue
-#    starts land in/just after speech (never in a preceding silence)
+# 3) cure3 retime on every real voice file in both jobs: EVERY cue
+#    anchored to its assigned speech onset (not only phrase-initial),
+#    breath segments rejected, phrase test still passes
 for job in ("job-1798549369177", "job-1798467216722"):
     data = json.loads((ROOT / f"renders-v4/{job}/variants.json").read_text())
     n = 0
@@ -52,34 +58,56 @@ for job in ("job-1798549369177", "job-1798467216722"):
             continue
         voice = ROOT / f"renders-v4/{job}/ad-{v['id']}.voice.mp3"
         vdur = engine._dur(voice)
-        cues = engine.retime_cues(ve["phrases"], voice, vdur)
+        cues = engine._cue_assignments(ve["phrases"], voice, vdur)
         segs = engine._speech_segments(voice, vdur)
+        fine = engine._fine_segments(voice, vdur)
+        frames = engine._frames(voice)
+        # breath rejection: no coarse/fine/assigned segment is
+        # breath-level (peak ~-35dB; gate floor -28dB)
+        for a, b in segs + fine:
+            assert engine._seg_peak(frames, a, b) >= engine.BREATH_PEAK_DB, (job, v["id"], a, b)
         assert cues and all(c["end"] > c["start"] for c in cues)
         for a, b in zip(cues, cues[1:]):
-            assert b["start"] - a["end"] >= 0.019, (job, v["id"], a, b)  # no 10ms overlap
-            assert b["start"] > a["start"]
-        assert cues[0]["start"] >= segs[0][0], (cues[0], segs[0])
-        # never ahead: start must not sit >0.1s before a speech onset
-        # inside a silence (guard puts it after its word onset)
+            assert b["start"] - a["end"] >= 0.019, (job, v["id"], a, b)  # no overlap
+            assert b["start"] > a["start"]  # monotonic
+        assert cues[0]["start"] >= segs[0][0] + 0.04, (cues[0], segs[0])
+        # EVERY cue: start >= assigned onset+0.04, target +60ms
+        # (ceil to cs => <=+0.07, monotonic guard may add), assigned
+        # segment not breath, start never in the preceding pause
+        # (pause = gap before assigned onset) nor >0.35s past speech
+        worst = 9e9
         for c in cues:
-            in_speech = any(a - 0.001 <= c["start"] <= b + 0.35 for a, b in segs)
-            assert in_speech, (job, v["id"], c, segs[:3])
-        assert cues[-1]["end"] <= vdur + 0.01
-        # cure2 prevention (Varda SEND_BACK 6/6): every phrase-initial
-        # cue anchored >= detected phrase onset +0.04 (engine: +0.06),
-        # and its start lands on a detected segment onset +~0.06,
-        # never inside a preceding pause
+            assert c["start"] >= c["onset"] + 0.04, (job, v["id"], c)
+            assert c["peak_db"] >= engine.BREATH_PEAK_DB, (job, v["id"], c)
+            assert c["start"] <= c["seg_end"] + 0.35, (job, v["id"], c)
+            prev_ends = [b for a, b in fine if b <= c["onset"] + 0.001]
+            if prev_ends:
+                assert not (prev_ends[-1] < c["start"] < c["onset"]), (job, v["id"], c)
+            worst = min(worst, c["start"] - c["onset"])
+        # phrase test still passes: phrase-initial cue >= detected
+        # phrase onset+0.04, never inside the preceding pause
         bounds = engine._phrase_segments(ve["phrases"], segs)
-        idx, worst = 0, 9e9
+        idx, pworst = 0, 9e9
         for ph, (j, k) in zip(ve["phrases"], bounds):
             onset = segs[j][0]
             first = cues[idx]
             assert first["start"] >= onset + 0.04, (job, v["id"], ph["text"], first, onset)
-            assert any(abs(first["start"] - 0.06 - a) <= 0.011 for a, b in segs), (job, v["id"], first, onset)
-            worst = min(worst, first["start"] - onset)
+            assert first["onset"] >= onset - 0.001, (job, v["id"], first, onset)
+            pworst = min(pworst, first["start"] - onset)
             idx += (len(ph["text"].split()) + 3) // 4
         assert idx == len(cues), (idx, len(cues))
-        print(f"PASS phrase-anchor {job} {v['id']} phrases={len(bounds)} min_lead={worst:.2f}s >=0.04")
+        assert cues[-1]["end"] <= vdur + 0.01
+        print(f"PASS cure3 every-cue-anchor {job} {v['id']} cues={len(cues)} "
+              f"min_lead={worst:.2f}s phrase_min_lead={pworst:.2f}s >=0.04 "
+              f"breath_rejected peak>={engine.BREATH_PEAK_DB:.0f}dB")
+        if v["id"] == "468ae116":
+            # regression: breath at ~6.45-6.55 (peak ~-35dB) must not
+            # anchor "Look, sign one" (was 6.53, ahead 0.14s); speech
+            # onset ~6.65 => cue >= 6.69
+            look = next(c for c in cues if c["text"].startswith("Look, sign one"))
+            assert look["start"] >= 6.69, look
+            assert not any(6.3 <= a <= 6.6 for a, b in segs), segs
+            print(f"PASS 468ae116 breath regression cue={look['start']}s onset={look['onset']}s")
         # pop fit for this variant's real widest cue
         fs = tfg.fit_font_size([c["text"] for c in cues], 68, (SAFE - 6) / 1.25, engine.FONT)
         widest = max((c["text"] for c in cues), key=lambda t: tfg.measure_line(t, fs, engine.FONT))
@@ -89,4 +117,4 @@ for job in ("job-1798549369177", "job-1798467216722"):
               f"cap_fs={fs} widest='{widest}' pop_margin={margin:.1f}px")
         n += 1
     assert n == 3, (job, n)
-print("ALL PASS test_caption_gate phrase-anchor 6/6")
+print("ALL PASS test_caption_gate cure3 every-cue-anchor 6/6")
