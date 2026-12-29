@@ -388,7 +388,7 @@ def render(v, out, image="", seconds=None):
         # limiter squash dropped loudness below gate; loudnorm targets
         # integrated -14 with TP ceiling in one measured pass.
         _r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(out),
-            "-c:v","copy","-af","loudnorm=I=-13.75:TP=-2.0:LRA=11,aresample=48000  # single-pass undershoot ~0.3-0.5 LU (run 52424359586 -14.46)",
+            "-c:v","copy","-af","loudnorm=I=-13.75:TP=-2.0:LRA=11,aresample=48000"  # I target offset: single-pass undershoot (run 52424359586 -14.46),
             "-c:a","aac","-b:a","160k","-movflags","+faststart",str(_tmp)],
             capture_output=True,text=True,stdin=subprocess.DEVNULL)
         if _r.returncode or not _tmp.exists(): break
