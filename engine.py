@@ -384,12 +384,18 @@ def render(v, out, image="", seconds=None):
         if _m["lufs"] is not None and -14.4<=_m["lufs"]<=-13.6 and (_m["true_peak_dbtp"] or 0)<=-1.0: break
         if _try>=2 or _m["lufs"] is None: break
         _tmp=Path(str(out)+".trim.mp4")
-        # loudnorm (not volume+limiter, run 52424037312 LUFS -14.58):
-        # limiter squash dropped loudness below gate; loudnorm targets
-        # integrated -14 with TP ceiling in one measured pass.
+        # Two-pass measured loudnorm (single-pass undershoots 0.5-0.9 LU
+        # deterministically: runs 52424359586/52425083927). Measure,
+        # then linear loudnorm to I=-14 TP=-2 with measured_* inputs.
+        _mm=subprocess.run(["ffmpeg","-nostdin","-i",str(out),"-af",
+            "loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json","-f","null","-"],
+            capture_output=True,text=True,stdin=subprocess.DEVNULL)
+        _g=lambda k:(re.search(rf'"{k}"\s*:\s*"(-?[\d.]+)"',_mm.stderr) or [None,"0"])[1]
+        _af=(f"loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={_g('input_i')}:"
+             f"measured_TP={_g('input_tp')}:measured_LRA={_g('input_lra')}:"
+             f"measured_thresh={_g('input_thresh')}:offset={_g('target_offset')}:linear=true,aresample=48000")
         _r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(out),
-            # I target offset: single-pass loudnorm undershoot (52424359586)
-            "-c:v","copy","-af","loudnorm=I=-13.75:TP=-2.0:LRA=11,aresample=48000",
+            "-c:v","copy","-af",_af,
             "-c:a","aac","-b:a","160k","-movflags","+faststart",str(_tmp)],
             capture_output=True,text=True,stdin=subprocess.DEVNULL)
         if _r.returncode or not _tmp.exists(): break
