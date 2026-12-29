@@ -433,7 +433,7 @@ def render(v, out, image="", seconds=None, product=None):
      {"role":"caption","lines":[_cap_widest],"font_size":_cap_fs,"font_path":FONT,"y":_cap_y,"padding":3,"scale":CAPTION_POP},
      {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":840,"padding":0},
      {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1030,"padding":0},
-     {"role":"badge","lines":_badge,"font_size":_badge_fs,"font_path":FONT,"y":1210,"padding":18},
+     {"role":"badge","lines":_badge,"alternating":True,"font_size":_badge_fs,"font_path":FONT,"y":1210,"padding":18},
      {"role":"cta","text":v["cta"].upper(),"font_size":_cta_fs,"font_path":FONT,"y":1665,"padding":30}]
     _br,_bm=text_fit_gate.check_blocks(_blocks,1080,1920)
     if _br: raise RuntimeError("TEXT FIT GATE SEND_BACK pre-render "+" | ".join(_br))

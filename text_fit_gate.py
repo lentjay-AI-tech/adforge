@@ -103,7 +103,7 @@ def check_blocks(blocks,W,H):
   # 2026-12-29: widest cue margins 80-84px < 86.4 at 125% pop).
   scale=float(b.get("scale") or 1.0)
   widths=[measure_line(l,fs,b.get("font_path"))*scale for l in lines]
-  lw=max(widths); lh=len(lines)*fs*1.25*scale
+  lw=max(widths); lh=(1 if b.get("alternating") else len(lines))*fs*1.25*scale  # rotating badge lines alternate, not stacked
   x=float(b["x"]) if b.get("x") is not None else (W-lw)/2
   y=float(b["y"]) if b.get("y") is not None else sy
   if lw+2*pad>safe_w:
@@ -135,7 +135,7 @@ def _ink_bands(img_path,blocks):
   role=str(b.get("role") or "text"); pad=float(b.get("padding") or 0)
   lines=b.get("lines") or str(b.get("text") or "").split("\n")
   fs=float(b.get("font_size") or 40)
-  y0=max(0,int(float(b["y"])-pad-16)); y1=min(H,int(float(b["y"])+len([l for l in lines if str(l).strip()])*fs*1.25*float(b.get("scale") or 1.0)+pad+16))
+  y0=max(0,int(float(b["y"])-pad-16)); y1=min(H,int(float(b["y"])+(1 if b.get("alternating") else len([l for l in lines if str(l).strip()]))*fs*1.25*float(b.get("scale") or 1.0)+pad+16))
   band=ink[y0:y1]
   cols=np.where(band.sum(0)>=3)[0]
   if not len(cols):
