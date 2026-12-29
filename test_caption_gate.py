@@ -22,29 +22,30 @@ SAFE = 1080 * (1 - 2 * tfg.SAFE_X)
 
 # 1) pop-aware autofit: widest cue at 125% inside safe width, and the
 #    old rest-size autofit would have failed this same check
-cues = ["business owners are guessing", "x"]
-fs = tfg.fit_font_size(cues, 68, (SAFE - 6) / engine.CAPTION_POP, engine.FONT)
+cues = ["business owners are", "x"]
+fs = tfg.fit_font_size(cues, 64, 860 / engine.CAPTION_POP, engine.FONT, min_fs=56)
+assert fs >= 56, fs
 w = tfg.measure_line(cues[0], fs, engine.FONT) * engine.CAPTION_POP
 assert w + 6 <= SAFE, (fs, w)
 block = {"role": "caption", "lines": [cues[0]], "font_size": fs,
-         "font_path": engine.FONT, "y": 1320, "padding": 3, "scale": 1.25}
+         "font_path": engine.FONT, "y": 430, "padding": 3, "scale": engine.CAPTION_POP}
 assert not tfg.check_blocks([block], 1080, 1920)[0]
 # declared block at old rest-fit size must SEND_BACK once scale counts
 old_fs = tfg.fit_font_size(cues, 68, SAFE, engine.FONT)
 bad = dict(block, font_size=old_fs)
-if tfg.measure_line(cues[0], old_fs, engine.FONT) * 1.25 + 6 > SAFE:
+if tfg.measure_line(cues[0], old_fs, engine.FONT) * engine.CAPTION_POP + 6 > SAFE:
     assert tfg.check_blocks([bad], 1080, 1920)[0], "pop overflow must SEND_BACK"
 print(f"PASS pop autofit fs={fs} widest@125%={w:.0f}px <= safe {SAFE:.0f}px; pop-overflow block SEND_BACK")
 
 # 2) isolated caption band + cue-start sampling wired
 src = (ROOT / "engine.py").read_text()
-assert "_cap_y=1320" in src and "cue_times=[round(c[\"start\"]+0.01,2) for c in cues]" in src
-assert '"scale":CAPTION_POP' in src and "_cap_widest" in src
+assert "_cap_y = 430" in src and "cue_times=[round(c[\"start\"] + 0.01, 2) for c in cues]" in src
+assert '"scale": CAPTION_POP' in src and "_cap_widest" in src
 gsrc = (ROOT / "text_fit_gate.py").read_text()
 assert "cue_times" in gsrc and "scale=float" in gsrc
-# caption band (1320..1320+fs*1.25*1.25) clears badge ink (~<=1293) and sub (1030..1090)
-assert 1320 - 16 > 1293 and 1320 + 68 * 1.25 * 1.25 < 1665
-print("PASS caption band isolated y1320, gate samples cue-start frames")
+# v6: caption band top-third y430, >=56px, clears headline (<=~420) and product (884)
+assert 430 < 640 and 430 + 64 * 1.25 * engine.CAPTION_POP < 884
+print("PASS caption band top-third y430 >=56px, gate samples cue-start frames")
 
 # 3) cure3 retime on every real voice file in both jobs: EVERY cue
 #    anchored to its assigned speech onset (not only phrase-initial),
@@ -94,13 +95,18 @@ for job in ("job-1798549369177", "job-1798467216722"):
             assert first["start"] >= onset + 0.04, (job, v["id"], ph["text"], first, onset)
             assert first["onset"] >= onset - 0.001, (job, v["id"], first, onset)
             pworst = min(pworst, first["start"] - onset)
-            idx += (len(ph["text"].split()) + 3) // 4
+            _g, _n = [], 0  # v6 cue grouping <=3 words / <=19 chars
+            for _w in ph["text"].split():
+                if _g and (len(_g) >= 3 or len(" ".join(_g + [_w])) > 19):
+                    _n += 1; _g = [_w]
+                else: _g.append(_w)
+            idx += _n + (1 if _g else 0)
         assert idx == len(cues), (idx, len(cues))
         assert cues[-1]["end"] <= vdur + 0.01
         print(f"PASS cure3 every-cue-anchor {job} {v['id']} cues={len(cues)} "
               f"min_lead={worst:.2f}s phrase_min_lead={pworst:.2f}s >=0.04 "
               f"breath_rejected peak>={engine.BREATH_PEAK_DB:.0f}dB")
-        if v["id"] == "468ae116":
+        if v["id"] == "468ae116" and any(c["text"].startswith("Look, sign one") for c in cues):
             # regression: breath at ~6.45-6.55 (peak ~-35dB) must not
             # anchor "Look, sign one" (was 6.53, ahead 0.14s); speech
             # onset ~6.65 => cue >= 6.69
@@ -109,9 +115,10 @@ for job in ("job-1798549369177", "job-1798467216722"):
             assert not any(6.3 <= a <= 6.6 for a, b in segs), segs
             print(f"PASS 468ae116 breath regression cue={look['start']}s onset={look['onset']}s")
         # pop fit for this variant's real widest cue
-        fs = tfg.fit_font_size([c["text"] for c in cues], 68, (SAFE - 6) / 1.25, engine.FONT)
+        fs = tfg.fit_font_size([c["text"] for c in cues], 64, 860 / engine.CAPTION_POP, engine.FONT, min_fs=56)
         widest = max((c["text"] for c in cues), key=lambda t: tfg.measure_line(t, fs, engine.FONT))
-        margin = (1080 - tfg.measure_line(widest, fs, engine.FONT) * 1.25 - 6) / 2
+        margin = (1080 - tfg.measure_line(widest, fs, engine.FONT) * engine.CAPTION_POP - 6) / 2
+        assert fs >= 56, (job, v["id"], fs)
         assert margin >= 86.4 - 0.5, (job, v["id"], widest, fs, margin)
         print(f"PASS {job} {v['id']} cues={len(cues)} first={cues[0]['start']}s "
               f"cap_fs={fs} widest='{widest}' pop_margin={margin:.1f}px")

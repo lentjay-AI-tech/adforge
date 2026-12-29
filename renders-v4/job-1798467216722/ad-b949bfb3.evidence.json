@@ -1,0 +1,186 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "3 warning signs guessing why sales are flat is about to cost you real money.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 360,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 5.559
+  },
+  {
+   "text": "Sign one \u2014 sorry, quick list \u2014 results swing and nobody knows why.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.559,
+   "speech_sec": 4.817
+  },
+  {
+   "text": "Sign two?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 10.376,
+   "speech_sec": 0.741
+  },
+  {
+   "text": "Effort's up.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 11.117,
+   "speech_sec": 0.741
+  },
+  {
+   "text": "Payoff's, like, down \u2014 I mean, down while you're working harder than ever.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 11.858,
+   "speech_sec": 4.817
+  },
+  {
+   "text": "Sign three, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 16.676,
+   "speech_sec": 1.112
+  },
+  {
+   "text": "Busy all week, register still short, money leaking where you can't see it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 17.787,
+   "speech_sec": 4.817
+  },
+  {
+   "text": "Um.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 660,
+   "emphasis": false,
+   "start": 22.605,
+   "speech_sec": 0.371
+  },
+  {
+   "text": "Sound familiar?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 22.975,
+   "speech_sec": 0.741
+  },
+  {
+   "text": "Well, it should, because, you know, that's exactly who Closed for Business Scorecard was built for.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 23.717,
+   "speech_sec": 5.929
+  },
+  {
+   "text": "You'd get the register check, your score by category, and the ranked fix list, every weak spot scored, ranked, honestly fixable, so you're not throwing money at the expensive problem.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 29.646,
+   "speech_sec": 11.117
+  },
+  {
+   "text": "Find the leak.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 40.763,
+   "speech_sec": 1.112
+  },
+  {
+   "text": "Fix the leak.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 41.875,
+   "speech_sec": 1.112
+  },
+  {
+   "text": "Honestly, in that order.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 470,
+   "emphasis": false,
+   "start": 42.986,
+   "speech_sec": 1.482
+  },
+  {
+   "text": "Tap the link \u2014 it's free now.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 44.469,
+   "speech_sec": 2.594
+  },
+  {
+   "text": "Um, you know, don't wait.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 47.063,
+   "speech_sec": 1.853
+  },
+  {
+   "text": "until it costs you another month of guessing.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 48.915,
+   "speech_sec": 2.965
+  }
+ ],
+ "script_hash": "18319dfd93955583850355721e2043c95a5b39d8f6791792ab760ee5f9adfb2b",
+ "voice_file": "ad-b949bfb3.voice.mp3",
+ "voice_sha256": "574adec93a3684f2ef1dc1b3236dad091162045814f53c5e75d0b18d42ae6493",
+ "voice_bytes": 1039791,
+ "job_id": "job-1798467216722",
+ "score": {
+  "hook": 96,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 94,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 90.4,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

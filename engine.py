@@ -37,17 +37,17 @@ def intake_url(url):
 
 HOOKS = [  # v3 lively CTR hooks (owner 2026-12-27): pattern-interrupt,
  # direct address, curiosity gap, specific number, open loop in first 2s.
- ("Wait. {audience_cap} — {pain} is quietly draining your money.","PAS"),
+ ("Wait. {audience_cap} — {pain} is quietly costing you.","PAS"),
  ("Your competitor just fixed this. You haven't. Yet.","comparison"),
  ("3 warning signs {pain} is about to cost you real money.","4U"),
  ("Nobody shows you this part of {topic}. Watch.","curiosity"),
  ("What if {benefit} started this week, not someday?","BAB"),
  ("POV: the leak finally has a name — and a fix.","UGC"),
  ("I almost skipped this. Biggest mistake I nearly made.","UGC"),
- ("Stop guessing. Start here. {num} already did.","social-proof"),
+ ("Stop guessing. Start with the score, not a hunch.","social-proof"),
  ("The 1 mistake hiding inside {topic} right now.","PAS"),
  ("Before you spend another dollar on {alt}, see this.","comparison"),
- ("{time}. That's all this took to change {benefit}.","BAB"),
+ ("What changes first? The order you fix things in.","BAB"),
  ("Free, specific, and brutally honest. Here's the catch: none.","curiosity")]
 
 def variants(p, n=10):
@@ -56,6 +56,17 @@ def variants(p, n=10):
              price="",cta="Tap the link",audience="you",time="7 days",num="1,000",alt="the old way",
              scene="busy all week, results still short",mechanism="finds the leak, ranks the fixes")
     d.update({k:v for k,v in p.items() if v})
+    _nm=d["name"].lower()
+    if "sovereign" in _nm:
+        d.setdefault("deliverables","the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset")
+        if p.get("scene") is None: d["scene"]="another week gone, same habits, same drift"
+        if p.get("mechanism") is None: d["mechanism"]="builds your daily discipline system step by step"
+    elif "scorecard" in _nm:
+        d.setdefault("deliverables","the register check, your score by category, and the ranked fix list")
+        if p.get("scene") is None: d["scene"]="busy all week, register still short, money leaking where you can't see it"
+        if p.get("mechanism") is None: d["mechanism"]="finds the cash leak and ranks the fixes"
+    else:
+        d.setdefault("deliverables","the score, the ranked fixes, and the first move")
     d["audience_cap"]=d["audience"][:1].upper()+d["audience"][1:]
     # v4 humanized (owner 2026-12-27 15:13 ET "voice too robotic"):
     # spoken-human scripts — contractions, 1-2 false-start/self-correction,
@@ -63,15 +74,15 @@ def variants(p, n=10):
     # Cues are delivery instructions, never spoken/captioned. Facts clean:
     # natural mistakes only, no fake proof, no invented numbers.
     fw = {
-     "AIDA": "{hook} [pause 380ms] Look, okay so, meet {name}. [breath] It's built for {audience} who're honestly tired of guessing — wait, I mean really tired, the kind where you're working harder and somehow falling behind anyway. [pause 640ms] It {mechanism}, and it doesn't bury you in jargon either. [pause 950ms] You'd get {benefit}, *ranked*, in plain English, so you know what you'd fix *first* and what can honestly wait. [breath] {price_line}{cta} — no, actually, don't put this off another week. Well, your future self? He's already thanking you for *looking*. [pause 460ms]",
-     "PAS": "{hook} [pause 380ms] Look, picture it — well, you know this scene. {scene_cap}. [breath] That's the trap, and honestly, look, it doesn't announce itself. [pause 640ms] {name} {mechanism} — wait, I mean let me say that plainer. It shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff, honestly, you know? [breath] You get {benefit} in {time}, ranked by what pays back fastest, so you're not guessing anymore. [pause 460ms] {cta} — no, actually, don't wait on this one. Well, another week of guessing costs more than *looking*.",
-     "BAB": "{hook} [pause 420ms] Look, before? Guessing. Discounting. Hoping something sticks. [breath] After — well, honestly, that's {benefit}, with a plan you'd actually follow on a busy week, not some fantasy schedule. [pause 680ms] The bridge is {name}, and it doesn't sugarcoat it. It scores what's working, exposes what isn't — wait, I mean it names the *exact* weak spot. [pause 950ms] Then it hands you the moves in order. First. Second. Third. [breath] {price_line}{cta} — no, actually, start the *after* picture today, because, you know, *someday* isn't a plan. [pause 440ms]",
-     "4U": "{hook} [pause 360ms] Look, sign one: results swing and nobody knows why. Sign two? [breath] Effort's up, payoff's down. [breath] Sign three — well, you know this one. {scene_cap}. [pause 660ms] Sound familiar? Honestly, look, it should, because that's exactly who {name} was built for. [pause 950ms] You'd get {benefit} in {time}, every weak spot scored, *ranked*, and fixable, so you're not throwing money at the wrong problem — wait, I mean the *expensive* problem. [breath] Find the leak. Fix the leak. [pause 470ms] {cta} now — no, actually, don't, you know, wait until it costs you another month of *guessing*.",
-     "FAB": "{hook} [pause 390ms] Look, here's the feature, plain and simple. {name} audits the whole picture, not just the pretty parts. [breath] Here's the advantage — well, honestly, it does the hard analysis for you, so you're not up at midnight with a spreadsheet and a headache. [pause 650ms] And here's your benefit: {benefit}. Fast. Specific. *Ranked*. [pause 950ms] It doesn't talk down to you either — wait, I mean it talks like a person, because that's the whole point. [breath] {price_line}{cta} and see your score — no, actually, see what's *leaking* first, honestly, you know. [pause 450ms]",
-     "UGC": "{hook} [pause 370ms] Look, honestly, I expected another free download that doesn't really say anything. Wrong. [breath] The questions were about my shop, my customers, my numbers — well, you know, the stuff I actually lose sleep over. [pause 670ms] Then — [breath] boom. Weak spots in plain English, *ranked* by what they're costing me. [pause 950ms] I fixed number *one* that same week, and honestly, you know what? — wait, I mean I started it that week, and it wasn't even the thing I'd have guessed. [breath] {name} delivered {benefit}, and that's not hype, that's just what happened. {cta}, link's right there — no, actually, go *look* before you scroll, honestly, you know past it. [pause 440ms]",
-     "curiosity": "{hook} [pause 400ms] {name} goes after the one part everyone ignores, and honestly, that's exactly where the money's hiding. [breath] Look, not the obvious stuff. The quiet stuff. [pause 660ms] The result is {benefit}, and it doesn't make you decode a consultant's report to get there — wait, I mean you'll actually understand what you're reading. [pause 950ms] Want to see your *blind* spot? [breath] Well, that's the whole game, isn't it? You can't fix what you can't *see*. [pause 460ms] {cta} and find out in minutes — no, actually, find out, you know, before your *competitor* fixes *theirs*.",
-     "social-proof": "{hook} [pause 385ms] {audience_cap} aren't switching, look, because it's trendy. They're switching because guessing got too expensive. [breath] Well, you know how that math goes. [pause 655ms] {name} gives you {benefit} — specific score, *ranked* fixes, plain English, none of that vague motivational stuff that doesn't change anything. [pause 950ms] Honestly, it's the order that matters most. Fix the wrong thing first and you're just busy — wait, I mean busy and still *leaking*. [breath] {price_line}{cta} and join them — no, actually, get there, you know, before your *competitor* does. [pause 455ms]",
-     "comparison": "{hook} [pause 375ms] {alt_cap}? Slow. Vague. Expensive, and honestly, you'd feel it. [breath] {name}? Well, that's specific, *ranked*, and done in {time}, and it doesn't make you sit through a sales call to find out where you stand. [pause 645ms] You'd get {benefit}, plus a fix list you'd start today, because it's already in order, in the order that actually pays back. [pause 950ms] Honestly, that's the difference nobody shows you — wait, I mean nobody *wants* to show you. [breath] {cta} — no, actually, see the *difference* yourself, you know, before another week *leaks* away. [pause 465ms]",
+     "AIDA": "{hook} [pause 380ms] Okay so, um, meet {name}. Honestly. [breath] It's built for {audience} who're tired of guessing. Really tired. Bone tired, like, the kind where you're working harder and somehow falling behind anyway. [pause 640ms] It {mechanism} — um, and it doesn't bury you in jargon either. [pause 950ms] You get {deliverables}, *ranked*, in plain English, honestly, so you know what you'd fix *first* and what can honestly wait. [breath] {price_line}{cta}. Um, don't put this off another week. [breath] So, your future self is, you know, already thanking you for *looking*. [pause 460ms]",
+     "PAS": "{hook} [pause 380ms] Picture it — you know, honestly, this scene. {scene_cap}. [breath] That's the trap, honestly. It doesn't announce itself. [pause 640ms] {name} {mechanism} — wait, I mean let me say that plainer. Um, it shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff. Look, nothing hidden. [breath] Inside, honestly, you get {deliverables} — ranked, so you're not guessing anymore. [pause 460ms] {cta}. You know another week of guessing costs more than *looking*.",
+     "BAB": "{hook} [pause 420ms] Before? Honestly? Guessing. Um. Discounting. Hoping something sticks — hold on, hoping isn't a strategy, is it? You know it isn't. [breath] After — well, that's {benefit}, with a plan you'd actually follow on a busy week, not some, like, fantasy schedule. [pause 680ms] The bridge is {name}, and, you know, it doesn't sugarcoat it. It scores what's working. Exposes what isn't. Names the *exact* weak spot — the one quietly costing you every single week. [pause 950ms] Then, honestly, it hands you {deliverables}, in order. [breath] First. Second. Third. [breath] {price_line}{cta}. Um, start the *after* picture today. You know you want to. Honestly, *someday* isn't a plan — wait, it never was. [pause 440ms]",
+     "4U": "{hook} [pause 360ms] Sign one — sorry, quick list — results swing and nobody knows why. Sign two? [breath] Effort's up. Payoff's, like, down — I mean, down while you're working harder than ever. [breath] Sign three, honestly. {scene_cap}. Um. [pause 660ms] Sound familiar? Well, it should, because, you know, that's exactly who {name} was built for. [pause 950ms] You'd get {deliverables}, every weak spot scored, *ranked*, honestly fixable, so you're not throwing money at the *expensive* problem. [breath] Find the leak. Fix the leak. Honestly, in that order. [pause 470ms] {cta} now. Um, you know, don't wait. [breath] until it costs you another month of *guessing*.",
+     "FAB": "{hook} [pause 390ms] So, here's the feature, plain and simple. {name} audits the whole picture, honestly, um, not just the pretty parts. [breath] Here's the advantage — actually, here's why it matters. It does the hard analysis for you, so you're not, like, up at midnight with a spreadsheet and a headache. [pause 650ms] And here's your benefit, honestly: {benefit}. You know the one. You get {deliverables}. Specific. *Ranked*. You know? [pause 950ms] It doesn't talk down to you either. Actually, it talks like a person. Well, that's the whole point, honestly. [breath] {price_line}Um, {cta} and see what's *leaking* first. [breath] [pause 450ms]",
+     "UGC": "{hook} [pause 370ms] Uh, I expected another free download that doesn't really say anything. Wrong. You know? [breath] The questions, honestly, were about my shop, my customers, my numbers — the stuff I honestly lose sleep over. [pause 670ms] Then — [breath] boom, no, actually, there it was. Weak spots — sorry, *ranked* weak spots — in plain English, by what they're costing me. [pause 950ms] I fixed number *one* that same week, honestly, and I started it that week, and it wasn't even the thing I'd have guessed. [breath] Um, {name} gave me {deliverables}, and that's not hype, like, that's just what happened. Well, to me. {cta}. Link's right there. Go *look*, um, before you scroll past it. You know you will. [pause 440ms]",
+     "curiosity": "{hook} [pause 400ms] {name} goes after the one part everyone ignores — wait, the part that matters. That's where the money's hiding. Quietly. Honestly. [breath] [breath] Not the obvious stuff. Look, the quiet stuff. [pause 660ms] The result is {benefit} — {deliverables} — and it doesn't make you decode a consultant's report to get there — wait, I mean you'll actually understand what you're reading. [pause 950ms] Want to see your *blind* spot? Um, most people don't. [breath] Honestly, that's the whole game. You can't fix what you can't *see*. [pause 460ms] Um, {cta} and find out, you know, before your *competitor*, you know, fixes *theirs*.",
+     "social-proof": "{hook} [pause 385ms] {audience_cap} aren't switching, look, because it's trendy. They're switching because guessing got too expensive — hold on, I mean expensive in a way you can actually measure. [breath] Well, you know how that math goes. [pause 655ms] {name} gives you {deliverables} — *ranked*, plain English, none of that, honestly, vague motivational stuff that doesn't change anything. [pause 950ms] Honestly, it's the order that matters most. [breath] Fix the wrong thing first and you're, like, busy and still *leaking*. [breath] {price_line}{cta} and, um, get there before your *competitor* does. You know the drill. [pause 455ms]",
+     "comparison": "{hook} [pause 375ms] {alt_cap}? Slow. Vague. Expensive — wait, you'd feel every bit of it. [breath] {name}? Well — specific. *Ranked*. And honestly, it doesn't make you sit through a pitch to find out where you stand. You get {deliverables}, honestly. [breath] [pause 645ms] You'd get {benefit}, plus a first move you'd make today, um, because, you know, it's already in order, in the order that actually pays back. [pause 950ms] That's the difference nobody shows you — scratch that, nobody *wants* to show you. [breath] {cta}. So, um, see the *difference* yourself before another week *leaks* away. [pause 465ms]",
     }
     out=[]
     for i in range(n):
@@ -84,12 +95,12 @@ def variants(p, n=10):
                   price_line=(f"Only {d['price']}. " if d["price"] else ""))
         script = fw.get(kind, fw["UGC"]).format(**dd)
         v = {"id":hashlib.md5(script.encode()).hexdigest()[:8],"framework":kind,
-             "hook":hook,"script":script,"cta":d["cta"],"avatar":AVATARS[i%len(AVATARS)]["id"],
+             "hook":hook,"script":script,"cta":d["cta"],"avatar":"owner",
              "headline":hook,"product":d["name"],
              "ab_group":"A" if i%2==0 else "B",
              "test_variable":"hook" if i%2==0 else "cta+motion",
-             "motion":"cinematic-presenter-scenes-cuts-2-4s+product-card+pattern-interrupts+kinetic-captions-no-sfx",
-             "prompt_version":"adforge-v4-humanized-2026-12-27"}
+             "motion":"v6-fullbleed-presenter+per-product-ui+phrase-beat-cuts-2-4s+headline-3s+captions-60px-top-third-no-sfx",
+             "prompt_version":"adforge-v6-fullbleed-2026-12-29"}
         v["captions"] = captions(script); v["score"] = score(v,p)
         out.append(v)
     return sorted(out, key=lambda v:-v["score"]["overall"])
@@ -216,7 +227,9 @@ def synth_voice(v,out):
     if not pathlib.Path(TTS_BIN).exists():
         raise RuntimeError("AUDIO GATE SEND_BACK no v5 Muse voice route "
                            f"({TTS_BIN} missing); fail-closed, no fallback")
-    voice=VOICES.get(v.get("avatar"),"avocado_v2:vincent")
+    if v.get("avatar") not in (None,"owner"):
+        raise RuntimeError(f"AVATAR GATE SEND_BACK presenter plates are owner, avatar={v.get('avatar')!r} voice would mismatch")
+    v["avatar"]="owner"; voice="avocado_v2:vincent"
     # Cues become natural punctuation pauses in ONE synth pass.
     text=re.sub(r"\[pause\s+(\d+)ms\]",lambda m:" ... " if int(m.group(1))>=600 else " .. ",v["script"])
     text=spoken(text.replace("[breath]"," .. "))
@@ -337,7 +350,7 @@ def offer_text(v, product=None):
     return {"sub": sub, "badge": badge, "price": price, "paid": paid}
 
 
-CAPTION_POP = 1.25  # ASS scale-pop; autofit/gate must include it
+CAPTION_POP = 1.12  # ASS scale-pop; autofit/gate must include it
 # Cure3 (Varda SEND_BACK 2026-12-29): phrase-anchor PASS 5/6, but
 # CFB 468ae116 anchored 2 phrase cues to breath (peak ~-35dB, ahead
 # 0.14/0.23s) and mid-phrase cues ran ahead 0.25-0.45s in 6/6.
@@ -475,8 +488,12 @@ def _cue_assignments(phrases, voice, vdur):
     cues = []
     for ph, (j, k) in zip(phrases, _phrase_segments(phrases, segs)):
         psegs = segs[j:k]
-        words = ph["text"].split()
-        groups = [words[i:i + 4] for i in range(0, len(words), 4)]
+        words = ph["text"].split(); groups = []; _g = []
+        for _w in words:  # v6: short cues so captions render >=56px
+            if _g and (len(_g) >= 3 or len(" ".join(_g + [_w])) > 19):
+                groups.append(_g); _g = [_w]
+            else: _g.append(_w)
+        if _g: groups.append(_g)
         fsegs = [s for s in fine
                  if any(s[0] < b and s[1] > a for a, b in psegs)]
         if not fsegs:
@@ -530,54 +547,109 @@ SCENE_ASSETS = ["owner-screens.jpg", "owner-table.jpg", "owner-papers.jpg",
                 "owner-city.jpg", "owner-counter.jpg", "desk-planning.jpg"]
 def _norm_text(t):
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9$ ]", " ", str(t).lower())).strip()
-def scene_plan(v, dur):
-    """Scene-matched cuts: hook presenter -> pain desk/papers ->
-    product card -> proof screens/city+card -> CTA presenter+card."""
-    n = max(8, int(dur / 3.2 + 0.999))
-    seg = dur / n
-    start = int(v["id"], 16) % len(SCENE_ASSETS)
+# --- v6 full-bleed cure (Ken Burns/Walter Murch, Thelma SEND_BACK 6/6
+# 2026-12-29: presenter strip 18%, void 35-40%, badge/sub overlap,
+# captions 28px low, avatar/voice mismatch, same 6 assets all ads,
+# fixed 3.18s grid, headline full runtime, thumb card frame).
+# Full-bleed presenter fills 1080x1920 every scene; per-product real
+# UI panel (CFB register/score/fix-list, Sovereign routine/checklist/
+# review/reset); phrase-beat cuts 2-4s; headline first 3s then small
+# label; captions 60px top-third; owner avatar + vincent voice lock.
+PRODUCT_UI = {
+ "scorecard": {"assets": ["owner-counter.jpg", "owner-papers.jpg",
+                          "owner-screens.jpg", "owner-table.jpg"],
+               "ui": ["register", "score", "fixlist"]},
+ "sovereign": {"assets": ["owner-city.jpg", "desk-planning.jpg",
+                          "owner-table.jpg", "owner-screens.jpg"],
+               "ui": ["routine", "checklist", "review", "reset"]},
+ "default": {"assets": SCENE_ASSETS, "ui": ["score", "fixlist"]}}
+def _product_key(v, product=None):
+    name = str((product or {}).get("name") or v.get("product") or "").lower()
+    return "sovereign" if "sovereign" in name else \
+           "scorecard" if "scorecard" in name else "default"
+def scene_plan(v, dur, product=None, phrase_starts=None):
+    """Phrase-beat cuts: boundaries on spoken phrase starts, every
+    scene 2-4s, durations varied (never a fixed grid)."""
+    key = _product_key(v, product); spec = PRODUCT_UI[key]
+    starts = sorted({round(float(x), 2) for x in (phrase_starts or [])
+                     if 0.5 < float(x) < dur - 1.8})
+    seed = int(v["id"], 16); bounds = [0.0]; cur = 0.0; i = 0
+    while dur - cur > 4.0:
+        target = cur + 2.4 + ((seed >> (i % 12)) % 13) / 10.0  # 2.4-3.6
+        cand = [x for x in starts if cur + 2.0 <= x <= cur + 4.0]
+        nxt = min(cand, key=lambda x: abs(x - target)) if cand else round(target, 2)
+        bounds.append(nxt); cur = nxt; i += 1
+    bounds.append(round(dur, 2))
+    if len(bounds) > 2 and bounds[-1] - bounds[-2] < 1.8:
+        if bounds[-1] - bounds[-3] <= 4.0:
+            bounds.pop(-2)
+        else:  # rebalance last two scenes, both 2-4s, varied split
+            bounds[-2] = round((bounds[-3] + bounds[-1]) / 2 + 0.3, 2)
+    while bounds[-1] - bounds[-2] > 4.0:  # split long tail, varied
+        bounds.insert(-1, round(bounds[-1] - 2.6, 2))
     scenes = []
-    for i in range(n):
-        frac = i / n
-        if frac < 0.18: phase, card = "hook-presenter", i == 0
-        elif frac < 0.40: phase, card = "pain-scene", False
-        elif frac < 0.62: phase, card = "product", True
-        elif frac < 0.84: phase, card = "proof", True
-        else: phase, card = "cta-presenter", True
-        # pain phase leans desk/papers; others rotate presenter assets
-        if phase == "pain-scene":
-            asset = ["desk-planning.jpg", "owner-papers.jpg", "owner-counter.jpg"][(i + start) % 3]
-        else:
-            asset = SCENE_ASSETS[(start + i) % len(SCENE_ASSETS)]
-            if asset == "desk-planning.jpg":
-                asset = SCENE_ASSETS[(start + i + 1) % len(SCENE_ASSETS)]
-        scenes.append({"i": i, "start": round(i * seg, 2), "seconds": round(seg, 2),
-                       "phase": phase, "asset": asset, "presenter": True,
-                       "product_card": card, "card_side": "right" if i % 2 == 0 else "left",
-                       "punch": (i % 4 == 3), "focal": [0.35, 0.55, 0.45, 0.65][i % 4]})
+    for i in range(len(bounds) - 1):
+        frac = bounds[i] / dur
+        phase = ("hook-presenter" if frac < 0.18 else "pain-scene" if frac < 0.40
+                 else "product" if frac < 0.62 else "proof" if frac < 0.84
+                 else "cta-presenter")
+        scenes.append({"i": i, "start": bounds[i],
+                       "seconds": round(bounds[i + 1] - bounds[i], 2),
+                       "phase": phase,
+                       "asset": spec["assets"][(seed + i) % len(spec["assets"])],
+                       "ui": spec["ui"][i % len(spec["ui"])],
+                       "presenter": True, "product_card": True,
+                       "full_bleed": True, "coverage": 1.0,
+                       "card_side": "right" if i % 2 == 0 else "left",
+                       "punch": (i % 4 == 3),
+                       "focal": [0.35, 0.55, 0.45, 0.65][i % 4]})
     return scenes
-def visual_gate(v, scenes, dur, offer=None):
-    """Prevention gate: SEND_BACK on static card / truncated headline /
-    duplicate center / pink / no presenter / no product / slow cuts."""
+def _block_bbox(b):
+    lines = b.get("lines") or [b.get("text", "")]
+    fs = float(b["font_size"]); scale = float(b.get("scale") or 1.0)
+    w = max(text_fit_gate.measure_line(str(l), fs, b.get("font_path"))
+            for l in lines) * scale
+    h = (1 if b.get("alternating") else len(lines)) * fs * 1.25 * scale
+    pad = float(b.get("padding") or 0); y = float(b["y"])
+    return ((1080 - w) / 2 - pad, y - pad, (1080 + w) / 2 + pad, y + h + pad)
+def visual_gate(v, scenes, dur, offer=None, blocks=None, product=None):
+    """v6 prevention gates: full-bleed/void, overlap, caption size/
+    position, avatar/voice match, per-product asset/UI variety,
+    phrase-beat cut variance, headline <=3s. Any defect SEND_BACK."""
+    import statistics
     reasons = []
-    hook = _norm_text(v.get("hook") or "")
-    head = _norm_text(v.get("headline") or "")
+    hook = _norm_text(v.get("hook") or ""); head = _norm_text(v.get("headline") or "")
     if not hook or head != hook:
         reasons.append(f"headline incomplete/truncated: {v.get('headline')!r} != full spoken hook {v.get('hook')!r}")
+    if v.get("avatar") not in (None, "owner"):
+        reasons.append(f"avatar/voice mismatch: avatar={v.get('avatar')!r} over owner presenter plates")
+    ev = v.get("voice_evidence") or {}
+    if ev and ev.get("voice_id") != "avocado_v2:vincent":
+        reasons.append(f"avatar/voice mismatch: voice={ev.get('voice_id')!r} != owner vincent")
     if not scenes or len(scenes) < 8:
         reasons.append(f"scene-change count {len(scenes or [])} < 8 (static text card)")
-    if scenes and dur / len(scenes) > 4.0:
-        reasons.append(f"avg scene {dur/len(scenes):.1f}s > 4s (cuts must be every 2-4s)")
-    if scenes and dur / len(scenes) < 2.0:
-        reasons.append(f"avg scene {dur/len(scenes):.1f}s < 2s")
+    durs = [s["seconds"] for s in scenes or []]
+    if durs:
+        if max(durs) > 4.2 or min(durs) < 1.7:
+            reasons.append(f"scene durations {min(durs)}-{max(durs)}s outside phrase-beat 2-4s")
+        if len(durs) > 2 and statistics.pstdev(durs) < 0.12:
+            reasons.append(f"fixed cut grid: scene duration std {statistics.pstdev(durs):.2f}s")
     pres = sum(1 for s in scenes if s.get("presenter") and s.get("asset"))
-    if pres < max(4, len(scenes) // 2):
-        reasons.append(f"presenter/footage scenes {pres}/{len(scenes)} < 50%")
-    prod = sum(1 for s in scenes if s.get("product_card"))
-    if prod < 3:
-        reasons.append(f"product/scorecard visual scenes {prod} < 3")
-    if len({s.get("asset") for s in scenes}) < 4:
+    if pres < len(scenes or []):
+        reasons.append(f"presenter/footage scenes {pres}/{len(scenes)} != all")
+    if any(not s.get("full_bleed") or s.get("coverage", 0) < 0.98 for s in scenes or []):
+        reasons.append("void: presenter/footage does not fill frame (coverage <98%)")
+    key = _product_key(v, product); spec = PRODUCT_UI[key]
+    assets = {s.get("asset") for s in scenes or []}
+    if len(assets) < 4:
         reasons.append("scene asset variety < 4 (one static image)")
+    if key != "default" and not assets <= set(spec["assets"]):
+        reasons.append(f"asset variety: {key} scenes use other-product assets {sorted(assets - set(spec['assets']))}")
+    uis = {s.get("ui") for s in scenes or []}
+    if len(uis) < 3 or (key != "default" and not uis <= set(spec["ui"])):
+        reasons.append(f"per-product UI variety {sorted(uis)} != {key} UI {spec['ui']}")
+    if sum(1 for s in scenes if s.get("product_card")) < 3:
+        reasons.append("product visual scenes < 3")
     prod_name = _norm_text(v.get("product") or "")
     sub = _norm_text((offer or {}).get("sub") or "")
     if prod_name and prod_name in sub:
@@ -585,196 +657,277 @@ def visual_gate(v, scenes, dur, offer=None):
     for bgc, acc in PALETTES:
         if acc.lower() in ("0xff5d8f", "0xff69b4", "0xff1493"):
             reasons.append(f"pink off-brand palette accent {acc}")
+    if blocks:
+        by = {b["role"]: b for b in blocks}
+        cap = by.get("caption")
+        if not cap or cap["font_size"] < 56:
+            reasons.append(f"caption size {cap and cap['font_size']}px < 56px")
+        if cap and cap["y"] > 640:
+            reasons.append(f"caption y={cap['y']} below top-third")
+        boxes = [(b["role"], _block_bbox(b)) for b in blocks]
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                (r1, a), (r2, b) = boxes[i], boxes[j]
+                if {r1, r2} == {"headline", "headline_small"}:
+                    continue  # time-alternating, never co-visible
+                if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+                    reasons.append(f"text overlap: {r1} bbox {tuple(round(x) for x in a)} x {r2} {tuple(round(x) for x in b)}")
     return reasons
-def _plate(v, scene, head_lines, head_fs, prod_lines, prod_fs, sub, sub_fs, acc_hex, out_path):
-    """1080x1920 cinematic plate: dark headline strip (full hook),
-    presenter scene band + product card, dark lower strip. All text
-    inside 780px width so pan/zoom never pushes ink past safe margins."""
+def _void_pct(im):
+    """Measured void: % sampled rows near-uniform (solid strip/void)."""
+    import statistics
+    px = im.convert("L").resize((108, 480)); rows = list(px.getdata())
+    uni = 0; total = 0
+    for y in range(0, 480, 2):
+        if 245 <= y <= 350: continue  # UI panel rows are content, not void
+        row = rows[y * 108:(y + 1) * 108]; total += 1
+        if statistics.pstdev(row) < 4: uni += 1
+    return round(100.0 * uni / total, 1)
+def _draw_ui(d, ui, acc, seed):
+    """Per-product real UI panel y980-1400, x110-970 (inside safe)."""
+    from PIL import ImageFont
+    x0, y0, x1, y1 = 110, 980, 970, 1400
+    d.rounded_rectangle([x0, y0, x1, y1], 36, fill=(7, 15, 26), outline=acc, width=5)
+    fT = ImageFont.truetype(FONT, 40); fB = ImageFont.truetype(FONT, 34)
+    titles = {"register": "REGISTER — TODAY", "score": "YOUR SCORE",
+              "fixlist": "FIX LIST — RANKED", "routine": "DAILY ROUTINE MAP",
+              "checklist": "MORNING CHECKLIST", "review": "EVENING REVIEW",
+              "reset": "WEEKLY RESET"}
+    d.text((x0 + 44, y0 + 30), titles.get(ui, ui.upper()), font=fT, fill=acc)
+    rows_y = [y0 + 130, y0 + 220, y0 + 310]
+    if ui == "score":
+        d.ellipse([x0 + 44, y0 + 120, x0 + 244, y0 + 320], outline=(70, 85, 105), width=22)
+        d.arc([x0 + 44, y0 + 120, x0 + 244, y0 + 320], start=-90, end=190, fill=acc, width=22)
+        d.text((x0 + 144, y0 + 180), "62", font=ImageFont.truetype(FONT, 72),
+               fill=(255, 255, 255), anchor="ma")
+        labels = [("SALES", .62), ("MARGIN", .48), ("REPEAT", .74)]
+        for (lab, frac), yy in zip(labels, rows_y):
+            d.text((x0 + 300, yy - 6), lab, font=fB, fill=(225, 232, 242))
+            d.rounded_rectangle([x0 + 300, yy + 42, x1 - 44, yy + 66], 12, fill=(42, 54, 72))
+            d.rounded_rectangle([x0 + 300, yy + 42, x0 + 300 + int((x1 - x0 - 344) * frac), yy + 66], 12, fill=acc)
+    elif ui == "reset":
+        for r in range(2):
+            for c in range(4):
+                cx, cy = x0 + 44 + c * 200, y0 + 130 + r * 140
+                on = (r * 4 + c) < 5
+                d.rounded_rectangle([cx, cy, cx + 168, cy + 108], 18,
+                                    fill=acc if on else (30, 42, 58))
+                d.text((cx + 84, cy + 30), ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN", "RESET"][r * 4 + c],
+                       font=fB, fill=(0, 0, 0) if on else (200, 210, 224), anchor="ma")
+    else:
+        data = {"register": [("Sales today", "$412"), ("Costs creeping", "-$96"), ("Leak found", "FIX #1")],
+                "fixlist": [("1. Price the leak", "DO FIRST"), ("2. Repeat buyers", "NEXT"), ("3. Dead stock", "THEN")],
+                "routine": [("Wake + light", "6:00"), ("First move", "6:30"), ("Deep work", "7:00")],
+                "checklist": [("Make the bed", "DONE"), ("Train", "DONE"), ("Plan the day", "NEXT")],
+                "review": [("Kept the routine", "YES"), ("Drift caught", "2x"), ("Tomorrow set", "YES")]}.get(ui, [])
+        for (lab, val), yy in zip(data, rows_y):
+            d.rounded_rectangle([x0 + 44, yy, x1 - 44, yy + 72], 16, fill=(22, 34, 50))
+            d.text((x0 + (132 if ui in ("checklist", "fixlist") else 72), yy + 16), lab, font=fB, fill=(235, 240, 248))
+            d.text((x1 - 72, yy + 16), val, font=fB, fill=acc, anchor="ra")
+            if ui in ("checklist", "fixlist"):
+                d.line([(x0 + 72, yy + 36), (x0 + 88, yy + 52), (x0 + 116, yy + 20)],
+                       fill=(0, 229, 160), width=8)
+def _plate(v, scene, prod_lines, prod_fs, sub, sub_fs, acc_hex, out_path):
+    """1080x1920 FULL-BLEED plate: presenter fills whole frame, dark
+    grade + side/top scrims for text, per-product UI panel, sub line.
+    Headline/caption/badge/CTA are timed overlays in render()."""
     from PIL import Image, ImageDraw, ImageFont, ImageEnhance
     W, H = 1080, 1920
-    acc = tuple(int(acc_hex[i:i+2], 16) for i in (2, 4, 6))
-    im = Image.new("RGB", (W, H), (6, 18, 31)); d = ImageDraw.Draw(im, "RGBA")
-    # presenter scene band 452..1052, cover-crop with focal + punch zoom
+    acc = tuple(int(acc_hex[i:i + 2], 16) for i in (2, 4, 6))
     src = Image.open(ROOT / "assets" / "cinematic" / scene["asset"]).convert("RGB")
-    zoom = 1.22 if scene["punch"] else 1.05
-    scale = max(W / src.width, 600 / src.height) * zoom
+    zoom = 1.95 if scene["asset"] == "desk-planning.jpg" else 1.18 if scene["punch"] else 1.04
+    scale = max(W / src.width, H / src.height) * zoom
     src = src.resize((int(src.width * scale), int(src.height * scale)))
-    x0 = int((src.width - W) * scene["focal"]); y0 = int((src.height - 600) * (0.45 if scene["asset"]=="desk-planning.jpg" else 0.06))
-    im.paste(src.crop((x0, y0, x0 + W, y0 + 600)), (0, 452))
-    d = ImageDraw.Draw(im, "RGBA")
-    for i in range(120):  # vignette into lower strip
-        d.line([(0, 1052 - i), (W, 1052 - i)], fill=(6, 18, 31, int(160 * (1 - i / 120))))
-    d.rectangle([150, 446, W-150, 452], fill=acc); d.rectangle([150, 1052, W-150, 1058], fill=acc)  # inset: pixel ink gate safe margins
-    if scene["punch"]:  # pattern interrupt border
-        d.rectangle([10, 462, W - 10, 1042], outline=acc, width=10)
-    if scene["product_card"]:
-        # scorecard / daily-system card: score ring + ranked bars + checks
-        cx = 612 if scene["card_side"] == "right" else 68
-        cy, cw, ch = 600, 400, 400
-        d.rounded_rectangle([cx, cy, cx + cw, cy + ch], 36, fill=(8, 16, 28, 238), outline=acc, width=6)
-        d.ellipse([cx + 36, cy + 34, cx + 156, cy + 154], outline=(70, 85, 105), width=16)
-        d.arc([cx + 36, cy + 34, cx + 156, cy + 154], start=-90, end=215, fill=acc, width=16)
-        for j, frac in enumerate((0.92, 0.74, 0.56)):
-            yy = cy + 196 + j * 62
-            d.rounded_rectangle([cx + 36, yy, cx + cw - 36, yy + 26], 13, fill=(42, 54, 72))
-            d.rounded_rectangle([cx + 36, yy, cx + 36 + int((cw - 72) * frac), yy + 26], 13, fill=acc)
-            d.line([(cx + cw - 78, yy - 34), (cx + cw - 60, yy - 16), (cx + cw - 30, yy - 52)], fill=(0, 229, 160), width=9)
-        d.rounded_rectangle([cx + 190, cy + 58, cx + cw - 36, cy + 88], 15, fill=acc)
-        d.rounded_rectangle([cx + 190, cy + 108, cx + cw - 90, cy + 132], 12, fill=(210, 220, 232))
-    # headline: FULL spoken hook, centered, accent last line
-    y = 80
-    for j, line in enumerate(head_lines):
-        f = ImageFont.truetype(FONT, head_fs)
-        col = acc if j == len(head_lines) - 1 else (255, 255, 255)
-        d.text((W // 2 + 4, y + 4), line, font=f, fill=(0, 0, 0), anchor="ma")
-        d.text((W // 2, y), line, font=f, fill=col, anchor="ma")
-        y += int(head_fs * 1.12)
-    # product + sub (no duplicate center line)
-    y = 1080
-    for line in prod_lines:
+    x0 = int((src.width - W) * scene["focal"])
+    y0 = int((src.height - H) * (0.92 if scene["asset"] == "desk-planning.jpg" else 0.18))
+    im = src.crop((x0, y0, x0 + W, y0 + H))
+    im = ImageEnhance.Brightness(im).enhance(0.74)
+    im = ImageEnhance.Color(im).enhance(1.08)
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    for x in range(150):  # side scrims: photo ink out of safe margins
+        a = int(190 * (1 - x / 150))
+        d.line([(x, 0), (x, H)], fill=(4, 10, 18, a))
+        d.line([(W - 1 - x, 0), (W - 1 - x, H)], fill=(4, 10, 18, a))
+    for y in range(560):  # top scrim (headline/caption zone)
+        d.line([(0, y), (W, y)], fill=(4, 10, 18, int(165 * (1 - y / 560))))
+    for y in range(620):  # bottom scrim (sub/badge/CTA zone)
+        d.line([(0, H - 1 - y), (W, H - 1 - y)], fill=(4, 10, 18, int(175 * (1 - y / 620))))
+    d.rounded_rectangle([100, 416, 980, 532], 28, fill=(4, 10, 18, 95))  # caption scrim
+    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+    d = ImageDraw.Draw(im)
+    _draw_ui(d, scene["ui"], acc, scene["i"])
+    # product line above UI panel, clear of caption and sub
+    for _j, line in enumerate(prod_lines):
         f = ImageFont.truetype(FONT, prod_fs)
-        d.text((W // 2, y), line, font=f, fill=(255, 255, 255), anchor="ma"); y += int(prod_fs * 1.12)
+        _py = 884 + int(_j * prod_fs * 1.12)
+        d.text((W // 2 + 3, _py + 3), line, font=f, fill=(0, 0, 0), anchor="ma")
+        d.text((W // 2, _py), line, font=f, fill=(255, 255, 255), anchor="ma")
     f = ImageFont.truetype(FONT, sub_fs)
-    d.text((W // 2, 1156), sub, font=f, fill=acc, anchor="ma")
+    d.text((W // 2 + 3, 1443), sub, font=f, fill=(0, 0, 0), anchor="ma")
+    d.text((W // 2, 1440), sub, font=f, fill=acc, anchor="ma")
     im.save(out_path, quality=90)
     return out_path
-
 def render(v, out, image="", seconds=None, product=None):
-    """1080x1920 cinematic vertical ad: presenter scenes cut every
-    2-4s, product card, full-hook headline, cure3 captions, CTA."""
-    _pre=Path(out).parent/(Path(out).stem+".voice.mp3")
-    voice=_pre if (_pre.exists() and v.get("voice_evidence")) else synth_voice(v,out)
-    vdur=_dur(voice); dur=seconds or (vdur+1.2)
-    cues=retime_cues(v["voice_evidence"]["phrases"], voice, vdur)
-    v["captions"]=cues
-    v["caption_timing"]={"method":"cure3 every-cue-anchored: breath segments (peak<-28dB) rejected, phrases partition coarse segments, cues partition fine/dip segments within phrase (DP), every cue start = assigned speech onset+60ms (>=onset+0.04, never in preceding pause), ends >=20ms before next cue","cues":len(cues)}
-    bg,acc=PALETTES[int(v["id"],16)%len(PALETTES)]
-    _offer=offer_text(v, product)
-    scenes=scene_plan(v, dur)
-    _vg=visual_gate(v, scenes, dur, _offer)
-    if _vg: raise RuntimeError("VISUAL GATE SEND_BACK "+" | ".join(_vg))
-    # TEXT-FIT: all burned text <=780px wide (pan/zoom headroom),
-    # inside 8% safe margins; headline = FULL hook, never [:3] lines.
-    _tw=780
-    _head_fs=68
+    """v6: full-bleed presenter, per-product UI, phrase-beat cuts,
+    headline 0-3s then small, 60px top-third captions (onset+60ms),
+    badge/sub/CTA stacked no-overlap, owner+vincent, -14 LUFS."""
+    _pre = Path(out).parent / (Path(out).stem + ".voice.mp3")
+    voice = _pre if (_pre.exists() and v.get("voice_evidence")) else synth_voice(v, out)
+    if (v.get("voice_evidence") or {}).get("voice_id") not in (None, "avocado_v2:vincent"):
+        raise RuntimeError("AVATAR GATE SEND_BACK voice != owner vincent over owner plates")
+    v["avatar"] = "owner"
+    vdur = _dur(voice); dur = seconds or (vdur + 1.2)
+    cues = retime_cues(v["voice_evidence"]["phrases"], voice, vdur)
+    v["captions"] = cues
+    v["caption_timing"] = {"method": "cure3 every-cue-anchored onset+60ms, v6 cues <=3 words/19 chars at 60px top-third",
+                           "cues": len(cues)}
+    bg, acc = PALETTES[int(v["id"], 16) % len(PALETTES)]
+    _offer = offer_text(v, product)
+    _phrase_starts = [ph["start"] for ph in v["voice_evidence"]["phrases"]]
+    scenes = scene_plan(v, dur, product=product, phrase_starts=_phrase_starts)
+    _tw = 780
+    _head_fs = 72
     while True:
-        _head_lines=text_fit_gate.wrap_measured(v["headline"].upper(),_head_fs,_tw,FONT)
-        if len(_head_lines)<=5 or _head_fs<=40: break
-        _head_fs-=4
-    _head_fs=text_fit_gate.fit_font_size(_head_lines,_head_fs,_tw,FONT)
-    if len(_head_lines)>=5: _head_fs=min(_head_fs,52)  # pixel band 80+325+16=421 < scene image top 442
+        _head_lines = text_fit_gate.wrap_measured(v["headline"].upper(), _head_fs, _tw, FONT)
+        if len(_head_lines) <= 4 or _head_fs <= 44: break
+        _head_fs -= 4
+    _head_fs = text_fit_gate.fit_font_size(_head_lines, _head_fs, _tw, FONT)
     if _norm_text(" ".join(_head_lines)) != _norm_text(v["hook"]):
         raise RuntimeError("VISUAL GATE SEND_BACK headline lines do not reconstruct full hook")
-    _prod_lines=text_fit_gate.wrap_measured(v["product"].upper(),46,_tw,FONT)
-    _prod_fs=text_fit_gate.fit_font_size(_prod_lines,46,_tw,FONT)
-    if len(_prod_lines)>1: _prod_fs=min(_prod_fs,34)
-    _sub_fs=text_fit_gate.fit_font_size([_offer["sub"]],40,_tw,FONT)
-    _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],60,_tw-84,FONT)
-    _badge=_offer["badge"]
-    _badge_fs=text_fit_gate.fit_font_size(_badge,50,_tw-60,FONT)
-    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],64,(860-6)/CAPTION_POP,FONT)  # caption pop width 860: pan edge 982<994, phone-readable
-    _cap_widest=max((c["text"] for c in cues),key=lambda t:text_fit_gate.measure_line(t,_cap_fs,FONT),default="x")
-    _cap_y=1320
-    _blocks=[
-     {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":80,"padding":0},
-     {"role":"caption","lines":[_cap_widest],"font_size":_cap_fs,"font_path":FONT,"y":_cap_y,"padding":3,"scale":CAPTION_POP},
-     {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":1080,"padding":0},
-     {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1156,"padding":0},
-     {"role":"badge","lines":_badge,"alternating":True,"font_size":_badge_fs,"font_path":FONT,"y":1210,"padding":18},
-     {"role":"cta","text":v["cta"].upper(),"font_size":_cta_fs,"font_path":FONT,"y":1665,"padding":30}]
-    _br,_bm=text_fit_gate.check_blocks(_blocks,1080,1920)
-    if _br: raise RuntimeError("TEXT FIT GATE SEND_BACK pre-render "+" | ".join(_br))
-    assf=Path(str(out)+".ass")
-    f=lambda x:f"{int(x//3600)}:{int(x%3600//60):02}:{x%60:05.2f}"
-    ev="\n".join(f"Dialogue: 0,{f(c['start'])},{f(c['end'])},Cap,,0,0,0,,{{\\fscx125\\fscy125\\t(0,130,\\fscx100\\fscy100)}}{c['text']}" for c in cues)
+    _prod_lines = text_fit_gate.wrap_measured(v["product"].upper(), 44, _tw, FONT)
+    _prod_fs = text_fit_gate.fit_font_size(_prod_lines, 44, _tw, FONT)
+    if len(_prod_lines) > 1: _prod_fs = min(_prod_fs, 36)
+    _sub_fs = text_fit_gate.fit_font_size([_offer["sub"]], 40, _tw, FONT)
+    _cta_fs = text_fit_gate.fit_font_size([v["cta"].upper()], 52, _tw - 56, FONT)
+    _badge = _offer["badge"]
+    _badge_fs = text_fit_gate.fit_font_size(_badge, 46, _tw - 28, FONT)
+    _cap_fs = text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"], 64,
+                                          860 / CAPTION_POP, FONT, min_fs=56)
+    _cap_widest = max((c["text"] for c in cues),
+                      key=lambda t: text_fit_gate.measure_line(t, _cap_fs, FONT), default="x")
+    if _cap_fs < 56 or text_fit_gate.measure_line(_cap_widest, _cap_fs, FONT) * CAPTION_POP > 860:
+        raise RuntimeError(f"CAPTION GATE SEND_BACK caption {_cap_fs}px widest {_cap_widest!r} cannot render >=56px inside safe width")
+    _cap_y = 430
+    _blocks = [
+     {"role": "headline", "lines": _head_lines, "font_size": _head_fs, "font_path": FONT, "y": 96, "padding": 0},
+     {"role": "headline_small", "lines": [v["product"].upper()], "font_size": 34, "font_path": FONT, "y": 96, "padding": 0},
+     {"role": "caption", "lines": [_cap_widest], "font_size": _cap_fs, "font_path": FONT, "y": _cap_y, "padding": 3, "scale": CAPTION_POP},
+     {"role": "product", "lines": _prod_lines, "font_size": _prod_fs, "font_path": FONT, "y": 884, "padding": 0},
+     {"role": "sub", "text": _offer["sub"], "font_size": _sub_fs, "font_path": FONT, "y": 1440, "padding": 0},
+     {"role": "badge", "lines": _badge, "alternating": True, "font_size": _badge_fs, "font_path": FONT, "y": 1520, "padding": 14},
+     {"role": "cta", "text": v["cta"].upper(), "font_size": _cta_fs, "font_path": FONT, "y": 1670, "padding": 28}]
+    _vg = visual_gate(v, scenes, dur, _offer, blocks=_blocks, product=product)
+    if _vg: raise RuntimeError("VISUAL GATE SEND_BACK " + " | ".join(_vg))
+    _br, _bm = text_fit_gate.check_blocks(_blocks, 1080, 1920)
+    if _br: raise RuntimeError("TEXT FIT GATE SEND_BACK pre-render " + " | ".join(_br))
+    assf = Path(str(out) + ".ass")
+    f = lambda x: f"{int(x//3600)}:{int(x%3600//60):02}:{x%60:05.2f}"
+    ev = "\n".join(f"Dialogue: 0,{f(c['start'])},{f(c['end'])},Cap,,0,0,0,,{{\\fscx112\\fscy112\\t(0,130,\\fscx100\\fscy100)}}{c['text']}" for c in cues)
     assf.write_text("[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\n"
       "Format: Name,Fontname,Fontsize,PrimaryColour,BackColour,Bold,BorderStyle,Outline,Alignment,MarginV\n"
-      f"Style: Cap,DejaVu Sans,{_cap_fs},&H00FFFFFF,&H00000000,-1,1,3,2,{int(1920-(_cap_y+_cap_fs*1.25*CAPTION_POP))}\n\n[Events]\n"
-      "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+ev+"\n")
-    # cinematic plates + custom thumbnail (scene 1: presenter+product)
-    plate_dir=Path(str(out)+".plates"); plate_dir.mkdir(parents=True,exist_ok=True)
-    plates=[]
+      f"Style: Cap,DejaVu Sans,{_cap_fs},&H00FFFFFF,&H00000000,-1,1,4,2,{int(1920 - (_cap_y + _cap_fs * 1.25 * CAPTION_POP))}\n\n[Events]\n"
+      "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n" + ev + "\n")
+    plate_dir = Path(str(out) + ".plates"); plate_dir.mkdir(parents=True, exist_ok=True)
+    plates = []
     for sc in scenes:
-        pp=plate_dir/f"scene-{sc['i']:02d}.jpg"
-        _plate(v,sc,_head_lines,_head_fs,_prod_lines,_prod_fs,_offer["sub"],_sub_fs,acc,pp)
+        pp = plate_dir / f"scene-{sc['i']:02d}.jpg"
+        _plate(v, sc, _prod_lines, _prod_fs, _offer["sub"], _sub_fs, acc, pp)
         plates.append(pp)
-    thumb=Path(out).parent/(Path(out).stem+"-thumb.jpg")
-    thumb.write_bytes(plates[0].read_bytes())
-    from PIL import Image as _Im, ImageDraw as _Dr, ImageFont as _Fo
-    _tim=_Im.open(thumb).convert("RGB"); _td=_Dr.Draw(_tim)
-    _acc_rgb=tuple(int(acc[i:i+2],16) for i in (2,4,6))
-    _bf=_Fo.truetype(FONT,_badge_fs); _bw=_td.textlength(_badge[1] if len(_badge)>1 else _badge[0],font=_bf)
-    _td.rounded_rectangle([(1080-_bw)/2-18,1210,(1080+_bw)/2+18,1210+_badge_fs+36],18,fill=(255,255,255))
-    _td.text((540,1228),_badge[1] if len(_badge)>1 else _badge[0],font=_bf,fill=(0,0,0),anchor="ma")
-    _cf=_Fo.truetype(FONT,_cta_fs); _cw=_td.textlength(v["cta"].upper(),font=_cf)
-    _td.rounded_rectangle([(1080-_cw)/2-30,1665,(1080+_cw)/2+30,1665+_cta_fs+60],30,fill=_acc_rgb)
-    _td.text((540,1695),v["cta"].upper(),font=_cf,fill=(0,0,0),anchor="ma")
-    _tim.save(thumb,quality=92)
-    inputs=[]; filters=[]
-    for i,sc in enumerate(scenes):
-        inputs+=["-loop","1","-t",f"{sc['seconds']:.3f}","-i",str(plates[i])]
-        sgn=1 if i%2==0 else -1
+    from PIL import Image as _Im
+    _void = max(_void_pct(_Im.open(pp)) for pp in plates)
+    if _void > 12.0:
+        raise RuntimeError(f"VISUAL GATE SEND_BACK void {_void}% uniform rows > 12% (full-bleed failed)")
+    # custom thumbnail: full canvas presenter+UI+hook, NO card frame
+    thumb = Path(out).parent / (Path(out).stem + "-thumb.jpg")
+    from PIL import ImageDraw as _Dr, ImageFont as _Fo
+    _tim = _Im.open(plates[0]).convert("RGB"); _td = _Dr.Draw(_tim)
+    _acc_rgb = tuple(int(acc[i:i + 2], 16) for i in (2, 4, 6))
+    _y = 96
+    for _j, _line in enumerate(_head_lines):
+        _hf = _Fo.truetype(FONT, _head_fs)
+        _td.text((543, _y + 3), _line, font=_hf, fill=(0, 0, 0), anchor="ma")
+        _td.text((540, _y), _line, font=_hf,
+                 fill=_acc_rgb if _j == len(_head_lines) - 1 else (255, 255, 255), anchor="ma")
+        _y += int(_head_fs * 1.12)
+    _bf = _Fo.truetype(FONT, _badge_fs); _bw = _td.textlength(_badge[1] if len(_badge) > 1 else _badge[0], font=_bf)
+    _td.rounded_rectangle([(1080 - _bw) / 2 - 14, 1520, (1080 + _bw) / 2 + 14, 1520 + _badge_fs + 28], 18, fill=(255, 255, 255))
+    _td.text((540, 1534), _badge[1] if len(_badge) > 1 else _badge[0], font=_bf, fill=(0, 0, 0), anchor="ma")
+    _cf = _Fo.truetype(FONT, _cta_fs); _cw = _td.textlength(v["cta"].upper(), font=_cf)
+    _td.rounded_rectangle([(1080 - _cw) / 2 - 28, 1670, (1080 + _cw) / 2 + 28, 1670 + _cta_fs + 56], 30, fill=_acc_rgb)
+    _td.text((540, 1698), v["cta"].upper(), font=_cf, fill=(0, 0, 0), anchor="ma")
+    _tim.save(thumb, quality=92)
+    _thumb_void = _void_pct(_tim)
+    inputs = []; filters = []
+    for i, sc in enumerate(scenes):
+        inputs += ["-loop", "1", "-t", f"{sc['seconds']:.3f}", "-i", str(plates[i])]
+        sgn = 1 if i % 2 == 0 else -1
         filters.append(f"[{i}:v]scale=1102:1958,crop=1080:1920:x='11+{sgn*8}*(t/{sc['seconds']:.3f}-0.5)':y=19,fps=24,setsar=1,trim=duration={sc['seconds']:.3f},setpts=PTS-STARTPTS[s{i}]")
-    seg=dur/len(scenes)
-    overlay=[f"ass={assf}",
-        # cut flash pattern interrupt at every scene change
-        f"drawbox=x=150:y=446:w=780:h=8:color={acc}:t=fill:enable='lt(mod(t,{seg:.3f}),0.14)'",
-        *[f"drawtext=fontfile={FONT}:text='{_esc(b)}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(_badge)],
-        f"drawbox=x=0:y=1860:w='max(2,1080*t/{dur})':h=18:color={acc}:t=fill",
+    _head_dt = [f"drawtext=fontfile={FONT}:text='{_esc(line)}':fontsize={_head_fs}:"
+                f"fontcolor={'white' if j < len(_head_lines) - 1 else acc}:borderw=3:bordercolor=black:"
+                f"x=(w-text_w)/2:y={96 + int(j * _head_fs * 1.12)}:enable='lt(t,3)'"
+                for j, line in enumerate(_head_lines)]
+    overlay = [f"ass={assf}", *_head_dt,
+        f"drawtext=fontfile={FONT}:text='{_esc(v['product'].upper())}':fontsize=34:fontcolor=white:borderw=2:bordercolor=black:x=(w-text_w)/2:y=96:enable='gte(t,3)'",
+        *[f"drawtext=fontfile={FONT}:text='{_esc(b)}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=14:x=(w-text_w)/2:y=1520:enable='between(mod(t,12),{i*3},{i*3+3})'" for i, b in enumerate(_badge)],
         f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize={_cta_fs}:fontcolor=black:"
-        f"box=1:boxcolor={acc}:boxborderw=30:x=(w-text_w)/2:y='1665+16*abs(sin(t*4.5))'"]
+        f"box=1:boxcolor={acc}:boxborderw=28:x=(w-text_w)/2:y='1670+12*abs(sin(t*4.5))'"]
     if any("\\n" in _f or chr(10) in _f for _f in overlay):
         raise RuntimeError("TEXT GLYPH GATE SEND_BACK newline in drawtext filter (tofu box); one drawtext per line")
-    fc=";".join(filters)+f";{''.join(f'[s{i}]' for i in range(len(scenes)))}concat=n={len(scenes)}:v=1:a=0[cat];[cat]{','.join(overlay)}[v];[{len(scenes)}:a]aresample=48000[a]"
-    cmd=["ffmpeg","-nostdin","-y",*inputs,"-i",str(voice),
-         "-filter_complex",fc,"-map","[v]","-map","[a]","-t",str(dur),"-c:v","libx264","-preset","veryfast","-crf","26","-maxrate","3000k","-bufsize","6000k","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k",
-         "-movflags","+faststart",str(out)]
-    r=subprocess.run(cmd,capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    fc = ";".join(filters) + f";{''.join(f'[s{i}]' for i in range(len(scenes)))}concat=n={len(scenes)}:v=1:a=0[cat];[cat]{','.join(overlay)}[v];[{len(scenes)}:a]aresample=48000[a]"
+    cmd = ["ffmpeg", "-nostdin", "-y", *inputs, "-i", str(voice),
+         "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(dur), "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "3000k", "-bufsize", "6000k", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+         "-movflags", "+faststart", str(out)]
+    r = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode:
-        sig=signal.Signals(-r.returncode).name if r.returncode<0 else ""
-        hint=(" killed by signal; local raw ffmpeg blocked by heavy-lock"
+        sig = signal.Signals(-r.returncode).name if r.returncode < 0 else ""
+        hint = (" killed by signal; local raw ffmpeg blocked by heavy-lock"
               " watchdog, render via GitHub workflow adforge-v4-render.yml (README)"
-              if r.returncode==-15 else "")
+              if r.returncode == -15 else "")
         raise RuntimeError(f"ffmpeg render failed rc={r.returncode} {sig}{hint}"
                            f" stderr_tail={r.stderr[-800:] or '(empty)'}")
-    if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
-    _target=-13.2; _tp=-1.6
+    if _mean_db(out) < -35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
+    _target = -13.2; _tp = -1.6
     for _try in range(5):
-        _m=_measure(out)
-        if _m["lufs"] is not None and -14.4<=_m["lufs"]<=-13.6 and (_m["true_peak_dbtp"] or 0)<=-1.0: break
-        if _try>=4 or _m["lufs"] is None: break
-        if _try: _target=round(_target+(-14.0-_m["lufs"]),2)
-        if (_m["true_peak_dbtp"] or 0)>-1.0: _tp=round(_tp-0.5,2)
-        _tmp=Path(str(out)+".trim.mp4")
-        _r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(out),
-            "-c:v","copy","-af",f"loudnorm=I={_target}:TP={_tp}:LRA=11,aresample=48000",
-            "-c:a","aac","-b:a","160k","-movflags","+faststart",str(_tmp)],
-            capture_output=True,text=True,stdin=subprocess.DEVNULL)
+        _m = _measure(out)
+        if _m["lufs"] is not None and -14.4 <= _m["lufs"] <= -13.6 and (_m["true_peak_dbtp"] or 0) <= -1.0: break
+        if _try >= 4 or _m["lufs"] is None: break
+        if _try: _target = round(_target + (-14.0 - _m["lufs"]), 2)
+        if (_m["true_peak_dbtp"] or 0) > -1.0: _tp = round(_tp - 0.5, 2)
+        _tmp = Path(str(out) + ".trim.mp4")
+        _r = subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", str(out),
+            "-c:v", "copy", "-af", f"loudnorm=I={_target}:TP={_tp}:LRA=11,aresample=48000",
+            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(_tmp)],
+            capture_output=True, text=True, stdin=subprocess.DEVNULL)
         if _r.returncode or not _tmp.exists(): break
         _tmp.replace(out)
-    if not (-14.4<=(_m["lufs"] or -99)<=-13.6) or (_m["true_peak_dbtp"] or 0)>-1.0:
+    if not (-14.4 <= (_m["lufs"] or -99) <= -13.6) or (_m["true_peak_dbtp"] or 0) > -1.0:
         raise RuntimeError(f"AUDIO GATE SEND_BACK measured LUFS {_m['lufs']} TP {_m['true_peak_dbtp']} outside -14+/-0.4 / TP<=-1")
-    _tf=text_fit_gate.check_final(out,_blocks,score=(v.get("score") or {}).get("overall"),cue_times=[round(c["start"]+0.01,2) for c in cues])
-    if _tf["verdict"]!="PASS":
-        raise RuntimeError("TEXT FIT GATE SEND_BACK final-pixel "+" | ".join(_tf["reasons"][:6]))
-    return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1),"lufs":_m["lufs"],
-     "true_peak_dbtp":_m["true_peak_dbtp"],
-     "measured":{"lufs":_m["lufs"],"true_peak_dbtp":_m["true_peak_dbtp"],
-      "sfx_between_speech_count":0,
-      "method":"ffmpeg loudnorm measure on final file; single audio input = v5 voice only, no SFX source"},
-     "visual":{"kind":"cinematic-presenter-scenes","scenes":len(scenes),
-      "scene_cuts":len(scenes)-1,"avg_scene_sec":round(dur/len(scenes),2),
-      "presenter_scenes":sum(1 for s in scenes if s["presenter"]),
-      "product_scenes":sum(1 for s in scenes if s["product_card"]),
-      "assets":sorted({s["asset"] for s in scenes}),"scene_plan":scenes,
-      "headline_complete":True,"headline":v["headline"],"sub":_offer["sub"],
-      "thumbnail":str(thumb),"palette":[bg,acc]},
-     "text_blocks":_blocks,
-     "text_fit":{"verdict":"PASS","width":1080,"height":1920,"blocks":_blocks,
-      "method":"PIL real-font bbox + padding both sides vs 8% safe margins at phone width 390; ffmpeg sampled final frames, ink columns per text band",
-      "final_file_sha256":_tf["final_file_sha256"],"measured_blocks":_tf["measured_blocks"],
-      "frames":_tf["frames"]},
-     "sha256":hashlib.sha256(Path(out).read_bytes()).hexdigest()}
+    _tf = text_fit_gate.check_final(out, _blocks, score=(v.get("score") or {}).get("overall"), cue_times=[round(c["start"] + 0.01, 2) for c in cues])
+    if _tf["verdict"] != "PASS":
+        raise RuntimeError("TEXT FIT GATE SEND_BACK final-pixel " + " | ".join(_tf["reasons"][:6]))
+    return {"file": str(out), "seconds": round(dur, 1), "bytes": Path(out).stat().st_size, "mean_db": _mean_db(out), "voice_seconds": round(vdur, 1), "lufs": _m["lufs"],
+     "true_peak_dbtp": _m["true_peak_dbtp"],
+     "measured": {"lufs": _m["lufs"], "true_peak_dbtp": _m["true_peak_dbtp"],
+      "sfx_between_speech_count": 0,
+      "method": "ffmpeg loudnorm measure on final file; single audio input = v5 voice only, no SFX source"},
+     "visual": {"kind": "v6-fullbleed-presenter+per-product-ui", "scenes": len(scenes),
+      "scene_cuts": len(scenes) - 1, "avg_scene_sec": round(dur / len(scenes), 2),
+      "scene_seconds": [s["seconds"] for s in scenes],
+      "presenter_scenes": sum(1 for s in scenes if s["presenter"]),
+      "product_scenes": sum(1 for s in scenes if s["product_card"]),
+      "assets": sorted({s["asset"] for s in scenes}),
+      "ui_scenes": sorted({s["ui"] for s in scenes}), "scene_plan": scenes,
+      "full_bleed": True, "void_pct_max_plate": _void, "thumb_void_pct": _thumb_void,
+      "headline_complete": True, "headline": v["headline"], "headline_seconds": 3,
+      "caption_px": _cap_fs, "caption_y": _cap_y, "avatar": "owner",
+      "voice_id": "avocado_v2:vincent", "sub": _offer["sub"],
+      "thumbnail": str(thumb), "palette": [bg, acc]},
+     "text_blocks": _blocks,
+     "text_fit": {"verdict": "PASS", "width": 1080, "height": 1920, "blocks": _blocks,
+      "method": "PIL real-font bbox + padding both sides vs 8% safe margins at phone width 390; ffmpeg sampled final frames, ink columns per text band",
+      "final_file_sha256": _tf["final_file_sha256"], "measured_blocks": _tf["measured_blocks"],
+      "frames": _tf["frames"]},
+     "sha256": hashlib.sha256(Path(out).read_bytes()).hexdigest()}
 
 def package(p, outdir, n=10, render_top=1, image=""):
     out=Path(outdir); out.mkdir(parents=True,exist_ok=True)

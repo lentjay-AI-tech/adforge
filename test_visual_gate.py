@@ -49,6 +49,23 @@ print("PASS visual gate SEND_BACK truncated/static/no-presenter/no-product/one-a
 # Engine wiring: cinematic plates, thumbnail, no headline truncation in source
 src = (ROOT / "engine.py").read_text()
 assert "headline\":hook" in src and "[:60]" not in src.split("def variants")[1].split("def spoken")[0]
-assert "cinematic-presenter-scenes" in src and "-thumb.jpg" in src and "VISUAL GATE SEND_BACK" in src
-assert "_head_lines=text_fit_gate.wrap_measured" in src and "wrap_measured(v[\"headline\"].upper(),96" not in src
-print("ALL PASS test_visual_gate cinematic 6/6")
+assert "v6-fullbleed-presenter+per-product-ui" in src and "-thumb.jpg" in src and "VISUAL GATE SEND_BACK" in src
+assert "_head_lines = text_fit_gate.wrap_measured" in src
+# v6 negatives: overlap / caption size / void / avatar / fixed grid / wrong-product UI
+blocks=[{"role":"headline","lines":["WAIT"],"font_size":72,"font_path":engine.FONT,"y":96,"padding":0},
+ {"role":"headline_small","lines":["X"],"font_size":34,"font_path":engine.FONT,"y":96,"padding":0},
+ {"role":"caption","lines":["hello world"],"font_size":60,"font_path":engine.FONT,"y":430,"padding":3,"scale":engine.CAPTION_POP},
+ {"role":"sub","text":"FREE SCORE + FIX LIST","font_size":40,"font_path":engine.FONT,"y":1440,"padding":0},
+ {"role":"badge","lines":["FREE SCORE"],"alternating":True,"font_size":46,"font_path":engine.FONT,"y":1520,"padding":14},
+ {"role":"cta","text":"TAP THE LINK","font_size":52,"font_path":engine.FONT,"y":1670,"padding":28}]
+assert not engine.visual_gate(v, scenes, dur, offer, blocks=blocks), "v6 clean blocks"
+bad=[dict(b) for b in blocks]; bad[4]=dict(bad[4], y=1440)
+assert any("overlap" in r for r in engine.visual_gate(v, scenes, dur, offer, blocks=bad)), "badge/sub overlap"
+bad=[dict(b) for b in blocks]; bad[2]=dict(bad[2], font_size=28, y=1320)
+assert any("caption" in r for r in engine.visual_gate(v, scenes, dur, offer, blocks=bad)), "caption 28px low"
+assert engine.visual_gate(v, [dict(x, full_bleed=False, coverage=0.6) for x in scenes], dur, offer), "void"
+assert engine.visual_gate({**v, "avatar": "maya"}, scenes, dur, offer), "avatar mismatch"
+assert engine.visual_gate(v, [dict(x, seconds=3.18) for x in scenes], dur, offer), "fixed grid"
+assert engine.visual_gate(v, [dict(x, ui="routine") for x in scenes], dur, offer), "wrong-product UI"
+print("PASS v6 gates SEND_BACK overlap/caption28/void/avatar/fixed-grid/wrong-UI")
+print("ALL PASS test_visual_gate v6 full-bleed 6/6")

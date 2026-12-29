@@ -1,0 +1,177 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Your competitor just fixed this.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 1.92
+  },
+  {
+   "text": "You haven't.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 1.92,
+   "speech_sec": 0.768
+  },
+  {
+   "text": "Yet.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 375,
+   "emphasis": false,
+   "start": 2.688,
+   "speech_sec": 0.384
+  },
+  {
+   "text": "The old way?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 3.073,
+   "speech_sec": 1.152
+  },
+  {
+   "text": "Slow.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 4.225,
+   "speech_sec": 0.384
+  },
+  {
+   "text": "Vague.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 4.609,
+   "speech_sec": 0.384
+  },
+  {
+   "text": "Expensive \u2014 wait, you'd feel every bit of it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 4.993,
+   "speech_sec": 3.457
+  },
+  {
+   "text": "The Sovereign System?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 8.449,
+   "speech_sec": 1.152
+  },
+  {
+   "text": "Well \u2014 specific.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 9.602,
+   "speech_sec": 1.152
+  },
+  {
+   "text": "Ranked.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 10.754,
+   "speech_sec": 0.384
+  },
+  {
+   "text": "And honestly, it doesn't make you sit through a pitch to find out where you stand.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 11.138,
+   "speech_sec": 6.145
+  },
+  {
+   "text": "You get the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 645,
+   "emphasis": false,
+   "start": 17.283,
+   "speech_sec": 6.529
+  },
+  {
+   "text": "You'd get a daily system for focus and strength, plus a first move you'd make today, um, because, you know, it's already in order, in the order that actually pays back.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 23.812,
+   "speech_sec": 11.906
+  },
+  {
+   "text": "That's the difference nobody shows you \u2014 scratch that, nobody wants to show you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 35.718,
+   "speech_sec": 5.377
+  },
+  {
+   "text": "Tap the link to start.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 41.095,
+   "speech_sec": 1.92
+  },
+  {
+   "text": "So, um, see the difference yourself before another week leaks away.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 43.015,
+   "speech_sec": 4.225
+  }
+ ],
+ "script_hash": "ae965c0ab2eed29e650ae8bfc2f3203f426dff2340f142ff8a57b5e0d55e9524",
+ "voice_file": "ad-1f625a4a.voice.mp3",
+ "voice_sha256": "636ef9d0c3cee82ed49e1e584976120508be9d1d2dc8c6084c46a2ea98b1bc18",
+ "voice_bytes": 947151,
+ "job_id": "job-1798549369177",
+ "score": {
+  "hook": 93,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 96,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 90.3,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

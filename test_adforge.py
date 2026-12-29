@@ -12,7 +12,7 @@ print("PASS top",vs[0]["score"],"pass",sum(v["score"]["verdict"]=="PASS" for v i
 # v3 lively CTR (owner 2026-12-27)
 for prod in automation.PRODUCTS:
     vs12=engine.variants({k:v for k,v in prod.items() if k!="key"},12)
-    assert len(vs12)==12 and all(v["prompt_version"].startswith("adforge-v4-humanized") for v in vs12)
+    assert len(vs12)==12 and all(v["prompt_version"].startswith("adforge-v6-fullbleed") for v in vs12)
     assert {v["ab_group"] for v in vs12}=={"A","B"}
     for v in vs12[:3]:
         parts={k:x for k,x in v["score"].items() if isinstance(x,(int,float)) and k!="overall"}

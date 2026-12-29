@@ -1,0 +1,177 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Your competitor just fixed this.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 1.857
+  },
+  {
+   "text": "You haven't.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 1.857,
+   "speech_sec": 0.743
+  },
+  {
+   "text": "Yet.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 375,
+   "emphasis": false,
+   "start": 2.6,
+   "speech_sec": 0.371
+  },
+  {
+   "text": "The old way?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 2.972,
+   "speech_sec": 1.114
+  },
+  {
+   "text": "Slow.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 4.086,
+   "speech_sec": 0.371
+  },
+  {
+   "text": "Vague.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 4.458,
+   "speech_sec": 0.371
+  },
+  {
+   "text": "Expensive \u2014 wait, you'd feel every bit of it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 4.829,
+   "speech_sec": 3.343
+  },
+  {
+   "text": "Closed for Business Scorecard?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 8.172,
+   "speech_sec": 1.486
+  },
+  {
+   "text": "Well \u2014 specific.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 9.658,
+   "speech_sec": 1.114
+  },
+  {
+   "text": "Ranked.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 10.773,
+   "speech_sec": 0.371
+  },
+  {
+   "text": "And honestly, it doesn't make you sit through a pitch to find out where you stand.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 11.144,
+   "speech_sec": 5.944
+  },
+  {
+   "text": "You get the register check, your score by category, and the ranked fix list, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 645,
+   "emphasis": false,
+   "start": 17.088,
+   "speech_sec": 5.572
+  },
+  {
+   "text": "You'd get a clear score and fix list, plus a first move you'd make today, um, because, you know, it's already in order, in the order that actually pays back.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 22.66,
+   "speech_sec": 11.144
+  },
+  {
+   "text": "That's the difference nobody shows you \u2014 scratch that, nobody wants to show you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 33.804,
+   "speech_sec": 5.201
+  },
+  {
+   "text": "Tap the link \u2014 it's free.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 39.005,
+   "speech_sec": 2.229
+  },
+  {
+   "text": "So, um, see the difference yourself before another week leaks away.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 41.234,
+   "speech_sec": 4.086
+  }
+ ],
+ "script_hash": "cf7fe865e17c1195faba0e0ea8145255fc5f6f2e08fd5211858de810fad3bd8b",
+ "voice_file": "ad-646d56cd.voice.mp3",
+ "voice_sha256": "c31c97a24a920da69fdd34030ea99bdb72bdfff3acdee7286e850701167cda9b",
+ "voice_bytes": 908751,
+ "job_id": "job-1798467216722",
+ "score": {
+  "hook": 93,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 96,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 90.6,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

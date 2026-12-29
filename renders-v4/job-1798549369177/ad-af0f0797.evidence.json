@@ -1,0 +1,186 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "3 warning signs drifting without discipline is about to cost you real money.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 360,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 5.038
+  },
+  {
+   "text": "Sign one \u2014 sorry, quick list \u2014 results swing and nobody knows why.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.038,
+   "speech_sec": 5.038
+  },
+  {
+   "text": "Sign two?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 10.077,
+   "speech_sec": 0.775
+  },
+  {
+   "text": "Effort's up.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 10.852,
+   "speech_sec": 0.775
+  },
+  {
+   "text": "Payoff's, like, down \u2014 I mean, down while you're working harder than ever.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 11.627,
+   "speech_sec": 5.038
+  },
+  {
+   "text": "Sign three, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 16.666,
+   "speech_sec": 1.163
+  },
+  {
+   "text": "Another week gone, same habits, same drift.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 17.828,
+   "speech_sec": 2.713
+  },
+  {
+   "text": "Um.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 660,
+   "emphasis": false,
+   "start": 20.542,
+   "speech_sec": 0.388
+  },
+  {
+   "text": "Sound familiar?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 20.929,
+   "speech_sec": 0.775
+  },
+  {
+   "text": "Well, it should, because, you know, that's exactly who The Sovereign System was built for.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 21.704,
+   "speech_sec": 5.814
+  },
+  {
+   "text": "You'd get the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset, every weak spot scored, ranked, honestly fixable, so you're not throwing money at the expensive problem.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 27.518,
+   "speech_sec": 12.402
+  },
+  {
+   "text": "Find the leak.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 39.92,
+   "speech_sec": 1.163
+  },
+  {
+   "text": "Fix the leak.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 41.083,
+   "speech_sec": 1.163
+  },
+  {
+   "text": "Honestly, in that order.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 470,
+   "emphasis": false,
+   "start": 42.246,
+   "speech_sec": 1.55
+  },
+  {
+   "text": "Tap the link to start now.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 43.796,
+   "speech_sec": 2.325
+  },
+  {
+   "text": "Um, you know, don't wait.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 46.122,
+   "speech_sec": 1.938
+  },
+  {
+   "text": "until it costs you another month of guessing.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 48.059,
+   "speech_sec": 3.101
+  }
+ ],
+ "script_hash": "5dcaffe05e054f2a03d624c8b69245d5f777f9242ebb05ed76e194824355467c",
+ "voice_file": "ad-af0f0797.voice.mp3",
+ "voice_sha256": "ebd1af830a2b9047c0e5246482b2611dff5aca99f5c6394699807a6a472a973b",
+ "voice_bytes": 1025391,
+ "job_id": "job-1798549369177",
+ "score": {
+  "hook": 96,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 94,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 91.3,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}
