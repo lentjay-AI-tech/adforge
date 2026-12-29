@@ -756,12 +756,6 @@ def _plate(v, scene, prod_lines, prod_fs, sub, sub_fs, acc_hex, out_path):
     im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
     d = ImageDraw.Draw(im)
     _draw_ui(d, scene["ui"], acc, scene["i"])
-    # product line above UI panel, clear of caption and sub
-    for _j, line in enumerate(prod_lines):
-        f = ImageFont.truetype(FONT, prod_fs)
-        _py = 884 + int(_j * prod_fs * 1.12)
-        d.text((W // 2 + 3, _py + 3), line, font=f, fill=(0, 0, 0), anchor="ma")
-        d.text((W // 2, _py), line, font=f, fill=(255, 255, 255), anchor="ma")
     f = ImageFont.truetype(FONT, sub_fs)
     d.text((W // 2 + 3, 1443), sub, font=f, fill=(0, 0, 0), anchor="ma")
     d.text((W // 2, 1440), sub, font=f, fill=acc, anchor="ma")
@@ -812,7 +806,6 @@ def render(v, out, image="", seconds=None, product=None):
      {"role": "headline", "lines": _head_lines, "font_size": _head_fs, "font_path": FONT, "y": 96, "padding": 0},
      {"role": "headline_small", "lines": [v["product"].upper()], "font_size": 34, "font_path": FONT, "y": 96, "padding": 0},
      {"role": "caption", "lines": [_cap_widest], "font_size": _cap_fs, "font_path": FONT, "y": _cap_y, "padding": 3, "scale": CAPTION_POP},
-     {"role": "product", "lines": _prod_lines, "font_size": _prod_fs, "font_path": FONT, "y": 884, "padding": 0},
      {"role": "sub", "text": _offer["sub"], "font_size": _sub_fs, "font_path": FONT, "y": 1440, "padding": 0},
      {"role": "badge", "lines": _badge, "alternating": True, "font_size": _badge_fs, "font_path": FONT, "y": 1520, "padding": 14},
      {"role": "cta", "text": v["cta"].upper(), "font_size": _cta_fs, "font_path": FONT, "y": 1670, "padding": 28}]
