@@ -265,7 +265,7 @@ def _loudnorm2(src,dst):
         if cur is None or -14.4<=cur<=-13.6: break
         gain=-13.8-cur; tmp=Path(str(dst)+".trim.mp3")
         r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(dst),
-            "-af",f"volume={gain:.2f}dB,alimiter=limit=0.841:level=false",
+            "-af",f"volume={gain:.2f}dB,alimiter=limit=0.70:level=false",
             "-ar","48000","-codec:a","libmp3lame","-b:a","160k",str(tmp)],
             capture_output=True,text=True,stdin=subprocess.DEVNULL)
         if r.returncode==0 and tmp.exists(): tmp.replace(dst)
@@ -379,13 +379,13 @@ def render(v, out, image="", seconds=None):
     if _mean_db(out)<-35: raise RuntimeError("AUDIO GATE SEND_BACK rendered ad silent")
     # POST-RENDER MEASURED GATE (Burtt 2026-12-28): LUFS -14+/-0.4, TP<=-1,
     # measured on final file; one gain-trim re-encode, else SEND_BACK.
-    for _try in range(2):
+    for _try in range(3):
         _m=_measure(out)
         if _m["lufs"] is not None and -14.4<=_m["lufs"]<=-13.6 and (_m["true_peak_dbtp"] or 0)<=-1.0: break
-        if _try or _m["lufs"] is None: break
-        _tmp=Path(str(out)+".trim.mp4"); _g=-14.0-_m["lufs"]
+        if _try>=2 or _m["lufs"] is None: break
+        _tmp=Path(str(out)+".trim.mp4"); _g=-13.85-_m["lufs"]
         _r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(out),
-            "-c:v","copy","-af",f"volume={_g:.2f}dB,alimiter=limit=0.841:level=false",
+            "-c:v","copy","-af",f"volume={_g:.2f}dB,alimiter=limit=0.70:level=false",
             "-c:a","aac","-b:a","160k","-movflags","+faststart",str(_tmp)],
             capture_output=True,text=True,stdin=subprocess.DEVNULL)
         if _r.returncode or not _tmp.exists(): break
