@@ -1,0 +1,128 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:casper",
+ "voice_name": "avocado_v2:casper",
+ "avatar": "marcus",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "What if 1 daily system ended the drift?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 3.761
+  },
+  {
+   "text": "Before?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 3.761,
+   "speech_sec": 0.47
+  },
+  {
+   "text": "Well, honestly, it's guessing, scrolling, promising yourself tomorrow'll be different.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 610,
+   "emphasis": false,
+   "start": 4.231,
+   "speech_sec": 4.702
+  },
+  {
+   "text": "After?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 8.933,
+   "speech_sec": 0.47
+  },
+  {
+   "text": "You'll wake up knowing the first move, and the day's got a spine to it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 9.403,
+   "speech_sec": 7.052
+  },
+  {
+   "text": "The bridge is The Sovereign System, built for men over 30 \u2014 wait, I mean built for the man who's tired of drifting without discipline.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 16.456,
+   "speech_sec": 11.754
+  },
+  {
+   "text": "It builds your daily discipline system step by step, in plain English, honestly, so focus and strength become the routine, not the exception.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 28.21,
+   "speech_sec": 10.814
+  },
+  {
+   "text": "Daily.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 380,
+   "emphasis": true,
+   "start": 39.024,
+   "speech_sec": 0.47
+  },
+  {
+   "text": "Not someday, you know?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 39.494,
+   "speech_sec": 1.881
+  },
+  {
+   "text": "Today.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 41.374,
+   "speech_sec": 0.47
+  },
+  {
+   "text": "It's $299.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 440,
+   "emphasis": true,
+   "start": 41.845,
+   "speech_sec": 0.94
+  },
+  {
+   "text": "Watch the details, honestly, you know, then tap the link to start now \u2014 no, actually, start today, because you can't buy that week back, and looking costs less than drifting.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 42.785,
+   "speech_sec": 14.575
+  }
+ ],
+ "script_hash": "99a17515da36d2d4cc8d6b8705120ec2a69ec127c36158c246093c26908159a8",
+ "voice_sha256": "33417afc52bdeddba9e47fd5f8a3ff8c1cebe47935d966143b55ca38662192b9",
+ "voice_file": "ad-fab7ce98.voice.mp3",
+ "bytes": 1149231,
+ "duration_sec": 57.36,
+ "lufs": -14.61,
+ "sfx_between_speech_count": 0,
+ "generic": false
+}

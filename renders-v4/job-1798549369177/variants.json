@@ -1,0 +1,1059 @@
+{
+ "job_id": "job-1798549369177",
+ "product": {
+  "name": "The Sovereign System",
+  "pain": "drifting without discipline",
+  "benefit": "a daily system for focus and strength",
+  "topic": "self-mastery",
+  "price": "$299",
+  "audience": "men over 30",
+  "cta": "Tap the link to start",
+  "scene": "another week gone, same habits, same drift",
+  "mechanism": "builds your daily discipline system step by step"
+ },
+ "packet": {
+  "kind": "voice_first_v4",
+  "route_id": "adforge-cinematic-v5-muse-voice",
+  "encode_route": "gh workflow run adforge-v4-render.yml -f job=job-1798549369177",
+  "local_render": "LOCAL_HEAVY_BLOCKED: do not local heavy render; dispatch GitHub encode only after commit",
+  "meta": "draft only, no spend",
+  "ear_pass": "required post-encode, bound to final sha; precheck is not final PASS",
+  "render_note": "engine.render hardcodes 'FREE SCORE + FIX LIST' sub/badge text - wrong for $299 Sovereign; fix/override before encode or final will SEND_BACK on offer accuracy"
+ },
+ "variants": [
+  {
+   "id": "e22c2901",
+   "framework": "PAS",
+   "hook": "Wait \u2014 men over 30, another 7 days drifting?",
+   "script": "Wait \u2014 men over 30, another 7 days drifting? [pause 380ms] Look, picture it, honestly. [breath] Another week gone, same habits, same drift, and you're telling yourself you'll start Monday. [pause 640ms] Monday comes, you know? [breath] Nothing changes. [pause 520ms] That's not a motivation problem \u2014 wait, I mean it's not that you don't care. [breath] You just don't have a system for the day in front of you. [pause 950ms] The Sovereign System builds your daily discipline system step by step, so focus and strength stop depending on your mood. [breath] *First* step first. [pause 410ms] Plain English, honestly. *Daily*. [breath] It's *$299*, and you can watch how it works before another week slips. [pause 460ms] Tap the link to start now \u2014 no, actually, tap it *today*, because someday hasn't worked yet.",
+   "cta": "Tap the link to start \u2014 $299",
+   "avatar": "owner",
+   "headline": "WAIT. 7 DAYS DRIFTING?",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27+sovereign-packet-2026-12-29",
+   "thumbnail_spec": {
+    "canvas": "1080x1920",
+    "headline": "WAIT. 7 DAYS DRIFTING?",
+    "sub": "THE SOVEREIGN SYSTEM \u2014 $299",
+    "cta": "TAP THE LINK TO START",
+    "safe_margins": {
+     "x_min_px": 87,
+     "x_max_px": 993,
+     "safe_x_pct": 8,
+     "all_text_inside": true,
+     "wrap": "measured autofit, shrink font never clip"
+    },
+    "layout": "headline top-third, product+price center, captions lower-middle 1 line <=4 words, CTA bottom above progress bar; no text within 8% side margins; phone-size readable"
+   },
+   "meta_status": "draft_only_no_spend",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Wait \u2014 men over"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "30, another 7 days"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "drifting? Look, picture it,"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "honestly. Another week gone,"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "same habits, same drift,"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "and you're telling yourself"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "you'll start Monday. Monday"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "comes, you know? Nothing"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "changes. That's not a"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "motivation problem \u2014 wait,"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "I mean it's not"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "that you don't care."
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "You just don't have"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "a system for the"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "day in front of"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "you. The Sovereign System"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "builds your daily discipline"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "system step by step,"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "so focus and strength"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "stop depending on your"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "mood. First step first."
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "Plain English, honestly. Daily."
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "It's $299, and you"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "can watch how it"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "works before another week"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "slips. Tap the link"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "to start now \u2014"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "no, actually, tap it"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "today, because someday hasn't"
+    },
+    {
+     "start": 44.62,
+     "end": 45.52,
+     "text": "worked yet."
+    }
+   ],
+   "score": {
+    "hook": 98,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 93.0,
+    "overall": 96,
+    "kind": "script_precheck_not_final",
+    "verdict": "PRECHECK_PASS"
+   },
+   "voice_evidence": {
+    "engine": "muse:/opt/hatch/bin/tts",
+    "voice_id": "avocado_v2:vincent",
+    "voice_name": "avocado_v2:vincent",
+    "avatar": "owner",
+    "route_id": "adforge-cinematic-v5-muse-voice",
+    "synth_mode": "single_pass",
+    "per_phrase_synth": false,
+    "edge_tts_used": false,
+    "phrases": [
+     {
+      "text": "Wait \u2014 men over 30, another 7 days drifting?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 380,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 3.554
+     },
+     {
+      "text": "Look, picture it, honestly.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 3.554,
+      "speech_sec": 1.58
+     },
+     {
+      "text": "Another week gone, same habits, same drift, and you're telling yourself you'll start Monday.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 640,
+      "emphasis": false,
+      "start": 5.134,
+      "speech_sec": 5.529
+     },
+     {
+      "text": "Monday comes, you know?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 10.663,
+      "speech_sec": 1.58
+     },
+     {
+      "text": "Nothing changes.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 12.242,
+      "speech_sec": 0.79
+     },
+     {
+      "text": "That's not a motivation problem \u2014 wait, I mean it's not that you don't care.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 13.032,
+      "speech_sec": 5.924
+     },
+     {
+      "text": "You just don't have a system for the day in front of you.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 950,
+      "emphasis": false,
+      "start": 18.956,
+      "speech_sec": 5.134
+     },
+     {
+      "text": "The Sovereign System builds your daily discipline system step by step, so focus and strength stop depending on your mood.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 24.09,
+      "speech_sec": 7.898
+     },
+     {
+      "text": "First step first.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 410,
+      "emphasis": true,
+      "start": 31.988,
+      "speech_sec": 1.185
+     },
+     {
+      "text": "Plain English, honestly.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 33.173,
+      "speech_sec": 1.185
+     },
+     {
+      "text": "Daily.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": true,
+      "start": 34.358,
+      "speech_sec": 0.395
+     },
+     {
+      "text": "It's $299, and you can watch how it works before another week slips.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 460,
+      "emphasis": true,
+      "start": 34.753,
+      "speech_sec": 5.134
+     },
+     {
+      "text": "Tap the link to start now \u2014 no, actually, tap it today, because someday hasn't worked yet.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 39.886,
+      "speech_sec": 6.714
+     }
+    ],
+    "script_hash": "1bc7cbdcfd06587fe091c96c877f0418462447ff7cda3c94992ce86745927770",
+    "voice_sha256": "6e0f768c067c75c9f858dc578ff1cfd1569fd5b1806b4a9fc5d63aafbf35209d",
+    "voice_file": "ad-e22c2901.voice.mp3",
+    "bytes": 934191,
+    "duration_sec": 46.6,
+    "lufs": -15.3,
+    "sfx_between_speech_count": 0,
+    "generic": false
+   }
+  },
+  {
+   "id": "e0101836",
+   "framework": "4U",
+   "hook": "Stop. 3 signs you're drifting, not resting.",
+   "script": "Stop. [pause 360ms] 3 signs you're drifting, not resting. [breath] Sign one? Your mornings start late and, honestly, a little scattered. [pause 540ms] Sign two? You keep negotiating with yourself. [breath] Sign three \u2014 well, you know this one. [pause 660ms] Another week gone, same habits, same drift. [breath] Sound familiar, you know? [pause 430ms] Look, you're not broken \u2014 wait, I mean you don't need another speech. [breath] You need a daily system you'll actually follow when motivation's gone. [pause 950ms] The Sovereign System builds that system step by step for men over 30 who want focus and strength back. [breath] *First* the day. [pause 390ms] Then the week, honestly. *Daily*. [breath] It's *$299*. [pause 470ms] Tap the link to start *today* and find out what your first move is \u2014 no, actually, don't wait for a better mood.",
+   "cta": "Tap the link to start \u2014 $299",
+   "avatar": "reginald",
+   "headline": "STOP. 3 SIGNS OF DRIFT",
+   "product": "The Sovereign System",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27+sovereign-packet-2026-12-29",
+   "thumbnail_spec": {
+    "canvas": "1080x1920",
+    "headline": "STOP. 3 SIGNS OF DRIFT",
+    "sub": "THE SOVEREIGN SYSTEM \u2014 $299",
+    "cta": "TAP THE LINK TO START",
+    "safe_margins": {
+     "x_min_px": 87,
+     "x_max_px": 993,
+     "safe_x_pct": 8,
+     "all_text_inside": true,
+     "wrap": "measured autofit, shrink font never clip"
+    },
+    "layout": "headline top-third, product+price center, captions lower-middle 1 line <=4 words, CTA bottom above progress bar; no text within 8% side margins; phone-size readable"
+   },
+   "meta_status": "draft_only_no_spend",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Stop. 3 signs you're"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "drifting, not resting. Sign"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "one? Your mornings start"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "late and, honestly, a"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "little scattered. Sign two?"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "You keep negotiating with"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "yourself. Sign three \u2014"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "well, you know this"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "one. Another week gone,"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "same habits, same drift."
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "Sound familiar, you know?"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "Look, you're not broken"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "\u2014 wait, I mean"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "you don't need another"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "speech. You need a"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "daily system you'll actually"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "follow when motivation's gone."
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "The Sovereign System builds"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "that system step by"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "step for men over"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "30 who want focus"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "and strength back. First"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "the day. Then the"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "week, honestly. Daily. It's"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "$299. Tap the link"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "to start today and"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "find out what your"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "first move is \u2014"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "no, actually, don't wait"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "for a better mood."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 94.6,
+    "overall": 95,
+    "kind": "script_precheck_not_final",
+    "verdict": "PRECHECK_PASS"
+   },
+   "voice_evidence": {
+    "engine": "muse:/opt/hatch/bin/tts",
+    "voice_id": "avocado_v2:magnus",
+    "voice_name": "avocado_v2:magnus",
+    "avatar": "reginald",
+    "route_id": "adforge-cinematic-v5-muse-voice",
+    "synth_mode": "single_pass",
+    "per_phrase_synth": false,
+    "edge_tts_used": false,
+    "phrases": [
+     {
+      "text": "Stop.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 360,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 0.394
+     },
+     {
+      "text": "3 signs you're drifting, not resting.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 0.394,
+      "speech_sec": 2.364
+     },
+     {
+      "text": "Sign one?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 2.758,
+      "speech_sec": 0.788
+     },
+     {
+      "text": "Your mornings start late and, honestly, a little scattered.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 540,
+      "emphasis": false,
+      "start": 3.546,
+      "speech_sec": 3.546
+     },
+     {
+      "text": "Sign two?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 7.092,
+      "speech_sec": 0.788
+     },
+     {
+      "text": "You keep negotiating with yourself.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 7.88,
+      "speech_sec": 1.97
+     },
+     {
+      "text": "Sign three \u2014 well, you know this one.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 660,
+      "emphasis": false,
+      "start": 9.85,
+      "speech_sec": 3.152
+     },
+     {
+      "text": "Another week gone, same habits, same drift.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 13.002,
+      "speech_sec": 2.758
+     },
+     {
+      "text": "Sound familiar, you know?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 430,
+      "emphasis": false,
+      "start": 15.76,
+      "speech_sec": 1.576
+     },
+     {
+      "text": "Look, you're not broken \u2014 wait, I mean you don't need another speech.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 17.336,
+      "speech_sec": 5.122
+     },
+     {
+      "text": "You need a daily system you'll actually follow when motivation's gone.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 950,
+      "emphasis": false,
+      "start": 22.458,
+      "speech_sec": 4.334
+     },
+     {
+      "text": "The Sovereign System builds that system step by step for men over 30 who want focus and strength back.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 26.792,
+      "speech_sec": 7.486
+     },
+     {
+      "text": "First the day.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 390,
+      "emphasis": true,
+      "start": 34.278,
+      "speech_sec": 1.182
+     },
+     {
+      "text": "Then the week, honestly.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 35.46,
+      "speech_sec": 1.576
+     },
+     {
+      "text": "Daily.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": true,
+      "start": 37.036,
+      "speech_sec": 0.394
+     },
+     {
+      "text": "It's $299.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 470,
+      "emphasis": true,
+      "start": 37.43,
+      "speech_sec": 0.788
+     },
+     {
+      "text": "Tap the link to start today and find out what your first move is \u2014 no, actually, don't wait for a better mood.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 38.218,
+      "speech_sec": 9.062
+     }
+    ],
+    "script_hash": "154f9e03eede491c10f8fcff11e7be3b81b35dc965de99f7cf3b0683d841585f",
+    "voice_sha256": "d3453418f67b48fcbc58e0f90e7a85e497c7410f2e6a7827112dd24f64a50d14",
+    "voice_file": "ad-e0101836.voice.mp3",
+    "bytes": 947631,
+    "duration_sec": 47.28,
+    "lufs": -15.49,
+    "sfx_between_speech_count": 0,
+    "generic": false
+   }
+  },
+  {
+   "id": "fab7ce98",
+   "framework": "BAB",
+   "hook": "What if 1 daily system ended the drift?",
+   "script": "What if 1 daily system ended the drift? [pause 420ms] Before? [breath] Well, honestly, it's guessing, scrolling, promising yourself tomorrow'll be different. [pause 610ms] After? You'll wake up knowing the first move, and the day's got a spine to it. [breath] The bridge is The Sovereign System, built for men over 30 \u2014 wait, I mean built for the man who's tired of drifting without discipline. [pause 950ms] It builds your daily discipline system step by step, in plain English, honestly, so focus and strength become the routine, not the exception. [breath] *Daily*. [pause 380ms] Not someday, you know? *Today*. [breath] It's *$299*. [pause 440ms] Watch the details, honestly, you know, then tap the link to start now \u2014 no, actually, start *today*, because you can't buy that week back, and looking costs less than drifting.",
+   "cta": "Tap the link to start \u2014 $299",
+   "avatar": "marcus",
+   "headline": "1 SYSTEM. END THE DRIFT",
+   "product": "The Sovereign System",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "kinetic-captions+bob-headline+bounce-cta+scene-bars+humanized-voice-no-sfx",
+   "prompt_version": "adforge-v4-humanized-2026-12-27+sovereign-packet-2026-12-29",
+   "thumbnail_spec": {
+    "canvas": "1080x1920",
+    "headline": "1 SYSTEM. END THE DRIFT",
+    "sub": "THE SOVEREIGN SYSTEM \u2014 $299",
+    "cta": "TAP THE LINK TO START",
+    "safe_margins": {
+     "x_min_px": 87,
+     "x_max_px": 993,
+     "safe_x_pct": 8,
+     "all_text_inside": true,
+     "wrap": "measured autofit, shrink font never clip"
+    },
+    "layout": "headline top-third, product+price center, captions lower-middle 1 line <=4 words, CTA bottom above progress bar; no text within 8% side margins; phone-size readable"
+   },
+   "meta_status": "draft_only_no_spend",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "What if 1 daily"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "system ended the drift?"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "Before? Well, honestly, it's"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "guessing, scrolling, promising yourself"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "tomorrow'll be different. After?"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "You'll wake up knowing"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "the first move, and"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "the day's got a"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "spine to it. The"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "bridge is The Sovereign"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "System, built for men"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "over 30 \u2014 wait,"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "I mean built for"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "the man who's tired"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "of drifting without discipline."
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "It builds your daily"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "discipline system step by"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "step, in plain English,"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "honestly, so focus and"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "strength become the routine,"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "not the exception. Daily."
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "Not someday, you know?"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "Today. It's $299. Watch"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "the details, honestly, you"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "know, then tap the"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "link to start now"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "\u2014 no, actually, start"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "today, because you can't"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "buy that week back,"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "and looking costs less"
+    },
+    {
+     "start": 46.15,
+     "end": 47.05,
+     "text": "than drifting."
+    }
+   ],
+   "score": {
+    "hook": 94,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 96,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 95.4,
+    "overall": 95,
+    "kind": "script_precheck_not_final",
+    "verdict": "PRECHECK_PASS"
+   },
+   "voice_evidence": {
+    "engine": "muse:/opt/hatch/bin/tts",
+    "voice_id": "avocado_v2:casper",
+    "voice_name": "avocado_v2:casper",
+    "avatar": "marcus",
+    "route_id": "adforge-cinematic-v5-muse-voice",
+    "synth_mode": "single_pass",
+    "per_phrase_synth": false,
+    "edge_tts_used": false,
+    "phrases": [
+     {
+      "text": "What if 1 daily system ended the drift?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 3.761
+     },
+     {
+      "text": "Before?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 3.761,
+      "speech_sec": 0.47
+     },
+     {
+      "text": "Well, honestly, it's guessing, scrolling, promising yourself tomorrow'll be different.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 610,
+      "emphasis": false,
+      "start": 4.231,
+      "speech_sec": 4.702
+     },
+     {
+      "text": "After?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 8.933,
+      "speech_sec": 0.47
+     },
+     {
+      "text": "You'll wake up knowing the first move, and the day's got a spine to it.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 9.403,
+      "speech_sec": 7.052
+     },
+     {
+      "text": "The bridge is The Sovereign System, built for men over 30 \u2014 wait, I mean built for the man who's tired of drifting without discipline.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 950,
+      "emphasis": false,
+      "start": 16.456,
+      "speech_sec": 11.754
+     },
+     {
+      "text": "It builds your daily discipline system step by step, in plain English, honestly, so focus and strength become the routine, not the exception.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 28.21,
+      "speech_sec": 10.814
+     },
+     {
+      "text": "Daily.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 380,
+      "emphasis": true,
+      "start": 39.024,
+      "speech_sec": 0.47
+     },
+     {
+      "text": "Not someday, you know?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 39.494,
+      "speech_sec": 1.881
+     },
+     {
+      "text": "Today.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": true,
+      "start": 41.374,
+      "speech_sec": 0.47
+     },
+     {
+      "text": "It's $299.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 440,
+      "emphasis": true,
+      "start": 41.845,
+      "speech_sec": 0.94
+     },
+     {
+      "text": "Watch the details, honestly, you know, then tap the link to start now \u2014 no, actually, start today, because you can't buy that week back, and looking costs less than drifting.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 42.785,
+      "speech_sec": 14.575
+     }
+    ],
+    "script_hash": "99a17515da36d2d4cc8d6b8705120ec2a69ec127c36158c246093c26908159a8",
+    "voice_sha256": "33417afc52bdeddba9e47fd5f8a3ff8c1cebe47935d966143b55ca38662192b9",
+    "voice_file": "ad-fab7ce98.voice.mp3",
+    "bytes": 1149231,
+    "duration_sec": 57.36,
+    "lufs": -14.61,
+    "sfx_between_speech_count": 0,
+    "generic": false
+   }
+  }
+ ]
+}

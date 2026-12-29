@@ -1,0 +1,173 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:magnus",
+ "voice_name": "avocado_v2:magnus",
+ "avatar": "reginald",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Stop.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 360,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 0.394
+  },
+  {
+   "text": "3 signs you're drifting, not resting.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 0.394,
+   "speech_sec": 2.364
+  },
+  {
+   "text": "Sign one?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 2.758,
+   "speech_sec": 0.788
+  },
+  {
+   "text": "Your mornings start late and, honestly, a little scattered.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 540,
+   "emphasis": false,
+   "start": 3.546,
+   "speech_sec": 3.546
+  },
+  {
+   "text": "Sign two?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 7.092,
+   "speech_sec": 0.788
+  },
+  {
+   "text": "You keep negotiating with yourself.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 7.88,
+   "speech_sec": 1.97
+  },
+  {
+   "text": "Sign three \u2014 well, you know this one.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 660,
+   "emphasis": false,
+   "start": 9.85,
+   "speech_sec": 3.152
+  },
+  {
+   "text": "Another week gone, same habits, same drift.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 13.002,
+   "speech_sec": 2.758
+  },
+  {
+   "text": "Sound familiar, you know?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 430,
+   "emphasis": false,
+   "start": 15.76,
+   "speech_sec": 1.576
+  },
+  {
+   "text": "Look, you're not broken \u2014 wait, I mean you don't need another speech.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 17.336,
+   "speech_sec": 5.122
+  },
+  {
+   "text": "You need a daily system you'll actually follow when motivation's gone.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 22.458,
+   "speech_sec": 4.334
+  },
+  {
+   "text": "The Sovereign System builds that system step by step for men over 30 who want focus and strength back.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 26.792,
+   "speech_sec": 7.486
+  },
+  {
+   "text": "First the day.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 390,
+   "emphasis": true,
+   "start": 34.278,
+   "speech_sec": 1.182
+  },
+  {
+   "text": "Then the week, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 35.46,
+   "speech_sec": 1.576
+  },
+  {
+   "text": "Daily.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 37.036,
+   "speech_sec": 0.394
+  },
+  {
+   "text": "It's $299.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 470,
+   "emphasis": true,
+   "start": 37.43,
+   "speech_sec": 0.788
+  },
+  {
+   "text": "Tap the link to start today and find out what your first move is \u2014 no, actually, don't wait for a better mood.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 38.218,
+   "speech_sec": 9.062
+  }
+ ],
+ "script_hash": "154f9e03eede491c10f8fcff11e7be3b81b35dc965de99f7cf3b0683d841585f",
+ "voice_sha256": "d3453418f67b48fcbc58e0f90e7a85e497c7410f2e6a7827112dd24f64a50d14",
+ "voice_file": "ad-e0101836.voice.mp3",
+ "bytes": 947631,
+ "duration_sec": 47.28,
+ "lufs": -15.49,
+ "sfx_between_speech_count": 0,
+ "generic": false
+}

@@ -1,0 +1,137 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Wait \u2014 men over 30, another 7 days drifting?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 380,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 3.554
+  },
+  {
+   "text": "Look, picture it, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 3.554,
+   "speech_sec": 1.58
+  },
+  {
+   "text": "Another week gone, same habits, same drift, and you're telling yourself you'll start Monday.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 640,
+   "emphasis": false,
+   "start": 5.134,
+   "speech_sec": 5.529
+  },
+  {
+   "text": "Monday comes, you know?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 10.663,
+   "speech_sec": 1.58
+  },
+  {
+   "text": "Nothing changes.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 12.242,
+   "speech_sec": 0.79
+  },
+  {
+   "text": "That's not a motivation problem \u2014 wait, I mean it's not that you don't care.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 13.032,
+   "speech_sec": 5.924
+  },
+  {
+   "text": "You just don't have a system for the day in front of you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 18.956,
+   "speech_sec": 5.134
+  },
+  {
+   "text": "The Sovereign System builds your daily discipline system step by step, so focus and strength stop depending on your mood.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 24.09,
+   "speech_sec": 7.898
+  },
+  {
+   "text": "First step first.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 410,
+   "emphasis": true,
+   "start": 31.988,
+   "speech_sec": 1.185
+  },
+  {
+   "text": "Plain English, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 33.173,
+   "speech_sec": 1.185
+  },
+  {
+   "text": "Daily.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 34.358,
+   "speech_sec": 0.395
+  },
+  {
+   "text": "It's $299, and you can watch how it works before another week slips.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 460,
+   "emphasis": true,
+   "start": 34.753,
+   "speech_sec": 5.134
+  },
+  {
+   "text": "Tap the link to start now \u2014 no, actually, tap it today, because someday hasn't worked yet.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 39.886,
+   "speech_sec": 6.714
+  }
+ ],
+ "script_hash": "1bc7cbdcfd06587fe091c96c877f0418462447ff7cda3c94992ce86745927770",
+ "voice_sha256": "6e0f768c067c75c9f858dc578ff1cfd1569fd5b1806b4a9fc5d63aafbf35209d",
+ "voice_file": "ad-e22c2901.voice.mp3",
+ "bytes": 934191,
+ "duration_sec": 46.6,
+ "lufs": -15.3,
+ "sfx_between_speech_count": 0,
+ "generic": false
+}

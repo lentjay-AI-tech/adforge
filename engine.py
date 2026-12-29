@@ -285,7 +285,116 @@ def _measure(f):
     g=lambda k:(re.search(rf'"{k}"\s*:\s*"(-?[\d.]+)"',r.stderr) or [None,None])[1]
     return {"lufs":float(g("input_i")) if g("input_i") else None,
             "true_peak_dbtp":float(g("input_tp")) if g("input_tp") else None}
-def render(v, out, image="", seconds=None):
+
+def offer_text(v, product=None):
+    """Per-job/product burned-in offer text (2026-12-29 Sovereign fix).
+
+    Was hardcoded 'FREE SCORE + FIX LIST' for every product: wrong on a
+    paid offer ($299 Sovereign would ship claiming free). CFB free
+    Scorecard text is UNCHANGED. Paid offers show name + price, never
+    FREE. Sources, in order: variant offer dict, job product dict,
+    variant thumbnail_spec.sub / cta price / product name."""
+    prod = product if isinstance(product, dict) else {}
+    offer = v.get("offer") if isinstance(v.get("offer"), dict) else {}
+    name = str(prod.get("name") or v.get("product") or "").strip()
+    price = str(offer.get("price") or prod.get("price") or v.get("price") or "").strip()
+    if not price:
+        m = re.search(r"\$\s?\d[\d,]*(?:\.\d{2})?",
+                      str((v.get("thumbnail_spec") or {}).get("sub") or "") + " " + str(v.get("cta") or ""))
+        price = m.group(0).replace(" ", "") if m else ""
+    paid = bool(re.search(r"\$\s?[1-9]", price))
+    free = (not paid) and ("free" in price.lower() or not price)
+    if offer.get("sub") and offer.get("badge"):
+        sub, badge = str(offer["sub"]).upper(), [str(b).upper() for b in offer["badge"]]
+    elif free and ("scorecard" in name.lower() or "score" in str(prod.get("benefit") or "").lower()):
+        sub = "FREE SCORE + FIX LIST"  # CFB lock, unchanged
+        badge = ["WATCH THIS", "FREE SCORE", "FIX LIST INSIDE", "TAP THE LINK"]
+    elif paid:
+        sub = str((v.get("thumbnail_spec") or {}).get("sub") or "").upper()
+        if price.replace(" ", "") not in sub.replace(" ", ""):
+            sub = f"{name.upper()} \u2014 {price}" if name else price
+        badge = ["WATCH THIS", price, "SEE HOW IT WORKS", "TAP THE LINK"]
+    elif free:
+        sub = f"FREE \u2014 {name.upper()}" if name else "FREE"
+        badge = ["WATCH THIS", "FREE", "SEE HOW IT WORKS", "TAP THE LINK"]
+    else:
+        sub, badge = name.upper(), ["WATCH THIS", "SEE HOW IT WORKS", "TAP THE LINK"]
+    # OFFER-ACCURACY GATE: paid offer must never burn in FREE, and any
+    # dollar amount burned in must equal the job price. Fail closed.
+    burned = " ".join([sub] + badge)
+    if paid and re.search(r"\bFREE\b", burned):
+        raise RuntimeError(f"OFFER GATE SEND_BACK paid {price} offer burns FREE text: {burned!r}")
+    for amt in re.findall(r"\$\s?\d[\d,]*(?:\.\d{2})?", burned):
+        if amt.replace(" ", "") != price.replace(" ", ""):
+            raise RuntimeError(f"OFFER GATE SEND_BACK burned {amt} != job price {price!r}")
+    if paid and price.replace(" ", "") not in burned.replace(" ", ""):
+        raise RuntimeError(f"OFFER GATE SEND_BACK paid price {price} missing from burned text {burned!r}")
+    return {"sub": sub, "badge": badge, "price": price, "paid": paid}
+
+
+CAPTION_POP = 1.25  # ASS scale-pop; autofit/gate must include it
+def _speech_segments(voice, vdur):
+    """Non-silent intervals of the actual voice file (silencedetect).
+    Caption timing anchors to these, never to word-count estimates."""
+    r = subprocess.run(["ffmpeg","-nostdin","-i",str(voice),"-af",
+        "silencedetect=noise=-35dB:d=0.15","-f","null","-"],
+        capture_output=True,text=True,stdin=subprocess.DEVNULL)
+    sil = []
+    for m in re.finditer(r"silence_(start|end): ([\d.]+)", r.stderr):
+        if m.group(1) == "start": sil.append([float(m.group(2)), None])
+        elif sil and sil[-1][1] is None: sil[-1][1] = float(m.group(2))
+    segs, cur = [], 0.0
+    for a, b in sil:
+        if a > cur: segs.append((cur, a))
+        cur = max(cur, b if b is not None else vdur)
+    if cur < vdur: segs.append((cur, vdur))
+    return [(a, b) for a, b in segs if b - a > 0.03]
+
+def retime_cues(phrases, voice, vdur):
+    """Silence-aware caption cues, NEVER ahead of speech (Varda
+    SEND_BACK 2026-12-29: word-proportional timing ran 0.32-0.51s
+    ahead; 10ms cue overlaps). Words map char-weighted onto the
+    speech-only timeline of the real voice file, +60ms guard, cues
+    grouped <=4 words within a phrase, ends clamped >=20ms before
+    the next cue start (no overlap, monotonic)."""
+    groups = []
+    for ph in phrases:
+        words = ph["text"].split()
+        for i in range(0, len(words), 4):
+            groups.append(words[i:i+4])
+    flat = [w for grp in groups for w in grp]
+    segs = _speech_segments(voice, vdur)
+    total_speech = sum(b - a for a, b in segs)
+    if not flat or total_speech < 1:
+        raise RuntimeError("CAPTION GATE SEND_BACK no speech segments in voice file")
+    weights = [len(w) + 2 for w in flat]
+    wsum = sum(weights)
+    def at(speech_t):
+        for a, b in segs:
+            if speech_t <= b - a: return a + speech_t
+            speech_t -= b - a
+        return segs[-1][1]
+    onsets, acc = [], 0
+    for w in weights:
+        onsets.append(at(total_speech * acc / wsum)); acc += w
+    word_end = onsets[1:] + [segs[-1][1]]
+    cues, idx = [], 0
+    for grp in groups:
+        start = onsets[idx] + 0.06  # guard: never ahead of the word
+        end = word_end[idx + len(grp) - 1]
+        cues.append({"start": round(start, 2),
+                     "end": round(max(end, start + 0.2), 2),
+                     "text": " ".join(grp)})
+        idx += len(grp)
+    for i in range(len(cues) - 1):  # no overlap: >=20ms gap
+        if cues[i]["end"] > cues[i+1]["start"] - 0.02:
+            cues[i]["end"] = round(cues[i+1]["start"] - 0.02, 2)
+        if cues[i]["end"] <= cues[i]["start"]:
+            cues[i]["end"] = round(cues[i]["start"] + 0.1, 2)
+    if cues: cues[-1]["end"] = round(min(cues[-1]["end"], vdur), 2)
+    return cues
+
+def render(v, out, image="", seconds=None, product=None):
     """1080x1920 vertical ad: hook headline, word-pop captions, CTA end card."""
     # Render-from-voice (GitHub encode lane): voice synth happens where
     # /opt/hatch/bin/tts exists; runner only encodes. Pre-synthed voice +
@@ -293,14 +402,11 @@ def render(v, out, image="", seconds=None):
     _pre=Path(out).parent/(Path(out).stem+".voice.mp3")
     voice=_pre if (_pre.exists() and v.get("voice_evidence")) else synth_voice(v,out)
     vdur=_dur(voice); dur=seconds or (vdur+1.2)
-    cues=[]  # word-for-word, timed to real phrase starts (never ahead)
-    for ph in v["voice_evidence"]["phrases"]:
-        words=ph["text"].split(); t=ph["start"]
-        for i in range(0,len(words),4):
-            chunk=" ".join(words[i:i+4])
-            cd=ph["speech_sec"]*len(chunk.split())/max(1,len(words))
-            cues.append({"start":round(t,2),"end":round(t+cd,2),"text":chunk}); t+=cd
+    # Silence-aware retime on the actual voice file (never ahead,
+    # no overlap); word-proportional phrase timing is SEND_BACK.
+    cues=retime_cues(v["voice_evidence"]["phrases"], voice, vdur)
     v["captions"]=cues
+    v["caption_timing"]={"method":"silencedetect speech-segment char-weighted word map +60ms guard, ends >=20ms before next cue","cues":len(cues)}
     bg,acc=PALETTES[int(v["id"],16)%len(PALETTES)]
     # TEXT-FIT GATE (owner 2026-12-28 v6 words cut off, score 94):
     # autofit every burned-in block (measured bbox + padding both
@@ -312,16 +418,21 @@ def render(v, out, image="", seconds=None):
     head="\n".join(_head_lines)
     _prod_lines=text_fit_gate.wrap_measured(v["product"].upper(),64,_safe,FONT)
     _prod_fs=text_fit_gate.fit_font_size(_prod_lines,64,_safe,FONT)
-    _sub_fs=text_fit_gate.fit_font_size(["FREE SCORE + FIX LIST"],56,_safe,FONT)
+    _offer=offer_text(v, product)
+    _sub_fs=text_fit_gate.fit_font_size([_offer["sub"]],56,_safe,FONT)
     _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],66,_safe-84,FONT)  # boxborderw30x2+12px/side antialias reserve
-    _badge=["WATCH THIS","FREE SCORE","FIX LIST INSIDE","TAP THE LINK"]
+    _badge=_offer["badge"]
     _badge_fs=text_fit_gate.fit_font_size(_badge,52,_safe-60,FONT)  # boxborderw18x2+12px/side reserve
-    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],68,_safe,FONT)
+    # Autofit INCLUDES the 1.25x ASS pop + outline padding both sides:
+    # widest cue at pop size inside 8% margins (Varda 2026-12-29).
+    _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],68,(_safe-6)/CAPTION_POP,FONT)
+    _cap_widest=max((c["text"] for c in cues),key=lambda t:text_fit_gate.measure_line(t,_cap_fs,FONT),default="x")
+    _cap_y=1320  # isolated band: below badge (~1293), above CTA 1665, clear of sub/product box
     _blocks=[
      {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":225,"padding":0},
-     {"role":"caption","lines":[max((c["text"] for c in cues),key=len,default="x")],"font_size":_cap_fs,"font_path":FONT,"y":1080,"padding":3},
+     {"role":"caption","lines":[_cap_widest],"font_size":_cap_fs,"font_path":FONT,"y":_cap_y,"padding":3,"scale":CAPTION_POP},
      {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":840,"padding":0},
-     {"role":"sub","text":"FREE SCORE + FIX LIST","font_size":_sub_fs,"font_path":FONT,"y":1030,"padding":0},
+     {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1030,"padding":0},
      {"role":"badge","lines":_badge,"font_size":_badge_fs,"font_path":FONT,"y":1210,"padding":18},
      {"role":"cta","text":v["cta"].upper(),"font_size":_cta_fs,"font_path":FONT,"y":1665,"padding":30}]
     _br,_bm=text_fit_gate.check_blocks(_blocks,1080,1920)
@@ -331,7 +442,7 @@ def render(v, out, image="", seconds=None):
     ev="\n".join(f"Dialogue: 0,{f(c['start'])},{f(c['end'])},Cap,,0,0,0,,{{\\fscx125\\fscy125\\t(0,130,\\fscx100\\fscy100)}}{c['text']}" for c in cues)
     assf.write_text("[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\n"
       "Format: Name,Fontname,Fontsize,PrimaryColour,BackColour,Bold,BorderStyle,Outline,Alignment,MarginV\n"
-      f"Style: Cap,DejaVu Sans,{_cap_fs},&H00FFFFFF,&H00000000,-1,1,3,2,760\n\n[Events]\n"
+      f"Style: Cap,DejaVu Sans,{_cap_fs},&H00FFFFFF,&H00000000,-1,1,3,2,{int(1920-(_cap_y+_cap_fs*1.25*CAPTION_POP))}\n\n[Events]\n"
       "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+ev+"\n")
     badge=_badge
     vf=[# moving diagonal energy bars (scene motion every frame)
@@ -347,9 +458,9 @@ def render(v, out, image="", seconds=None):
         f"ass={assf}",
         f"drawbox=x=90:y=760:w=900:h=420:color={acc}@0.16:t=fill",
         *[f"drawtext=fontfile={FONT}:text='{_esc(_l)}':fontsize={_prod_fs}:fontcolor=white:x=(w-text_w)/2:y='{840+_i*(_prod_fs+12)}+8*sin(t*4+1)'" for _i,_l in enumerate(_prod_lines)],
-        f"drawtext=fontfile={FONT}:text='FREE SCORE + FIX LIST':fontsize={_sub_fs}:fontcolor={acc}:x=(w-text_w)/2:y=1030",
+        f"drawtext=fontfile={FONT}:text='{_esc(_offer['sub'])}':fontsize={_sub_fs}:fontcolor={acc}:x=(w-text_w)/2:y=1030",
         # rotating enticement badge, changes every ~3s
-        *[f"drawtext=fontfile={FONT}:text='{b}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(badge)],
+        *[f"drawtext=fontfile={FONT}:text='{_esc(b)}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(badge)],
         f"drawbox=x=0:y=1860:w='max(2,1080*t/{dur})':h=18:color={acc}:t=fill",
         # bouncing CTA
         f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize={_cta_fs}:fontcolor=black:"
@@ -403,7 +514,7 @@ def render(v, out, image="", seconds=None):
         raise RuntimeError(f"AUDIO GATE SEND_BACK measured LUFS {_m['lufs']} TP {_m['true_peak_dbtp']} outside -14+/-0.4 / TP<=-1")
     # TEXT-FIT pixel proof on FINAL file (2026-12-28): ink in every
     # text band inside safe margins; edge touch = cut off SEND_BACK.
-    _tf=text_fit_gate.check_final(out,_blocks,score=(v.get("score") or {}).get("overall"))
+    _tf=text_fit_gate.check_final(out,_blocks,score=(v.get("score") or {}).get("overall"),cue_times=[round(c["start"]+0.01,2) for c in cues])
     if _tf["verdict"]!="PASS":
         raise RuntimeError("TEXT FIT GATE SEND_BACK final-pixel "+" | ".join(_tf["reasons"][:6]))
     return {"file":str(out),"seconds":round(dur,1),"bytes":Path(out).stat().st_size,"mean_db":_mean_db(out),"voice_seconds":round(vdur,1),"lufs":_m["lufs"],
@@ -422,7 +533,7 @@ def package(p, outdir, n=10, render_top=1, image=""):
     out=Path(outdir); out.mkdir(parents=True,exist_ok=True)
     vs=variants(p,n); made=[]
     for v in [x for x in vs if x["score"]["verdict"]=="PRECHECK_PASS"][:render_top]:
-        mp4=out/f"ad-{v['id']}.mp4"; info=render(v,mp4,image)
+        mp4=out/f"ad-{v['id']}.mp4"; info=render(v,mp4,image,product=p)
         (out/f"ad-{v['id']}.srt").write_text(srt(v["captions"]))
         subprocess.run(["ffmpeg","-nostdin","-y","-ss","1","-i",str(mp4),"-frames:v","1",str(out/f"ad-{v['id']}.jpg")],
                        capture_output=True,stdin=subprocess.DEVNULL)

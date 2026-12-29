@@ -98,8 +98,12 @@ def check_blocks(blocks,W,H):
   if not lines: bad("empty text block"); continue
   if any("…" in l or l.rstrip().endswith("...") for l in lines): bad("ellipsis/truncated text")
   if not isinstance(fs,(int,float)) or fs<=0: bad("font_size missing"); continue
-  widths=[measure_line(l,fs,b.get("font_path")) for l in lines]
-  lw=max(widths); lh=len(lines)*fs*1.25
+  # scale = animated pop factor (ASS fscx125 = 1.25): the DECLARED
+  # block must fit at pop size, not rest size (Varda SEND_BACK
+  # 2026-12-29: widest cue margins 80-84px < 86.4 at 125% pop).
+  scale=float(b.get("scale") or 1.0)
+  widths=[measure_line(l,fs,b.get("font_path"))*scale for l in lines]
+  lw=max(widths); lh=len(lines)*fs*1.25*scale
   x=float(b["x"]) if b.get("x") is not None else (W-lw)/2
   y=float(b["y"]) if b.get("y") is not None else sy
   if lw+2*pad>safe_w:
@@ -111,7 +115,7 @@ def check_blocks(blocks,W,H):
   phone_fs=fs*PHONE_W/W
   if phone_fs<MIN_PHONE_FONT_PX:
    bad(f"font {fs}px = {phone_fs:.1f}px at phone width {PHONE_W} < {MIN_PHONE_FONT_PX}px readable floor")
-  measured.append({"role":role,"lines":lines,"font_size":fs,"padding":pad,
+  measured.append({"role":role,"lines":lines,"font_size":fs,"padding":pad,"scale":scale,
    "bbox":[round(x-pad),round(y-pad),round(x+lw+pad),round(y+lh+pad)],
    "safe":[round(sx),round(sy),round(W-sx),round(H-sy)],
    "phone_font_px":round(phone_fs,1),
@@ -131,7 +135,7 @@ def _ink_bands(img_path,blocks):
   role=str(b.get("role") or "text"); pad=float(b.get("padding") or 0)
   lines=b.get("lines") or str(b.get("text") or "").split("\n")
   fs=float(b.get("font_size") or 40)
-  y0=max(0,int(float(b["y"])-pad-16)); y1=min(H,int(float(b["y"])+len([l for l in lines if str(l).strip()])*fs*1.25+pad+16))
+  y0=max(0,int(float(b["y"])-pad-16)); y1=min(H,int(float(b["y"])+len([l for l in lines if str(l).strip()])*fs*1.25*float(b.get("scale") or 1.0)+pad+16))
   band=ink[y0:y1]
   cols=np.where(band.sum(0)>=3)[0]
   if not len(cols):
@@ -172,7 +176,7 @@ def pixel_check(path,blocks,times=None):
    frames.append({"t":round(t,2),"wh":wh,"bands":fb})
  if not frames and not r: r.append("text_fit: no frames sampled SEND_BACK")
  return r,frames
-def check_evidence(ev,final_path=None,pixel=False):
+def check_evidence(ev,final_path=None,pixel=False,times=None):
  r=[]; ev=ev if isinstance(ev,dict) else {}
  W=int(ev.get("width") or 1080); H=int(ev.get("height") or 1920)
  if not str(ev.get("method") or "").strip():
@@ -188,19 +192,23 @@ def check_evidence(ev,final_path=None,pixel=False):
  if pixel:
   if not final_path: r.append("text_fit: pixel proof required but no final file SEND_BACK")
   else:
-   pr,frames=pixel_check(final_path,ev.get("blocks") or [])
+   pr,frames=pixel_check(final_path,ev.get("blocks") or [],times=times)
    r+=pr
  score=ev.get("readability_score",ev.get("judge_score",ev.get("overall_score")))
  if r and isinstance(score,(int,float)) and score>90:
   r.append(f"text_fit: readability/overall score {score} cannot pass cut-off text SEND_BACK")
  return {"verdict":"SEND_BACK" if r else "PASS","reasons":r,
   "final_file_sha256":sha or None,"measured_blocks":measured,"frames":frames}
-def check_final(path,blocks,width=1080,height=1920,score=None):
- """AdForge/automation entry: declared bbox + final-file pixels."""
+def check_final(path,blocks,width=1080,height=1920,score=None,cue_times=None):
+ """AdForge/automation entry: declared bbox + final-file pixels.
+ cue_times: caption cue starts; frames sampled AT cue start (pop at
+ max) so the caption band is proven on real caption ink, never on
+ 15/50/85% frames contaminated by neighbouring sub/badge lines
+ (Varda SEND_BACK 2026-12-29)."""
  return check_evidence({"width":width,"height":height,"blocks":blocks,
   "method":"PIL real-font bbox + padding both sides vs 8% safe margins at phone width 390; ffmpeg sampled final frames, ink columns per text band",
   "final_file_sha256":file_sha256(path) if os.path.isfile(str(path)) else "",
-  "readability_score":score},final_path=path,pixel=True)
+  "readability_score":score},final_path=path,pixel=True,times=cue_times)
 def good_evidence(sha="a"*64,pipeline=""):
  F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
  return {"text_fit":{"width":1080,"height":1920,"final_file_sha256":sha,

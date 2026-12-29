@@ -29,7 +29,7 @@ jobs:
                   if not v.get("voice_evidence"):
                       continue
                   out = jobdir / f"ad-{v['id']}.mp4"
-                  info = engine.render(v, out)
+                  info = engine.render(v, out, product=data.get('product'))
                   (jobdir / f"ad-{v['id']}.srt").write_text(engine.srt(v["captions"]))
                   import subprocess
                   subprocess.run(["ffmpeg","-nostdin","-y","-ss","1","-i",str(out),
