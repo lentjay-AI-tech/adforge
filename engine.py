@@ -313,9 +313,9 @@ def render(v, out, image="", seconds=None):
     _prod_lines=text_fit_gate.wrap_measured(v["product"].upper(),64,_safe,FONT)
     _prod_fs=text_fit_gate.fit_font_size(_prod_lines,64,_safe,FONT)
     _sub_fs=text_fit_gate.fit_font_size(["FREE SCORE + FIX LIST"],56,_safe,FONT)
-    _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],66,_safe-60,FONT)
+    _cta_fs=text_fit_gate.fit_font_size([v["cta"].upper()],66,_safe-84,FONT)  # boxborderw30x2+12px/side antialias reserve
     _badge=["WATCH THIS","FREE SCORE","FIX LIST INSIDE","TAP THE LINK"]
-    _badge_fs=text_fit_gate.fit_font_size(_badge,52,_safe-36,FONT)
+    _badge_fs=text_fit_gate.fit_font_size(_badge,52,_safe-60,FONT)  # boxborderw18x2+12px/side reserve
     _cap_fs=text_fit_gate.fit_font_size([c["text"] for c in cues] or ["x"],68,_safe,FONT)
     _blocks=[
      {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":225,"padding":0},
