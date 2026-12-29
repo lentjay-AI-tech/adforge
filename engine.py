@@ -694,7 +694,7 @@ FACE_BBOX = {"owner-city.jpg": (0.116, 0.055, 0.352, 0.376),
              "owner-screens.jpg": (0.400, 0.230, 0.670, 0.520),
              "owner-table.jpg": (0.196, 0.282, 0.403, 0.527)}
 ASSET_PERSONS = {a: 1 for a in SCENE_ASSETS}
-PANEL = {"x": 70, "y": 500, "w": 940, "max_h": 880}
+PANEL = {"x": 70, "y": 520, "w": 940, "max_h": 800}  # panel clear of caption/sub ink bands under pan/zoom
 CAPTION_Y = 360
 UI_Y = 1040
 def _norm_text(t):
@@ -1012,7 +1012,7 @@ def render(v, out, image="", seconds=None, product=None):
     for sc in scenes:
         active = [c["ui"] for c in cards if c["start"] <= sc["start"] < c["end"]]
         sc["ui"] = active[0] if active else None
-    _tw = 780; _head_fs = 64
+    _tw = 860; _head_fs = 64
     while True:
         _head_lines = text_fit_gate.wrap_measured(v["headline"].upper(), _head_fs, _tw, FONT)
         if (len(_head_lines) <= 3 and 80 + len(_head_lines) * _head_fs * 1.12 <= 335) or _head_fs <= 40: break
