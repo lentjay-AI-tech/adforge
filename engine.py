@@ -622,7 +622,7 @@ def _plate(v, scene, head_lines, head_fs, prod_lines, prod_fs, sub, sub_fs, acc_
         d.rounded_rectangle([cx + 190, cy + 58, cx + cw - 36, cy + 88], 15, fill=acc)
         d.rounded_rectangle([cx + 190, cy + 108, cx + cw - 90, cy + 132], 12, fill=(210, 220, 232))
     # headline: FULL spoken hook, centered, accent last line
-    y = 72
+    y = 80
     for j, line in enumerate(head_lines):
         f = ImageFont.truetype(FONT, head_fs)
         col = acc if j == len(head_lines) - 1 else (255, 255, 255)
@@ -676,7 +676,7 @@ def render(v, out, image="", seconds=None, product=None):
     _cap_widest=max((c["text"] for c in cues),key=lambda t:text_fit_gate.measure_line(t,_cap_fs,FONT),default="x")
     _cap_y=1320
     _blocks=[
-     {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":72,"padding":0},
+     {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":80,"padding":0},
      {"role":"caption","lines":[_cap_widest],"font_size":_cap_fs,"font_path":FONT,"y":_cap_y,"padding":3,"scale":CAPTION_POP},
      {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":1064,"padding":0},
      {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1152,"padding":0},
