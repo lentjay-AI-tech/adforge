@@ -339,11 +339,14 @@ def render(v, out, image="", seconds=None):
         f"drawbox=x='mod(t*80+700,1500)-300':y=0:w=70:h=1920:color=white@0.06:t=fill",
         # scene-cut flash bar every 2.5s
         f"drawbox=x=0:y=700:w=1080:h=10:color={acc}@0.85:t=fill:enable='lt(mod(t,2.5),0.18)'",
-        # bobbing headline
-        f"drawtext=fontfile={FONT}:text='{_esc(head)}':fontsize={_head_fs}:fontcolor={acc}:x=(w-text_w)/2:y='225+14*sin(t*5)':line_spacing=14",
+        # bobbing headline: ONE drawtext PER LINE (2026-12-28 QA Daniel
+        # Okafor: literal newline in drawtext text renders tofu box on
+        # GitHub ffmpeg, 3 boxes/ad job-1798467216722; pixel text-fit
+        # gate cannot see missing glyphs)
+        *[f"drawtext=fontfile={FONT}:text='{_esc(_l)}':fontsize={_head_fs}:fontcolor={acc}:x=(w-text_w)/2:y='{225+_i*(_head_fs+14)}+14*sin(t*5)'" for _i,_l in enumerate(_head_lines)],
         f"ass={assf}",
         f"drawbox=x=90:y=760:w=900:h=420:color={acc}@0.16:t=fill",
-        f"drawtext=fontfile={FONT}:text='{_esc(chr(10).join(_prod_lines))}':fontsize={_prod_fs}:fontcolor=white:x=(w-text_w)/2:y='840+8*sin(t*4+1)':line_spacing=12",
+        *[f"drawtext=fontfile={FONT}:text='{_esc(_l)}':fontsize={_prod_fs}:fontcolor=white:x=(w-text_w)/2:y='{840+_i*(_prod_fs+12)}+8*sin(t*4+1)'" for _i,_l in enumerate(_prod_lines)],
         f"drawtext=fontfile={FONT}:text='FREE SCORE + FIX LIST':fontsize={_sub_fs}:fontcolor={acc}:x=(w-text_w)/2:y=1030",
         # rotating enticement badge, changes every ~3s
         *[f"drawtext=fontfile={FONT}:text='{b}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(badge)],
@@ -353,6 +356,8 @@ def render(v, out, image="", seconds=None):
         f"box=1:boxcolor={acc}:boxborderw=30:x=(w-text_w)/2:y='1665+16*abs(sin(t*4.5))'"]
     base=f"color=c={bg}:s=540x960:r=24:d={dur}"
     inputs=["-f","lavfi","-i",base]
+    if any("\\n" in _f or chr(10) in _f for _f in vf):
+        raise RuntimeError("TEXT GLYPH GATE SEND_BACK newline in drawtext filter (tofu box); one drawtext per line")
     chain="scale=1080:1920,"+",".join(vf)
     if False and image and Path(image).exists():
         inputs+=["-loop","1","-i",image]
