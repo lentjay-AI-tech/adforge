@@ -41,7 +41,7 @@ if job.exists():
     assert len(data["variants"]) == 3
     for var in data["variants"]:
         o = engine.offer_text(var, data["product"])
-        assert o["sub"] == "$299 — A DAILY SYSTEM FOR FOCUS AND STRENGTH", o  # duplicate-center cure: name only on product line
+        assert o["sub"] == "$299 — DAILY DISCIPLINE SYSTEM", o  # duplicate-center cure: name only on product line
         assert "FREE" not in " ".join([o["sub"]] + o["badge"]), o
     print("PASS job-1798549369177 packet 3/3 offer text $299")
 

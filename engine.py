@@ -316,7 +316,7 @@ def offer_text(v, product=None):
         # sub carries price + benefit only, never the name again.
         benefit = str(prod.get("benefit") or "").strip()
         sub = f"{price} \u2014 {benefit.upper()}" if benefit else price
-        if len(sub) > 44:
+        if len(sub) > 34:  # phone-readable floor: long benefit sub shrinks below 10px@390
             sub = f"{price} \u2014 DAILY DISCIPLINE SYSTEM"
         badge = ["WATCH THIS", price, "SEE HOW IT WORKS", "TAP THE LINK"]
     elif free:
@@ -604,7 +604,7 @@ def _plate(v, scene, head_lines, head_fs, prod_lines, prod_fs, sub, sub_fs, acc_
     d = ImageDraw.Draw(im, "RGBA")
     for i in range(120):  # vignette into lower strip
         d.line([(0, 1052 - i), (W, 1052 - i)], fill=(6, 18, 31, int(160 * (1 - i / 120))))
-    d.rectangle([0, 446, W, 452], fill=acc); d.rectangle([0, 1052, W, 1058], fill=acc)
+    d.rectangle([90, 446, W-90, 452], fill=acc); d.rectangle([90, 1052, W-90, 1058], fill=acc)  # inset: pixel ink gate safe margins
     if scene["punch"]:  # pattern interrupt border
         d.rectangle([10, 462, W - 10, 1042], outline=acc, width=10)
     if scene["product_card"]:
@@ -718,7 +718,7 @@ def render(v, out, image="", seconds=None, product=None):
     seg=dur/len(scenes)
     overlay=[f"ass={assf}",
         # cut flash pattern interrupt at every scene change
-        f"drawbox=x=0:y=446:w=1080:h=8:color={acc}:t=fill:enable='lt(mod(t,{seg:.3f}),0.14)'",
+        f"drawbox=x=90:y=446:w=900:h=8:color={acc}:t=fill:enable='lt(mod(t,{seg:.3f}),0.14)'",
         *[f"drawtext=fontfile={FONT}:text='{_esc(b)}':fontsize={_badge_fs}:fontcolor=black:box=1:boxcolor=white:boxborderw=18:x=(w-text_w)/2:y=1210:enable='between(mod(t,12),{i*3},{i*3+3})'" for i,b in enumerate(_badge)],
         f"drawbox=x=0:y=1860:w='max(2,1080*t/{dur})':h=18:color={acc}:t=fill",
         f"drawtext=fontfile={FONT}:text='{_esc(v['cta'].upper())}':fontsize={_cta_fs}:fontcolor=black:"
