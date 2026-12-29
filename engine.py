@@ -350,48 +350,92 @@ def _speech_segments(voice, vdur):
     if cur < vdur: segs.append((cur, vdur))
     return [(a, b) for a, b in segs if b - a > 0.03]
 
+def _phrase_segments(phrases, segs):
+    """Partition detected speech segments contiguously among phrases
+    (cure2, Varda SEND_BACK 2026-12-29): DP minimizing phrase speech
+    duration vs char-weighted expectation + onset vs nominal start,
+    rewarding a real pause at the phrase boundary. Returns list of
+    (first_seg_idx, end_seg_idx) per phrase, >=1 segment each."""
+    P, S = len(phrases), len(segs)
+    weights = [sum(len(w) + 2 for w in ph["text"].split()) or 1 for ph in phrases]
+    total = sum(b - a for a, b in segs)
+    exp = [total * w / sum(weights) for w in weights]
+    nominal, acc = [], 0.0
+    for i, ph in enumerate(phrases):
+        nominal.append(float(ph.get("start", acc))); acc += exp[i]
+    INF = float("inf")
+    dp = [[INF] * (S + 1) for _ in range(P + 1)]
+    par = [[None] * (S + 1) for _ in range(P + 1)]
+    dp[0][0] = 0.0
+    for i in range(P):
+        for j in range(S):
+            if dp[i][j] == INF:
+                continue
+            dur = 0.0
+            for k in range(j, S - (P - i - 1)):
+                dur += segs[k][1] - segs[k][0]
+                gap = segs[k + 1][0] - segs[k][1] if k + 1 < S else 0.0
+                cost = (dp[i][j] + ((dur - exp[i]) / max(exp[i], 0.35)) ** 2
+                        + ((segs[j][0] - nominal[i]) / 2.0) ** 2
+                        - (2.0 * min(gap, 1.0) if i < P - 1 else 0.0))
+                if cost < dp[i + 1][k + 1]:
+                    dp[i + 1][k + 1] = cost; par[i + 1][k + 1] = j
+    bounds, k = [], S
+    for i in range(P, 0, -1):
+        j = par[i][k]; bounds.append((j, k)); k = j
+    return bounds[::-1]
+
 def retime_cues(phrases, voice, vdur):
-    """Silence-aware caption cues, NEVER ahead of speech (Varda
-    SEND_BACK 2026-12-29: word-proportional timing ran 0.32-0.51s
-    ahead; 10ms cue overlaps). Words map char-weighted onto the
-    speech-only timeline of the real voice file, +60ms guard, cues
-    grouped <=4 words within a phrase, ends clamped >=20ms before
-    the next cue start (no overlap, monotonic)."""
-    groups = []
-    for ph in phrases:
-        words = ph["text"].split()
-        for i in range(0, len(words), 4):
-            groups.append(words[i:i+4])
-    flat = [w for grp in groups for w in grp]
+    """Phrase-anchored caption cues, NEVER ahead of speech (cure2,
+    Varda SEND_BACK 2026-12-29 6/6: global char-weighted map put
+    phrase-initial cues 0.18-0.63s ahead, inside pauses). Detected
+    speech segments are partitioned among phrases; each phrase's
+    first cue is anchored to its detected speech onset +60ms and
+    words map char-weighted within that phrase's segments only.
+    Ends clamped >=20ms before the next cue (no overlap)."""
+    import math
     segs = _speech_segments(voice, vdur)
-    total_speech = sum(b - a for a, b in segs)
-    if not flat or total_speech < 1:
+    if not phrases or sum(b - a for a, b in segs) < 1:
         raise RuntimeError("CAPTION GATE SEND_BACK no speech segments in voice file")
-    weights = [len(w) + 2 for w in flat]
-    wsum = sum(weights)
-    def at(speech_t):
-        for a, b in segs:
-            if speech_t <= b - a: return a + speech_t
-            speech_t -= b - a
-        return segs[-1][1]
-    onsets, acc = [], 0
-    for w in weights:
-        onsets.append(at(total_speech * acc / wsum)); acc += w
-    word_end = onsets[1:] + [segs[-1][1]]
-    cues, idx = [], 0
-    for grp in groups:
-        start = onsets[idx] + 0.06  # guard: never ahead of the word
-        end = word_end[idx + len(grp) - 1]
-        cues.append({"start": round(start, 2),
-                     "end": round(max(end, start + 0.2), 2),
-                     "text": " ".join(grp)})
-        idx += len(grp)
+    if len(segs) < len(phrases):
+        raise RuntimeError("CAPTION GATE SEND_BACK fewer speech segments "
+                           f"({len(segs)}) than phrases ({len(phrases)}); cannot anchor")
+    cues = []
+    for ph, (j, k) in zip(phrases, _phrase_segments(phrases, segs)):
+        psegs = segs[j:k]
+        onset = psegs[0][0]
+        words = ph["text"].split()
+        weights = [len(w) + 2 for w in words]
+        wsum = sum(weights)
+        pspeech = sum(b - a for a, b in psegs)
+        def at(speech_t, psegs=psegs):
+            for a, b in psegs:
+                if speech_t <= b - a:
+                    return a + speech_t
+                speech_t -= b - a
+            return psegs[-1][1]
+        onsets, acc = [], 0
+        for w in weights:
+            onsets.append(at(pspeech * acc / wsum)); acc += w
+        word_end = onsets[1:] + [psegs[-1][1]]
+        for i in range(0, len(words), 4):
+            grp = words[i:i + 4]
+            # phrase-initial cue: exactly onset+60ms (ceil to cs so
+            # rounding can never pull it ahead); later cues +60ms
+            # after their mapped word onset within the phrase
+            raw = onset + 0.06 if i == 0 else onsets[i] + 0.06
+            start = math.ceil(raw * 100) / 100
+            end = word_end[i + len(grp) - 1]
+            cues.append({"start": round(start, 2),
+                         "end": round(max(end, start + 0.2), 2),
+                         "text": " ".join(grp)})
     for i in range(len(cues) - 1):  # no overlap: >=20ms gap
-        if cues[i]["end"] > cues[i+1]["start"] - 0.02:
-            cues[i]["end"] = round(cues[i+1]["start"] - 0.02, 2)
+        if cues[i]["end"] > cues[i + 1]["start"] - 0.02:
+            cues[i]["end"] = round(cues[i + 1]["start"] - 0.02, 2)
         if cues[i]["end"] <= cues[i]["start"]:
             cues[i]["end"] = round(cues[i]["start"] + 0.1, 2)
-    if cues: cues[-1]["end"] = round(min(cues[-1]["end"], vdur), 2)
+    if cues:
+        cues[-1]["end"] = round(min(cues[-1]["end"], vdur), 2)
     return cues
 
 def render(v, out, image="", seconds=None, product=None):
@@ -406,7 +450,7 @@ def render(v, out, image="", seconds=None, product=None):
     # no overlap); word-proportional phrase timing is SEND_BACK.
     cues=retime_cues(v["voice_evidence"]["phrases"], voice, vdur)
     v["captions"]=cues
-    v["caption_timing"]={"method":"silencedetect speech-segment char-weighted word map +60ms guard, ends >=20ms before next cue","cues":len(cues)}
+    v["caption_timing"]={"method":"phrase-anchored: segments partitioned per phrase, first cue = detected onset+60ms, words mapped within phrase only, ends >=20ms before next cue","cues":len(cues)}
     bg,acc=PALETTES[int(v["id"],16)%len(PALETTES)]
     # TEXT-FIT GATE (owner 2026-12-28 v6 words cut off, score 94):
     # autofit every burned-in block (measured bbox + padding both

@@ -65,6 +65,21 @@ for job in ("job-1798549369177", "job-1798467216722"):
             in_speech = any(a - 0.001 <= c["start"] <= b + 0.35 for a, b in segs)
             assert in_speech, (job, v["id"], c, segs[:3])
         assert cues[-1]["end"] <= vdur + 0.01
+        # cure2 prevention (Varda SEND_BACK 6/6): every phrase-initial
+        # cue anchored >= detected phrase onset +0.04 (engine: +0.06),
+        # and its start lands on a detected segment onset +~0.06,
+        # never inside a preceding pause
+        bounds = engine._phrase_segments(ve["phrases"], segs)
+        idx, worst = 0, 9e9
+        for ph, (j, k) in zip(ve["phrases"], bounds):
+            onset = segs[j][0]
+            first = cues[idx]
+            assert first["start"] >= onset + 0.04, (job, v["id"], ph["text"], first, onset)
+            assert any(abs(first["start"] - 0.06 - a) <= 0.011 for a, b in segs), (job, v["id"], first, onset)
+            worst = min(worst, first["start"] - onset)
+            idx += (len(ph["text"].split()) + 3) // 4
+        assert idx == len(cues), (idx, len(cues))
+        print(f"PASS phrase-anchor {job} {v['id']} phrases={len(bounds)} min_lead={worst:.2f}s >=0.04")
         # pop fit for this variant's real widest cue
         fs = tfg.fit_font_size([c["text"] for c in cues], 68, (SAFE - 6) / 1.25, engine.FONT)
         widest = max((c["text"] for c in cues), key=lambda t: tfg.measure_line(t, fs, engine.FONT))
@@ -74,4 +89,4 @@ for job in ("job-1798549369177", "job-1798467216722"):
               f"cap_fs={fs} widest='{widest}' pop_margin={margin:.1f}px")
         n += 1
     assert n == 3, (job, n)
-print("ALL PASS test_caption_gate")
+print("ALL PASS test_caption_gate phrase-anchor 6/6")
