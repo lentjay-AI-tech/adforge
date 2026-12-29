@@ -630,12 +630,12 @@ def _plate(v, scene, head_lines, head_fs, prod_lines, prod_fs, sub, sub_fs, acc_
         d.text((W // 2, y), line, font=f, fill=col, anchor="ma")
         y += int(head_fs * 1.12)
     # product + sub (no duplicate center line)
-    y = 1064
+    y = 1080
     for line in prod_lines:
         f = ImageFont.truetype(FONT, prod_fs)
         d.text((W // 2, y), line, font=f, fill=(255, 255, 255), anchor="ma"); y += int(prod_fs * 1.12)
     f = ImageFont.truetype(FONT, sub_fs)
-    d.text((W // 2, 1152), sub, font=f, fill=acc, anchor="ma")
+    d.text((W // 2, 1156), sub, font=f, fill=acc, anchor="ma")
     im.save(out_path, quality=90)
     return out_path
 
@@ -662,7 +662,7 @@ def render(v, out, image="", seconds=None, product=None):
         if len(_head_lines)<=5 or _head_fs<=40: break
         _head_fs-=4
     _head_fs=text_fit_gate.fit_font_size(_head_lines,_head_fs,_tw,FONT)
-    if len(_head_lines)>=5: _head_fs=min(_head_fs,56)  # 72+5*63=387 < scene band 452
+    if len(_head_lines)>=5: _head_fs=min(_head_fs,52)  # pixel band 80+325+16=421 < scene image top 442
     if _norm_text(" ".join(_head_lines)) != _norm_text(v["hook"]):
         raise RuntimeError("VISUAL GATE SEND_BACK headline lines do not reconstruct full hook")
     _prod_lines=text_fit_gate.wrap_measured(v["product"].upper(),46,_tw,FONT)
@@ -678,8 +678,8 @@ def render(v, out, image="", seconds=None, product=None):
     _blocks=[
      {"role":"headline","lines":_head_lines,"font_size":_head_fs,"font_path":FONT,"y":80,"padding":0},
      {"role":"caption","lines":[_cap_widest],"font_size":_cap_fs,"font_path":FONT,"y":_cap_y,"padding":3,"scale":CAPTION_POP},
-     {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":1064,"padding":0},
-     {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1152,"padding":0},
+     {"role":"product","lines":_prod_lines,"font_size":_prod_fs,"font_path":FONT,"y":1080,"padding":0},
+     {"role":"sub","text":_offer["sub"],"font_size":_sub_fs,"font_path":FONT,"y":1156,"padding":0},
      {"role":"badge","lines":_badge,"alternating":True,"font_size":_badge_fs,"font_path":FONT,"y":1210,"padding":18},
      {"role":"cta","text":v["cta"].upper(),"font_size":_cta_fs,"font_path":FONT,"y":1665,"padding":30}]
     _br,_bm=text_fit_gate.check_blocks(_blocks,1080,1920)
@@ -714,7 +714,7 @@ def render(v, out, image="", seconds=None, product=None):
     for i,sc in enumerate(scenes):
         inputs+=["-loop","1","-t",f"{sc['seconds']:.3f}","-i",str(plates[i])]
         sgn=1 if i%2==0 else -1
-        filters.append(f"[{i}:v]scale=1134:2016,crop=1080:1920:x='27+{sgn*14}*(t/{sc['seconds']:.3f}-0.5)':y='48+{sgn*10}*(t/{sc['seconds']:.3f}-0.5)',fps=24,setsar=1,trim=duration={sc['seconds']:.3f},setpts=PTS-STARTPTS[s{i}]")
+        filters.append(f"[{i}:v]scale=1102:1958,crop=1080:1920:x='11+{sgn*8}*(t/{sc['seconds']:.3f}-0.5)':y=19,fps=24,setsar=1,trim=duration={sc['seconds']:.3f},setpts=PTS-STARTPTS[s{i}]")
     seg=dur/len(scenes)
     overlay=[f"ass={assf}",
         # cut flash pattern interrupt at every scene change
