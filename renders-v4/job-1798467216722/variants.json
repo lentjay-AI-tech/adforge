@@ -13,499 +13,259 @@
  },
  "variants": [
   {
-   "id": "a570350c",
-   "framework": "PAS",
-   "hook": "Wait. Small business owners \u2014 guessing why sales are flat is quietly costing you.",
-   "script": "Wait. Small business owners \u2014 guessing why sales are flat is quietly costing you. [pause 380ms] Picture it \u2014 you know, honestly, this scene. Busy all week, register still short, money leaking where you can't see it. [breath] That's the trap, honestly. It doesn't announce itself. [pause 640ms] Closed for Business Scorecard finds the cash leak and ranks the fixes \u2014 wait, I mean let me say that plainer. Um, it shows you what's *leaking*, what's working, and what you'd fix *first*. [pause 950ms] [breath] Straight questions. No fluff. Look, nothing hidden. [breath] Inside, honestly, you get the register check, your score by category, and the ranked fix list \u2014 ranked, so you're not guessing anymore. [pause 460ms] Tap the link \u2014 it's free. You know another week of guessing costs more than *looking*.",
-   "cta": "Tap the link \u2014 it's free",
-   "avatar": "owner",
-   "headline": "Wait. Small business owners \u2014 guessing why sales are flat is quietly costing you.",
-   "product": "Closed for Business Scorecard",
-   "ab_group": "A",
-   "test_variable": "hook",
-   "motion": "v6-fullbleed-presenter+per-product-ui+phrase-beat-cuts-2-4s+headline-3s+captions-60px-top-third-no-sfx",
-   "prompt_version": "adforge-v6-fullbleed-2026-12-29",
-   "captions": [
-    {
-     "start": 0.0,
-     "end": 1.54,
-     "text": "Wait. Small business owners"
-    },
-    {
-     "start": 1.54,
-     "end": 3.08,
-     "text": "\u2014 guessing why sales"
-    },
-    {
-     "start": 3.08,
-     "end": 4.62,
-     "text": "are flat is quietly"
-    },
-    {
-     "start": 4.62,
-     "end": 6.15,
-     "text": "costing you. Picture it"
-    },
-    {
-     "start": 6.15,
-     "end": 7.69,
-     "text": "\u2014 you know, honestly,"
-    },
-    {
-     "start": 7.69,
-     "end": 9.23,
-     "text": "this scene. Busy all"
-    },
-    {
-     "start": 9.23,
-     "end": 10.77,
-     "text": "week, register still short,"
-    },
-    {
-     "start": 10.77,
-     "end": 12.31,
-     "text": "money leaking where you"
-    },
-    {
-     "start": 12.31,
-     "end": 13.85,
-     "text": "can't see it. That's"
-    },
-    {
-     "start": 13.85,
-     "end": 15.38,
-     "text": "the trap, honestly. It"
-    },
-    {
-     "start": 15.38,
-     "end": 16.92,
-     "text": "doesn't announce itself. Closed"
-    },
-    {
-     "start": 16.92,
-     "end": 18.46,
-     "text": "for Business Scorecard finds"
-    },
-    {
-     "start": 18.46,
-     "end": 20.0,
-     "text": "the cash leak and"
-    },
-    {
-     "start": 20.0,
-     "end": 21.54,
-     "text": "ranks the fixes \u2014"
-    },
-    {
-     "start": 21.54,
-     "end": 23.08,
-     "text": "wait, I mean let"
-    },
-    {
-     "start": 23.08,
-     "end": 24.62,
-     "text": "me say that plainer."
-    },
-    {
-     "start": 24.62,
-     "end": 26.15,
-     "text": "Um, it shows you"
-    },
-    {
-     "start": 26.15,
-     "end": 27.69,
-     "text": "what's leaking, what's working,"
-    },
-    {
-     "start": 27.69,
-     "end": 29.23,
-     "text": "and what you'd fix"
-    },
-    {
-     "start": 29.23,
-     "end": 30.77,
-     "text": "first. Straight questions. No"
-    },
-    {
-     "start": 30.77,
-     "end": 32.31,
-     "text": "fluff. Look, nothing hidden."
-    },
-    {
-     "start": 32.31,
-     "end": 33.85,
-     "text": "Inside, honestly, you get"
-    },
-    {
-     "start": 33.85,
-     "end": 35.38,
-     "text": "the register check, your"
-    },
-    {
-     "start": 35.38,
-     "end": 36.92,
-     "text": "score by category, and"
-    },
-    {
-     "start": 36.92,
-     "end": 38.46,
-     "text": "the ranked fix list"
-    },
-    {
-     "start": 38.46,
-     "end": 40.0,
-     "text": "\u2014 ranked, so you're"
-    },
-    {
-     "start": 40.0,
-     "end": 41.54,
-     "text": "not guessing anymore. Tap"
-    },
-    {
-     "start": 41.54,
-     "end": 43.08,
-     "text": "the link \u2014 it's"
-    },
-    {
-     "start": 43.08,
-     "end": 44.62,
-     "text": "free. You know another"
-    },
-    {
-     "start": 44.62,
-     "end": 46.15,
-     "text": "week of guessing costs"
-    },
-    {
-     "start": 46.15,
-     "end": 47.31,
-     "text": "more than looking."
-    }
-   ],
-   "score": {
-    "hook": 95,
-    "script": 96,
-    "cta": 95,
-    "captions": 94,
-    "offer": 96,
-    "retention": 96,
-    "brand_fit": 95,
-    "ctr_curiosity": 92,
-    "liveliness": 95,
-    "specificity": 96,
-    "human_ness": 90.6,
-    "overall": 95,
-    "kind": "script_precheck_not_final",
-    "verdict": "PRECHECK_PASS"
-   },
-   "voice_evidence": {
-    "engine": "muse:/opt/hatch/bin/tts",
-    "voice_id": "avocado_v2:vincent",
-    "voice_name": "avocado_v2:vincent",
-    "avatar": "owner",
-    "route_id": "adforge-cinematic-v5-muse-voice",
-    "synth_mode": "single_pass",
-    "per_phrase_synth": false,
-    "edge_tts_used": false,
-    "phrases": [
-     {
-      "text": "Wait.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 280,
-      "emphasis": false,
-      "start": 0.0,
-      "speech_sec": 0.382
-     },
-     {
-      "text": "Small business owners \u2014 guessing why sales are flat is quietly costing you.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 380,
-      "emphasis": false,
-      "start": 0.382,
-      "speech_sec": 4.967
-     },
-     {
-      "text": "Picture it \u2014 you know, honestly, this scene.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 340,
-      "emphasis": false,
-      "start": 5.35,
-      "speech_sec": 3.057
-     },
-     {
-      "text": "Busy all week, register still short, money leaking where you can't see it.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 520,
-      "emphasis": false,
-      "start": 8.407,
-      "speech_sec": 4.967
-     },
-     {
-      "text": "That's the trap, honestly.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 280,
-      "emphasis": false,
-      "start": 13.374,
-      "speech_sec": 1.528
-     },
-     {
-      "text": "It doesn't announce itself.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 640,
-      "emphasis": false,
-      "start": 14.902,
-      "speech_sec": 1.528
-     },
-     {
-      "text": "Closed for Business Scorecard finds the cash leak and ranks the fixes \u2014 wait, I mean let me say that plainer.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 340,
-      "emphasis": false,
-      "start": 16.431,
-      "speech_sec": 8.024
-     },
-     {
-      "text": "Um, it shows you what's leaking, what's working, and what you'd fix first.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 950,
-      "emphasis": true,
-      "start": 24.455,
-      "speech_sec": 4.967
-     },
-     {
-      "text": "Straight questions.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 280,
-      "emphasis": false,
-      "start": 29.423,
-      "speech_sec": 0.764
-     },
-     {
-      "text": "No fluff.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 420,
-      "emphasis": false,
-      "start": 30.187,
-      "speech_sec": 0.764
-     },
-     {
-      "text": "Look, nothing hidden.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 350,
-      "emphasis": false,
-      "start": 30.951,
-      "speech_sec": 1.146
-     },
-     {
-      "text": "Inside, honestly, you get the register check, your score by category, and the ranked fix list \u2014 ranked, so you're not guessing anymore.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 460,
-      "emphasis": false,
-      "start": 32.098,
-      "speech_sec": 8.789
-     },
-     {
-      "text": "Tap the link \u2014 it's free.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 280,
-      "emphasis": false,
-      "start": 40.886,
-      "speech_sec": 2.293
-     },
-     {
-      "text": "You know another week of guessing costs more than looking.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 120,
-      "emphasis": true,
-      "start": 43.179,
-      "speech_sec": 3.821
-     }
-    ],
-    "script_hash": "b5b368f739264356c815f908c71eb2949055fe483e74da81c4ec3f614095c5ed"
-   }
-  },
-  {
-   "id": "646d56cd",
+   "id": "5f5cf3e2",
    "framework": "comparison",
    "hook": "Your competitor just fixed this. You haven't. Yet.",
-   "script": "Your competitor just fixed this. You haven't. Yet. [pause 375ms] The old way? Slow. Vague. Expensive \u2014 wait, you'd feel every bit of it. [breath] Closed for Business Scorecard? Well \u2014 specific. *Ranked*. And honestly, it doesn't make you sit through a pitch to find out where you stand. You get the register check, your score by category, and the ranked fix list, honestly. [breath] [pause 645ms] You'd get a clear score and fix list, plus a first move you'd make today, um, because, you know, it's already in order, in the order that actually pays back. [pause 950ms] That's the difference nobody shows you \u2014 scratch that, nobody *wants* to show you. [breath] Tap the link \u2014 it's free. So, um, see the *difference* yourself before another week *leaks* away. [pause 465ms]",
+   "script": "Your competitor just fixed this. You haven't. Yet. [pause 375ms] The old way? Honestly? Slow. Vague. Expensive \u2014 wait, you'd feel every bit of it, week after week. [breath] Closed for Business Scorecard? *Specific*. *Ranked*. And it doesn't make you sit through a pitch to find out where you stand. Here's what changes. Um, you get the register check, your score by category, and the ranked fix list, honestly. [breath] [pause 645ms] You'd get a clear score and fix list, plus a *first* move you'd make *today*, because it's already in order, in the order that actually pays back. [pause 950ms] That's the difference nobody shows you \u2014 scratch that, nobody *wants* to show you. [breath] [breath] You know, Tap the link \u2014 it's free. See the *difference* yourself, honestly, before another week slips away. [pause 465ms]",
    "cta": "Tap the link \u2014 it's free",
    "avatar": "owner",
    "headline": "Your competitor just fixed this. You haven't. Yet.",
    "product": "Closed for Business Scorecard",
+   "deliverables": "the register check, your score by category, and the ranked fix list",
    "ab_group": "B",
    "test_variable": "cta+motion",
-   "motion": "v6-fullbleed-presenter+per-product-ui+phrase-beat-cuts-2-4s+headline-3s+captions-60px-top-third-no-sfx",
-   "prompt_version": "adforge-v6-fullbleed-2026-12-29",
+   "motion": "v7-owner-contained+pan-zoom+ui-synced-to-spoken-feature+hook-first-cta-reveal+captions-0.4-1.8s-face-clear-no-sfx",
+   "prompt_version": "adforge-v7-2026-12-29",
    "captions": [
     {
-     "start": 0.0,
-     "end": 1.54,
-     "text": "Your competitor just fixed"
+     "start": 0.11,
+     "end": 1.33,
+     "text": "Your competitor just"
     },
     {
-     "start": 1.54,
-     "end": 3.08,
-     "text": "this. You haven't. Yet."
+     "start": 1.35,
+     "end": 2.19,
+     "text": "fixed this."
     },
     {
-     "start": 3.08,
-     "end": 4.62,
-     "text": "The old way? Slow."
+     "start": 2.21,
+     "end": 3.01,
+     "text": "You haven't."
     },
     {
-     "start": 4.62,
-     "end": 6.15,
-     "text": "Vague. Expensive \u2014 wait,"
+     "start": 3.03,
+     "end": 3.74,
+     "text": "Yet."
     },
     {
-     "start": 6.15,
-     "end": 7.69,
+     "start": 4.13,
+     "end": 5.27,
+     "text": "The"
+    },
+    {
+     "start": 5.29,
+     "end": 6.43,
+     "text": "old"
+    },
+    {
+     "start": 6.45,
+     "end": 7.91,
+     "text": "way?"
+    },
+    {
+     "start": 8.1,
+     "end": 8.98,
+     "text": "Honestly?"
+    },
+    {
+     "start": 9.0,
+     "end": 10.8,
+     "text": "Slow."
+    },
+    {
+     "start": 11.62,
+     "end": 13.33,
+     "text": "Vague."
+    },
+    {
+     "start": 13.41,
+     "end": 13.81,
+     "text": "Expensive \u2014 wait,"
+    },
+    {
+     "start": 13.83,
+     "end": 14.23,
      "text": "you'd feel every bit"
     },
     {
-     "start": 7.69,
-     "end": 9.23,
-     "text": "of it. Closed for"
+     "start": 14.25,
+     "end": 14.65,
+     "text": "of it, week after"
     },
     {
-     "start": 9.23,
-     "end": 10.77,
-     "text": "Business Scorecard? Well \u2014"
+     "start": 14.67,
+     "end": 15.07,
+     "text": "week."
     },
     {
-     "start": 10.77,
-     "end": 12.31,
-     "text": "specific. Ranked. And honestly,"
+     "start": 15.17,
+     "end": 15.79,
+     "text": "Closed"
     },
     {
-     "start": 12.31,
-     "end": 13.85,
-     "text": "it doesn't make you"
+     "start": 15.81,
+     "end": 16.99,
+     "text": "for Business"
     },
     {
-     "start": 13.85,
-     "end": 15.38,
-     "text": "sit through a pitch"
+     "start": 17.01,
+     "end": 18.57,
+     "text": "Scorecard?"
     },
     {
-     "start": 15.38,
-     "end": 16.92,
-     "text": "to find out where"
+     "start": 19.09,
+     "end": 20.89,
+     "text": "Specific."
     },
     {
-     "start": 16.92,
-     "end": 18.46,
-     "text": "you stand. You get"
+     "start": 23.9,
+     "end": 25.55,
+     "text": "Ranked."
     },
     {
-     "start": 18.46,
-     "end": 20.0,
-     "text": "the register check, your"
+     "start": 25.57,
+     "end": 25.97,
+     "text": "And it doesn't make"
     },
     {
-     "start": 20.0,
-     "end": 21.54,
-     "text": "score by category, and"
+     "start": 25.99,
+     "end": 26.39,
+     "text": "you sit through a"
     },
     {
-     "start": 21.54,
-     "end": 23.08,
-     "text": "the ranked fix list,"
+     "start": 26.41,
+     "end": 26.81,
+     "text": "pitch to find out"
     },
     {
-     "start": 23.08,
-     "end": 24.62,
-     "text": "honestly. You'd get a"
+     "start": 26.83,
+     "end": 27.23,
+     "text": "where you stand."
     },
     {
-     "start": 24.62,
-     "end": 26.15,
-     "text": "clear score and fix"
+     "start": 27.25,
+     "end": 27.82,
+     "text": "Here's"
     },
     {
-     "start": 26.15,
-     "end": 27.69,
-     "text": "list, plus a first"
+     "start": 27.84,
+     "end": 29.36,
+     "text": "what changes."
     },
     {
-     "start": 27.69,
-     "end": 29.23,
-     "text": "move you'd make today,"
+     "start": 29.47,
+     "end": 29.88,
+     "text": "Um, you get the"
     },
     {
-     "start": 29.23,
-     "end": 30.77,
-     "text": "um, because, you know,"
+     "start": 29.9,
+     "end": 30.3,
+     "text": "register check, your"
     },
     {
-     "start": 30.77,
-     "end": 32.31,
-     "text": "it's already in order,"
+     "start": 30.32,
+     "end": 30.82,
+     "text": "score by category,"
     },
     {
-     "start": 32.31,
-     "end": 33.85,
-     "text": "in the order that"
+     "start": 30.84,
+     "end": 31.38,
+     "text": "and the ranked fix"
     },
     {
-     "start": 33.85,
-     "end": 35.38,
-     "text": "actually pays back. That's"
+     "start": 31.4,
+     "end": 33.03,
+     "text": "list, honestly."
     },
     {
-     "start": 35.38,
-     "end": 36.92,
-     "text": "the difference nobody shows"
+     "start": 33.11,
+     "end": 33.51,
+     "text": "You'd get a clear"
     },
     {
-     "start": 36.92,
-     "end": 38.46,
-     "text": "you \u2014 scratch that,"
+     "start": 33.53,
+     "end": 33.93,
+     "text": "score and fix list,"
     },
     {
-     "start": 38.46,
-     "end": 40.0,
-     "text": "nobody wants to show"
+     "start": 33.95,
+     "end": 34.35,
+     "text": "plus a first move"
     },
     {
-     "start": 40.0,
-     "end": 41.54,
-     "text": "you. Tap the link"
+     "start": 34.37,
+     "end": 34.77,
+     "text": "you'd make today,"
     },
     {
-     "start": 41.54,
-     "end": 43.08,
-     "text": "\u2014 it's free. So,"
+     "start": 34.79,
+     "end": 35.19,
+     "text": "because it's already"
     },
     {
-     "start": 43.08,
-     "end": 44.62,
-     "text": "um, see the difference"
+     "start": 35.21,
+     "end": 35.61,
+     "text": "in order, in the"
     },
     {
-     "start": 44.62,
-     "end": 46.15,
-     "text": "yourself before another week"
+     "start": 35.63,
+     "end": 36.03,
+     "text": "order that actually"
     },
     {
-     "start": 46.15,
-     "end": 47.05,
-     "text": "leaks away."
+     "start": 36.05,
+     "end": 36.45,
+     "text": "pays back. That's the"
+    },
+    {
+     "start": 36.47,
+     "end": 37.77,
+     "text": "difference nobody"
+    },
+    {
+     "start": 37.85,
+     "end": 38.67,
+     "text": "shows you \u2014 scratch"
+    },
+    {
+     "start": 38.71,
+     "end": 39.58,
+     "text": "that, nobody wants"
+    },
+    {
+     "start": 39.6,
+     "end": 40.5,
+     "text": "to show you."
+    },
+    {
+     "start": 41.14,
+     "end": 41.82,
+     "text": "You know, Tap the"
+    },
+    {
+     "start": 41.84,
+     "end": 43.01,
+     "text": "link \u2014 it's free."
+    },
+    {
+     "start": 43.27,
+     "end": 44.59,
+     "text": "See the difference"
+    },
+    {
+     "start": 44.61,
+     "end": 45.32,
+     "text": "yourself, honestly,"
+    },
+    {
+     "start": 45.34,
+     "end": 46.32,
+     "text": "before another week"
+    },
+    {
+     "start": 46.34,
+     "end": 47.34,
+     "text": "slips away."
     }
    ],
    "score": {
@@ -519,7 +279,7 @@
     "ctr_curiosity": 96,
     "liveliness": 97,
     "specificity": 96,
-    "human_ness": 90.6,
+    "human_ness": 91.6,
     "overall": 95,
     "kind": "script_precheck_not_final",
     "verdict": "PRECHECK_PASS"
@@ -541,7 +301,7 @@
       "gap_ms": 280,
       "emphasis": false,
       "start": 0.0,
-      "speech_sec": 1.857
+      "speech_sec": 1.89
      },
      {
       "text": "You haven't.",
@@ -549,8 +309,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 420,
       "emphasis": false,
-      "start": 1.857,
-      "speech_sec": 0.743
+      "start": 1.89,
+      "speech_sec": 0.756
      },
      {
       "text": "Yet.",
@@ -558,8 +318,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 375,
       "emphasis": false,
-      "start": 2.6,
-      "speech_sec": 0.371
+      "start": 2.645,
+      "speech_sec": 0.378
      },
      {
       "text": "The old way?",
@@ -567,323 +327,402 @@
       "pitch_factor": 1.0,
       "gap_ms": 520,
       "emphasis": false,
-      "start": 2.972,
-      "speech_sec": 1.114
+      "start": 3.023,
+      "speech_sec": 1.134
+     },
+     {
+      "text": "Honestly?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 4.157,
+      "speech_sec": 0.378
      },
      {
       "text": "Slow.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 280,
+      "gap_ms": 420,
       "emphasis": false,
-      "start": 4.086,
-      "speech_sec": 0.371
+      "start": 4.535,
+      "speech_sec": 0.378
      },
      {
       "text": "Vague.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 420,
+      "gap_ms": 340,
       "emphasis": false,
-      "start": 4.458,
-      "speech_sec": 0.371
+      "start": 4.913,
+      "speech_sec": 0.378
      },
      {
-      "text": "Expensive \u2014 wait, you'd feel every bit of it.",
+      "text": "Expensive \u2014 wait, you'd feel every bit of it, week after week.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 350,
+      "gap_ms": 520,
       "emphasis": false,
-      "start": 4.829,
-      "speech_sec": 3.343
+      "start": 5.291,
+      "speech_sec": 4.535
      },
      {
       "text": "Closed for Business Scorecard?",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 520,
-      "emphasis": false,
-      "start": 8.172,
-      "speech_sec": 1.486
-     },
-     {
-      "text": "Well \u2014 specific.",
-      "speed": 100,
-      "pitch_factor": 1.0,
       "gap_ms": 280,
       "emphasis": false,
-      "start": 9.658,
-      "speech_sec": 1.114
+      "start": 9.826,
+      "speech_sec": 1.512
+     },
+     {
+      "text": "Specific.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": true,
+      "start": 11.338,
+      "speech_sec": 0.378
      },
      {
       "text": "Ranked.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 420,
+      "gap_ms": 340,
       "emphasis": true,
-      "start": 10.773,
-      "speech_sec": 0.371
+      "start": 11.716,
+      "speech_sec": 0.378
      },
      {
-      "text": "And honestly, it doesn't make you sit through a pitch to find out where you stand.",
+      "text": "And it doesn't make you sit through a pitch to find out where you stand.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 340,
+      "gap_ms": 520,
       "emphasis": false,
-      "start": 11.144,
-      "speech_sec": 5.944
+      "start": 12.093,
+      "speech_sec": 5.669
      },
      {
-      "text": "You get the register check, your score by category, and the ranked fix list, honestly.",
+      "text": "Here's what changes.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 17.762,
+      "speech_sec": 1.134
+     },
+     {
+      "text": "Um, you get the register check, your score by category, and the ranked fix list, honestly.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 645,
       "emphasis": false,
-      "start": 17.088,
-      "speech_sec": 5.572
+      "start": 18.896,
+      "speech_sec": 6.047
      },
      {
-      "text": "You'd get a clear score and fix list, plus a first move you'd make today, um, because, you know, it's already in order, in the order that actually pays back.",
+      "text": "You'd get a clear score and fix list, plus a first move you'd make today, because it's already in order, in the order that actually pays back.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 950,
-      "emphasis": false,
-      "start": 22.66,
-      "speech_sec": 11.144
+      "emphasis": true,
+      "start": 24.943,
+      "speech_sec": 10.204
      },
      {
       "text": "That's the difference nobody shows you \u2014 scratch that, nobody wants to show you.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 420,
+      "gap_ms": 520,
       "emphasis": true,
-      "start": 33.804,
-      "speech_sec": 5.201
+      "start": 35.147,
+      "speech_sec": 5.291
      },
      {
-      "text": "Tap the link \u2014 it's free.",
+      "text": "You know, Tap the link \u2014 it's free.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 340,
+      "gap_ms": 280,
       "emphasis": false,
-      "start": 39.005,
-      "speech_sec": 2.229
+      "start": 40.437,
+      "speech_sec": 3.023
      },
      {
-      "text": "So, um, see the difference yourself before another week leaks away.",
+      "text": "See the difference yourself, honestly, before another week slips away.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 120,
       "emphasis": true,
-      "start": 41.234,
-      "speech_sec": 4.086
+      "start": 43.461,
+      "speech_sec": 3.779
      }
     ],
-    "script_hash": "cf7fe865e17c1195faba0e0ea8145255fc5f6f2e08fd5211858de810fad3bd8b"
+    "script_hash": "b4a140dab1077517ae704c5fe886b4b3ab4bfe40121a0286a317354ef8e765fa"
    }
   },
   {
-   "id": "b949bfb3",
-   "framework": "4U",
-   "hook": "3 warning signs guessing why sales are flat is about to cost you real money.",
-   "script": "3 warning signs guessing why sales are flat is about to cost you real money. [pause 360ms] Sign one \u2014 sorry, quick list \u2014 results swing and nobody knows why. Sign two? [breath] Effort's up. Payoff's, like, down \u2014 I mean, down while you're working harder than ever. [breath] Sign three, honestly. Busy all week, register still short, money leaking where you can't see it. Um. [pause 660ms] Sound familiar? Well, it should, because, you know, that's exactly who Closed for Business Scorecard was built for. [pause 950ms] You'd get the register check, your score by category, and the ranked fix list, every weak spot scored, *ranked*, honestly fixable, so you're not throwing money at the *expensive* problem. [breath] Find the leak. Fix the leak. Honestly, in that order. [pause 470ms] Tap the link \u2014 it's free now. Um, you know, don't wait. [breath] until it costs you another month of *guessing*.",
+   "id": "e5344551",
+   "framework": "UGC",
+   "hook": "POV: the leak finally has a name \u2014 and a fix.",
+   "script": "POV: the leak finally has a name \u2014 and a fix. [pause 370ms] Honestly, I expected another download that doesn't really say anything. Wrong. [breath] The questions, honestly, were about my week, my numbers, my habits \u2014 the stuff I actually lose sleep over, not generic advice. [pause 670ms] Then \u2014 [breath] there it was, I mean, right there. Weak spots \u2014 sorry, *ordered* weak spots, honestly \u2014 in plain English, by what they're costing me. [pause 950ms] I started number *one* that same week, and it wasn't even the thing I'd have guessed. [breath] Here's what I'd tell a friend. Um, Closed for Business Scorecard gave me the register check, your score by category, and the ranked fix list, and that's not hype, honestly. That's just what happened. Tap the link \u2014 it's free. [breath] Link's right there, you know. Go *look*, before you scroll past it. [pause 440ms]",
    "cta": "Tap the link \u2014 it's free",
    "avatar": "owner",
-   "headline": "3 warning signs guessing why sales are flat is about to cost you real money.",
+   "headline": "POV: the leak finally has a name \u2014 and a fix.",
    "product": "Closed for Business Scorecard",
-   "ab_group": "A",
-   "test_variable": "hook",
-   "motion": "v6-fullbleed-presenter+per-product-ui+phrase-beat-cuts-2-4s+headline-3s+captions-60px-top-third-no-sfx",
-   "prompt_version": "adforge-v6-fullbleed-2026-12-29",
+   "deliverables": "the register check, your score by category, and the ranked fix list",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "v7-owner-contained+pan-zoom+ui-synced-to-spoken-feature+hook-first-cta-reveal+captions-0.4-1.8s-face-clear-no-sfx",
+   "prompt_version": "adforge-v7-2026-12-29",
    "captions": [
     {
-     "start": 0.0,
-     "end": 1.54,
-     "text": "3 warning signs guessing"
+     "start": 0.11,
+     "end": 0.88,
+     "text": "POV: the leak"
     },
     {
-     "start": 1.54,
-     "end": 3.08,
-     "text": "why sales are flat"
+     "start": 0.9,
+     "end": 2.61,
+     "text": "finally has a name"
     },
     {
-     "start": 3.08,
-     "end": 4.62,
-     "text": "is about to cost"
+     "start": 2.63,
+     "end": 3.65,
+     "text": "\u2014 and a fix."
     },
     {
-     "start": 4.62,
-     "end": 6.15,
-     "text": "you real money. Sign"
+     "start": 4.19,
+     "end": 5.48,
+     "text": "Honestly, I expected"
     },
     {
-     "start": 6.15,
-     "end": 7.69,
-     "text": "one \u2014 sorry, quick"
+     "start": 5.5,
+     "end": 6.79,
+     "text": "another download"
     },
     {
-     "start": 7.69,
-     "end": 9.23,
-     "text": "list \u2014 results swing"
+     "start": 6.81,
+     "end": 7.79,
+     "text": "that doesn't really"
     },
     {
-     "start": 9.23,
-     "end": 10.77,
-     "text": "and nobody knows why."
+     "start": 7.81,
+     "end": 8.37,
+     "text": "say anything."
     },
     {
-     "start": 10.77,
-     "end": 12.31,
-     "text": "Sign two? Effort's up."
+     "start": 8.39,
+     "end": 9.17,
+     "text": "Wrong."
     },
     {
-     "start": 12.31,
-     "end": 13.85,
-     "text": "Payoff's, like, down \u2014"
+     "start": 9.48,
+     "end": 10.03,
+     "text": "The"
     },
     {
-     "start": 13.85,
-     "end": 15.38,
-     "text": "I mean, down while"
+     "start": 10.05,
+     "end": 11.6,
+     "text": "questions,"
     },
     {
-     "start": 15.38,
-     "end": 16.92,
-     "text": "you're working harder than"
+     "start": 11.62,
+     "end": 12.02,
+     "text": "honestly, were about"
     },
     {
-     "start": 16.92,
-     "end": 18.46,
-     "text": "ever. Sign three, honestly."
+     "start": 12.04,
+     "end": 13.47,
+     "text": "my week, my numbers,"
     },
     {
-     "start": 18.46,
-     "end": 20.0,
-     "text": "Busy all week, register"
+     "start": 13.57,
+     "end": 14.12,
+     "text": "my habits \u2014 the"
     },
     {
-     "start": 20.0,
-     "end": 21.54,
-     "text": "still short, money leaking"
+     "start": 14.14,
+     "end": 15.15,
+     "text": "stuff I actually"
     },
     {
-     "start": 21.54,
-     "end": 23.08,
-     "text": "where you can't see"
+     "start": 15.17,
+     "end": 16.39,
+     "text": "lose sleep over, not"
     },
     {
-     "start": 23.08,
-     "end": 24.62,
-     "text": "it. Um. Sound familiar?"
+     "start": 16.41,
+     "end": 17.28,
+     "text": "generic advice."
     },
     {
-     "start": 24.62,
-     "end": 26.15,
-     "text": "Well, it should, because,"
+     "start": 17.71,
+     "end": 18.42,
+     "text": "Then \u2014"
     },
     {
-     "start": 26.15,
-     "end": 27.69,
-     "text": "you know, that's exactly"
+     "start": 18.44,
+     "end": 19.78,
+     "text": "there it was, I"
     },
     {
-     "start": 27.69,
-     "end": 29.23,
-     "text": "who Closed for Business"
+     "start": 19.8,
+     "end": 20.43,
+     "text": "mean, right there."
     },
     {
-     "start": 29.23,
-     "end": 30.77,
-     "text": "Scorecard was built for."
+     "start": 20.56,
+     "end": 22.0,
+     "text": "Weak spots \u2014 sorry,"
     },
     {
-     "start": 30.77,
-     "end": 32.31,
-     "text": "You'd get the register"
+     "start": 22.02,
+     "end": 22.8,
+     "text": "ordered weak spots,"
     },
     {
-     "start": 32.31,
-     "end": 33.85,
+     "start": 22.82,
+     "end": 23.94,
+     "text": "honestly \u2014 in plain"
+    },
+    {
+     "start": 24.01,
+     "end": 25.12,
+     "text": "English, by what"
+    },
+    {
+     "start": 25.14,
+     "end": 26.75,
+     "text": "they're costing me."
+    },
+    {
+     "start": 27.26,
+     "end": 27.66,
+     "text": "I started number one"
+    },
+    {
+     "start": 27.68,
+     "end": 28.08,
+     "text": "that same week, and"
+    },
+    {
+     "start": 28.1,
+     "end": 28.5,
+     "text": "it wasn't even the"
+    },
+    {
+     "start": 28.52,
+     "end": 29.26,
+     "text": "thing I'd have"
+    },
+    {
+     "start": 29.28,
+     "end": 29.84,
+     "text": "guessed."
+    },
+    {
+     "start": 29.98,
+     "end": 31.11,
+     "text": "Here's what I'd tell"
+    },
+    {
+     "start": 31.13,
+     "end": 31.94,
+     "text": "a friend."
+    },
+    {
+     "start": 32.42,
+     "end": 33.15,
+     "text": "Um, Closed for"
+    },
+    {
+     "start": 33.17,
+     "end": 34.29,
+     "text": "Business Scorecard"
+    },
+    {
+     "start": 34.31,
+     "end": 36.05,
+     "text": "gave me the register"
+    },
+    {
+     "start": 36.17,
+     "end": 37.87,
      "text": "check, your score by"
     },
     {
-     "start": 33.85,
-     "end": 35.38,
-     "text": "category, and the ranked"
+     "start": 37.89,
+     "end": 39.32,
+     "text": "category, and the"
     },
     {
-     "start": 35.38,
-     "end": 36.92,
-     "text": "fix list, every weak"
+     "start": 39.35,
+     "end": 41.01,
+     "text": "ranked fix list, and"
     },
     {
-     "start": 36.92,
-     "end": 38.46,
-     "text": "spot scored, ranked, honestly"
+     "start": 41.05,
+     "end": 41.76,
+     "text": "that's not hype,"
     },
     {
-     "start": 38.46,
-     "end": 40.0,
-     "text": "fixable, so you're not"
+     "start": 41.78,
+     "end": 42.64,
+     "text": "honestly."
     },
     {
-     "start": 40.0,
-     "end": 41.54,
-     "text": "throwing money at the"
+     "start": 42.66,
+     "end": 43.51,
+     "text": "That's just what"
     },
     {
-     "start": 41.54,
-     "end": 43.08,
-     "text": "expensive problem. Find the"
+     "start": 43.53,
+     "end": 44.05,
+     "text": "happened."
     },
     {
-     "start": 43.08,
-     "end": 44.62,
-     "text": "leak. Fix the leak."
-    },
-    {
-     "start": 44.62,
-     "end": 46.15,
-     "text": "Honestly, in that order."
-    },
-    {
-     "start": 46.15,
-     "end": 47.69,
+     "start": 44.28,
+     "end": 44.98,
      "text": "Tap the link \u2014"
     },
     {
-     "start": 47.69,
-     "end": 49.23,
-     "text": "it's free now. Um,"
+     "start": 45.0,
+     "end": 45.71,
+     "text": "it's free."
     },
     {
-     "start": 49.23,
-     "end": 50.77,
-     "text": "you know, don't wait."
+     "start": 46.21,
+     "end": 46.7,
+     "text": "Link's right there,"
     },
     {
-     "start": 50.77,
-     "end": 52.31,
-     "text": "until it costs you"
+     "start": 46.72,
+     "end": 47.6,
+     "text": "you know."
     },
     {
-     "start": 52.31,
-     "end": 53.85,
-     "text": "another month of guessing."
+     "start": 47.75,
+     "end": 48.89,
+     "text": "Go look, before you"
+    },
+    {
+     "start": 48.91,
+     "end": 49.94,
+     "text": "scroll past it."
     }
    ],
    "score": {
-    "hook": 96,
+    "hook": 95,
     "script": 96,
     "cta": 95,
     "captions": 94,
     "offer": 96,
-    "retention": 93,
+    "retention": 96,
     "brand_fit": 95,
-    "ctr_curiosity": 94,
-    "liveliness": 97,
+    "ctr_curiosity": 92,
+    "liveliness": 95,
     "specificity": 96,
-    "human_ness": 90.4,
+    "human_ness": 90.8,
     "overall": 95,
     "kind": "script_precheck_not_final",
     "verdict": "PRECHECK_PASS"
@@ -899,160 +738,618 @@
     "edge_tts_used": false,
     "phrases": [
      {
-      "text": "3 warning signs guessing why sales are flat is about to cost you real money.",
+      "text": "POV: the leak finally has a name \u2014 and a fix.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 360,
+      "gap_ms": 370,
       "emphasis": false,
       "start": 0.0,
-      "speech_sec": 5.559
+      "speech_sec": 3.973
      },
      {
-      "text": "Sign one \u2014 sorry, quick list \u2014 results swing and nobody knows why.",
+      "text": "Honestly, I expected another download that doesn't really say anything.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 420,
       "emphasis": false,
-      "start": 5.559,
-      "speech_sec": 4.817
+      "start": 3.973,
+      "speech_sec": 3.612
      },
      {
-      "text": "Sign two?",
+      "text": "Wrong.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 350,
       "emphasis": false,
-      "start": 10.376,
-      "speech_sec": 0.741
+      "start": 7.584,
+      "speech_sec": 0.361
      },
      {
-      "text": "Effort's up.",
+      "text": "The questions, honestly, were about my week, my numbers, my habits \u2014 the stuff I actually lose sleep over, not generic advice.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 520,
+      "gap_ms": 670,
       "emphasis": false,
-      "start": 11.117,
-      "speech_sec": 0.741
+      "start": 7.946,
+      "speech_sec": 7.946
      },
      {
-      "text": "Payoff's, like, down \u2014 I mean, down while you're working harder than ever.",
+      "text": "Then \u2014",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 350,
       "emphasis": false,
-      "start": 11.858,
-      "speech_sec": 4.817
+      "start": 15.891,
+      "speech_sec": 0.722
      },
      {
-      "text": "Sign three, honestly.",
+      "text": "there it was, I mean, right there.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 420,
       "emphasis": false,
-      "start": 16.676,
-      "speech_sec": 1.112
+      "start": 16.613,
+      "speech_sec": 2.528
      },
      {
-      "text": "Busy all week, register still short, money leaking where you can't see it.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 340,
-      "emphasis": false,
-      "start": 17.787,
-      "speech_sec": 4.817
-     },
-     {
-      "text": "Um.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 660,
-      "emphasis": false,
-      "start": 22.605,
-      "speech_sec": 0.371
-     },
-     {
-      "text": "Sound familiar?",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 280,
-      "emphasis": false,
-      "start": 22.975,
-      "speech_sec": 0.741
-     },
-     {
-      "text": "Well, it should, because, you know, that's exactly who Closed for Business Scorecard was built for.",
+      "text": "Weak spots \u2014 sorry, ordered weak spots, honestly \u2014 in plain English, by what they're costing me.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 950,
-      "emphasis": false,
-      "start": 23.717,
-      "speech_sec": 5.929
-     },
-     {
-      "text": "You'd get the register check, your score by category, and the ranked fix list, every weak spot scored, ranked, honestly fixable, so you're not throwing money at the expensive problem.",
-      "speed": 100,
-      "pitch_factor": 1.0,
-      "gap_ms": 350,
       "emphasis": true,
-      "start": 29.646,
-      "speech_sec": 11.117
+      "start": 19.141,
+      "speech_sec": 6.14
      },
      {
-      "text": "Find the leak.",
+      "text": "I started number one that same week, and it wasn't even the thing I'd have guessed.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 520,
-      "emphasis": false,
-      "start": 40.763,
-      "speech_sec": 1.112
+      "emphasis": true,
+      "start": 25.281,
+      "speech_sec": 5.779
      },
      {
-      "text": "Fix the leak.",
+      "text": "Here's what I'd tell a friend.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 280,
       "emphasis": false,
-      "start": 41.875,
-      "speech_sec": 1.112
+      "start": 31.06,
+      "speech_sec": 2.167
      },
      {
-      "text": "Honestly, in that order.",
+      "text": "Um, Closed for Business Scorecard gave me the register check, your score by category, and the ranked fix list, and that's not hype, honestly.",
       "speed": 100,
       "pitch_factor": 1.0,
-      "gap_ms": 470,
+      "gap_ms": 420,
       "emphasis": false,
-      "start": 42.986,
-      "speech_sec": 1.482
+      "start": 33.227,
+      "speech_sec": 8.668
      },
      {
-      "text": "Tap the link \u2014 it's free now.",
+      "text": "That's just what happened.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 340,
       "emphasis": false,
-      "start": 44.469,
-      "speech_sec": 2.594
+      "start": 41.894,
+      "speech_sec": 1.445
      },
      {
-      "text": "Um, you know, don't wait.",
+      "text": "Tap the link \u2014 it's free.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 520,
       "emphasis": false,
-      "start": 47.063,
-      "speech_sec": 1.853
+      "start": 43.339,
+      "speech_sec": 2.167
      },
      {
-      "text": "until it costs you another month of guessing.",
+      "text": "Link's right there, you know.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 45.506,
+      "speech_sec": 1.806
+     },
+     {
+      "text": "Go look, before you scroll past it.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 120,
       "emphasis": true,
-      "start": 48.915,
-      "speech_sec": 2.965
+      "start": 47.312,
+      "speech_sec": 2.528
      }
     ],
-    "script_hash": "18319dfd93955583850355721e2043c95a5b39d8f6791792ab760ee5f9adfb2b"
+    "script_hash": "f2bda297ddfcfd87eb6839ef9f6ec7eba9474c7b1cc7a1d3349ae2b367111285"
+   }
+  },
+  {
+   "id": "33034412",
+   "framework": "BAB",
+   "hook": "What changes first? The order you fix things in.",
+   "script": "What changes first? The order you fix things in. [pause 420ms] Before? Honestly? Guessing. Hoping something sticks \u2014 I mean, hoping \u2014 hold on, hoping isn't a strategy, is it? You know it isn't. [breath] After \u2014 well, that's a clear score and fix list, with a *plan* you'd actually follow, honestly on a busy week, not some fantasy schedule you'd quit by Thursday. [pause 680ms] The bridge is Closed for Business Scorecard, and it doesn't sugarcoat it. It names what's working. It exposes what isn't. It points at the *exact* weak spot. [pause 950ms] Here's where it turns. Um, then, honestly, it hands you the register check, your score by category, and the ranked fix list, in order. *First*. Second. Third. [breath] You know, Only Free. Tap the link \u2014 it's free. [breath] Start the *after* picture today. *Someday* isn't a plan \u2014 wait, it never was. [pause 440ms]",
+   "cta": "Tap the link \u2014 it's free",
+   "avatar": "owner",
+   "headline": "What changes first? The order you fix things in.",
+   "product": "Closed for Business Scorecard",
+   "deliverables": "the register check, your score by category, and the ranked fix list",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "v7-owner-contained+pan-zoom+ui-synced-to-spoken-feature+hook-first-cta-reveal+captions-0.4-1.8s-face-clear-no-sfx",
+   "prompt_version": "adforge-v7-2026-12-29",
+   "captions": [
+    {
+     "start": 0.12,
+     "end": 1.6,
+     "text": "What changes first?"
+    },
+    {
+     "start": 1.94,
+     "end": 2.81,
+     "text": "The order you fix"
+    },
+    {
+     "start": 2.83,
+     "end": 3.67,
+     "text": "things in."
+    },
+    {
+     "start": 4.15,
+     "end": 5.78,
+     "text": "Before?"
+    },
+    {
+     "start": 5.89,
+     "end": 6.69,
+     "text": "Honestly?"
+    },
+    {
+     "start": 6.79,
+     "end": 8.59,
+     "text": "Guessing."
+    },
+    {
+     "start": 8.83,
+     "end": 9.4,
+     "text": "Hoping something"
+    },
+    {
+     "start": 9.42,
+     "end": 9.96,
+     "text": "sticks \u2014 I mean,"
+    },
+    {
+     "start": 9.98,
+     "end": 10.38,
+     "text": "hoping \u2014 hold on,"
+    },
+    {
+     "start": 10.4,
+     "end": 10.83,
+     "text": "hoping isn't a"
+    },
+    {
+     "start": 10.85,
+     "end": 12.03,
+     "text": "strategy, is it?"
+    },
+    {
+     "start": 12.25,
+     "end": 13.41,
+     "text": "You know it isn't."
+    },
+    {
+     "start": 13.85,
+     "end": 15.02,
+     "text": "After \u2014 well, that's"
+    },
+    {
+     "start": 15.04,
+     "end": 16.03,
+     "text": "a clear score and"
+    },
+    {
+     "start": 16.05,
+     "end": 17.35,
+     "text": "fix list, with a"
+    },
+    {
+     "start": 17.42,
+     "end": 18.25,
+     "text": "plan you'd actually"
+    },
+    {
+     "start": 18.27,
+     "end": 19.61,
+     "text": "follow, honestly on"
+    },
+    {
+     "start": 19.7,
+     "end": 21.41,
+     "text": "a busy week, not"
+    },
+    {
+     "start": 21.43,
+     "end": 21.89,
+     "text": "some fantasy"
+    },
+    {
+     "start": 21.91,
+     "end": 23.32,
+     "text": "schedule you'd quit"
+    },
+    {
+     "start": 23.34,
+     "end": 24.4,
+     "text": "by Thursday."
+    },
+    {
+     "start": 24.97,
+     "end": 26.22,
+     "text": "The bridge is Closed"
+    },
+    {
+     "start": 26.24,
+     "end": 26.92,
+     "text": "for Business"
+    },
+    {
+     "start": 26.94,
+     "end": 27.79,
+     "text": "Scorecard, and it"
+    },
+    {
+     "start": 27.81,
+     "end": 28.74,
+     "text": "doesn't sugarcoat"
+    },
+    {
+     "start": 28.76,
+     "end": 29.4,
+     "text": "it."
+    },
+    {
+     "start": 29.58,
+     "end": 30.58,
+     "text": "It names what's"
+    },
+    {
+     "start": 30.6,
+     "end": 31.18,
+     "text": "working."
+    },
+    {
+     "start": 31.2,
+     "end": 32.82,
+     "text": "It exposes what isn't."
+    },
+    {
+     "start": 32.84,
+     "end": 34.08,
+     "text": "It points at the"
+    },
+    {
+     "start": 34.1,
+     "end": 35.1,
+     "text": "exact weak spot."
+    },
+    {
+     "start": 35.79,
+     "end": 36.65,
+     "text": "Here's where it"
+    },
+    {
+     "start": 36.67,
+     "end": 37.07,
+     "text": "turns."
+    },
+    {
+     "start": 37.39,
+     "end": 38.29,
+     "text": "Um, then, honestly,"
+    },
+    {
+     "start": 38.31,
+     "end": 39.04,
+     "text": "it hands you the"
+    },
+    {
+     "start": 39.06,
+     "end": 39.84,
+     "text": "register"
+    },
+    {
+     "start": 39.86,
+     "end": 40.92,
+     "text": "check, your"
+    },
+    {
+     "start": 40.98,
+     "end": 42.64,
+     "text": "score by category,"
+    },
+    {
+     "start": 42.66,
+     "end": 43.5,
+     "text": "and the ranked fix"
+    },
+    {
+     "start": 43.52,
+     "end": 44.8,
+     "text": "list, in order."
+    },
+    {
+     "start": 44.82,
+     "end": 46.07,
+     "text": "First."
+    },
+    {
+     "start": 46.09,
+     "end": 46.78,
+     "text": "Second."
+    },
+    {
+     "start": 47.28,
+     "end": 48.68,
+     "text": "Third."
+    },
+    {
+     "start": 48.93,
+     "end": 50.54,
+     "text": "You know, Only Free."
+    },
+    {
+     "start": 51.11,
+     "end": 52.35,
+     "text": "Tap the link \u2014"
+    },
+    {
+     "start": 52.37,
+     "end": 53.21,
+     "text": "it's free."
+    },
+    {
+     "start": 53.37,
+     "end": 54.16,
+     "text": "Start the after"
+    },
+    {
+     "start": 54.18,
+     "end": 54.93,
+     "text": "picture today."
+    },
+    {
+     "start": 55.06,
+     "end": 55.55,
+     "text": "Someday isn't a plan"
+    },
+    {
+     "start": 55.66,
+     "end": 56.7,
+     "text": "\u2014 wait, it never was."
+    }
+   ],
+   "score": {
+    "hook": 91,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 96,
+    "human_ness": 92.7,
+    "overall": 95,
+    "kind": "script_precheck_not_final",
+    "verdict": "PRECHECK_PASS"
+   },
+   "voice_evidence": {
+    "engine": "muse:/opt/hatch/bin/tts",
+    "voice_id": "avocado_v2:vincent",
+    "voice_name": "avocado_v2:vincent",
+    "avatar": "owner",
+    "route_id": "adforge-cinematic-v5-muse-voice",
+    "synth_mode": "single_pass",
+    "per_phrase_synth": false,
+    "edge_tts_used": false,
+    "phrases": [
+     {
+      "text": "What changes first?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 1.222
+     },
+     {
+      "text": "The order you fix things in.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 1.222,
+      "speech_sec": 2.443
+     },
+     {
+      "text": "Before?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 3.665,
+      "speech_sec": 0.407
+     },
+     {
+      "text": "Honestly?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 4.072,
+      "speech_sec": 0.407
+     },
+     {
+      "text": "Guessing.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 4.479,
+      "speech_sec": 0.407
+     },
+     {
+      "text": "Hoping something sticks \u2014 I mean, hoping \u2014 hold on, hoping isn't a strategy, is it?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 4.886,
+      "speech_sec": 6.515
+     },
+     {
+      "text": "You know it isn't.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 11.401,
+      "speech_sec": 1.629
+     },
+     {
+      "text": "After \u2014 well, that's a clear score and fix list, with a plan you'd actually follow, honestly on a busy week, not some fantasy schedule you'd quit by Thursday.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 680,
+      "emphasis": true,
+      "start": 13.03,
+      "speech_sec": 11.809
+     },
+     {
+      "text": "The bridge is Closed for Business Scorecard, and it doesn't sugarcoat it.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 24.839,
+      "speech_sec": 4.886
+     },
+     {
+      "text": "It names what's working.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 29.725,
+      "speech_sec": 1.629
+     },
+     {
+      "text": "It exposes what isn't.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 31.354,
+      "speech_sec": 1.629
+     },
+     {
+      "text": "It points at the exact weak spot.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 950,
+      "emphasis": true,
+      "start": 32.983,
+      "speech_sec": 2.85
+     },
+     {
+      "text": "Here's where it turns.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 35.833,
+      "speech_sec": 1.629
+     },
+     {
+      "text": "Um, then, honestly, it hands you the register check, your score by category, and the ranked fix list, in order.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 37.462,
+      "speech_sec": 8.144
+     },
+     {
+      "text": "First.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": true,
+      "start": 45.606,
+      "speech_sec": 0.407
+     },
+     {
+      "text": "Second.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 46.013,
+      "speech_sec": 0.407
+     },
+     {
+      "text": "Third.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 46.42,
+      "speech_sec": 0.407
+     },
+     {
+      "text": "You know, Only Free.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 46.827,
+      "speech_sec": 1.629
+     },
+     {
+      "text": "Tap the link \u2014 it's free.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 48.456,
+      "speech_sec": 2.443
+     },
+     {
+      "text": "Start the after picture today.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": true,
+      "start": 50.899,
+      "speech_sec": 2.036
+     },
+     {
+      "text": "Someday isn't a plan \u2014 wait, it never was.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 52.935,
+      "speech_sec": 3.665
+     }
+    ],
+    "script_hash": "ac6d0100758c04d025d5ade82e9cf14633b07c31e428e375c21f42c8d9fcde8b"
    }
   }
  ]

@@ -1,0 +1,195 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Your competitor just fixed this.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 1.89
+  },
+  {
+   "text": "You haven't.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 1.89,
+   "speech_sec": 0.756
+  },
+  {
+   "text": "Yet.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 375,
+   "emphasis": false,
+   "start": 2.645,
+   "speech_sec": 0.378
+  },
+  {
+   "text": "The old way?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 3.023,
+   "speech_sec": 1.134
+  },
+  {
+   "text": "Honestly?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 4.157,
+   "speech_sec": 0.378
+  },
+  {
+   "text": "Slow.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 4.535,
+   "speech_sec": 0.378
+  },
+  {
+   "text": "Vague.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 4.913,
+   "speech_sec": 0.378
+  },
+  {
+   "text": "Expensive \u2014 wait, you'd feel every bit of it, week after week.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 5.291,
+   "speech_sec": 4.535
+  },
+  {
+   "text": "Closed for Business Scorecard?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 9.826,
+   "speech_sec": 1.512
+  },
+  {
+   "text": "Specific.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 11.338,
+   "speech_sec": 0.378
+  },
+  {
+   "text": "Ranked.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": true,
+   "start": 11.716,
+   "speech_sec": 0.378
+  },
+  {
+   "text": "And it doesn't make you sit through a pitch to find out where you stand.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 12.093,
+   "speech_sec": 5.669
+  },
+  {
+   "text": "Here's what changes.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 17.762,
+   "speech_sec": 1.134
+  },
+  {
+   "text": "Um, you get the register check, your score by category, and the ranked fix list, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 645,
+   "emphasis": false,
+   "start": 18.896,
+   "speech_sec": 6.047
+  },
+  {
+   "text": "You'd get a clear score and fix list, plus a first move you'd make today, because it's already in order, in the order that actually pays back.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": true,
+   "start": 24.943,
+   "speech_sec": 10.204
+  },
+  {
+   "text": "That's the difference nobody shows you \u2014 scratch that, nobody wants to show you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": true,
+   "start": 35.147,
+   "speech_sec": 5.291
+  },
+  {
+   "text": "You know, Tap the link \u2014 it's free.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 40.437,
+   "speech_sec": 3.023
+  },
+  {
+   "text": "See the difference yourself, honestly, before another week slips away.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 43.461,
+   "speech_sec": 3.779
+  }
+ ],
+ "script_hash": "b4a140dab1077517ae704c5fe886b4b3ab4bfe40121a0286a317354ef8e765fa",
+ "voice_file": "ad-5f5cf3e2.voice.mp3",
+ "voice_sha256": "6c9b6f500f179ad9d2556d33afe54f0864e47e90c8c33f13390106da9f7ff015",
+ "voice_bytes": 947151,
+ "job_id": "job-1798467216722",
+ "score": {
+  "hook": 93,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 96,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 91.6,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}
