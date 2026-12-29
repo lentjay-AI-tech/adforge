@@ -383,9 +383,12 @@ def render(v, out, image="", seconds=None):
         _m=_measure(out)
         if _m["lufs"] is not None and -14.4<=_m["lufs"]<=-13.6 and (_m["true_peak_dbtp"] or 0)<=-1.0: break
         if _try>=2 or _m["lufs"] is None: break
-        _tmp=Path(str(out)+".trim.mp4"); _g=-13.85-_m["lufs"]
+        _tmp=Path(str(out)+".trim.mp4")
+        # loudnorm (not volume+limiter, run 52424037312 LUFS -14.58):
+        # limiter squash dropped loudness below gate; loudnorm targets
+        # integrated -14 with TP ceiling in one measured pass.
         _r=subprocess.run(["ffmpeg","-nostdin","-y","-v","error","-i",str(out),
-            "-c:v","copy","-af",f"volume={_g:.2f}dB,alimiter=limit=0.70:level=false",
+            "-c:v","copy","-af","loudnorm=I=-14:TP=-2.0:LRA=11,aresample=48000",
             "-c:a","aac","-b:a","160k","-movflags","+faststart",str(_tmp)],
             capture_output=True,text=True,stdin=subprocess.DEVNULL)
         if _r.returncode or not _tmp.exists(): break
