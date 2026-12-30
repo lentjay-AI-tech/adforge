@@ -49,7 +49,7 @@ ADS=[
   ("No routine, no training, no review. Just reaction.",'dumbbell training',6388424,None),
   ("The Sovereign System maps your desk day, hour by hour.",'desk laptop notebook',4872866,'DAILY ROUTINE MAP'),
   ("Morning Checklist in the notebook, before anything else.",'notebook checklist writing pen',4872872,'MORNING CHECKLIST'),
-  ("Evening Review at the desk, honest and written.",'desk evening review papers pen',7594028,'EVENING REVIEW'),
+  ("Evening Review at the desk, honest and written.",'desk evening review planner pen',7594031,'EVENING REVIEW'),
   ("Weekly Reset, hard as training, before drift compounds.",'pull-up training',6388430,'WEEKLY RESET'),
   ("All four deliverables at your desk, $299 total.",'desk price total',5466772,'$299 TOTAL'),
   ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
