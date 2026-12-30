@@ -91,9 +91,15 @@ def enhance(ads):
             run(['ffmpeg','-y','-v','error','-ss','1.8','-i',src,'-t',f'{d+0.6:.3f}','-vf',
                  'crop=iw*0.36:ih:iw*0.47:0,scale=720:1280,fps=24,eq=saturation=1.1:contrast=1.05,unsharp=5:5:0.5,setsar=1',
                  '-an','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',tmp]); os.replace(tmp,src)
-        if vid in ('69ef1798','ff1240fe'):
+        if vid=='ff1240fe':
+            # evening planner: centre crop zoom so planner+pen fill frame above UI
+            src=clip_path(7594031); tmp=src+'.tmp.mp4'
+            run(['ffmpeg','-y','-v','error','-i',src,'-vf',
+                 'crop=ih*0.5625:ih:iw*0.22:0,scale=720:1280,fps=24,eq=saturation=1.12:contrast=1.05,unsharp=5:5:0.5,setsar=1',
+                 '-an','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',tmp]); os.replace(tmp,src)
+        if vid=='69ef1798':
             # full frame fit at top (hero nouns above UI), blurred fill below
-            src=clip_path(5466775 if vid=='69ef1798' else 7594031); tmp=src+'.tmp.mp4'
+            src=clip_path(5466775); tmp=src+'.tmp.mp4'
             run(['ffmpeg','-y','-v','error','-i',src,'-filter_complex',
                  '[0:v]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,boxblur=28:2[bg];'
                  '[0:v]scale=720:-2[fg];[bg][fg]overlay=0:30,fps=24,eq=saturation=1.12:contrast=1.05,setsar=1[v]',
