@@ -27,7 +27,7 @@ REQUIRED={
 WRITING={('f79e2737',4),('ff1240fe',4),('ff1240fe',5),('69ef1798',4)}
 FACE_BOX={  # fractions of 1080x1920 thumb, owner face/neck only (sky excluded)
  '5f5cf3e2':(.43,.42,.53,.52),'33034412':(.20,.35,.30,.43),
- 'f79e2737':(.24,.60,.36,.68),'ff1240fe':(.30,.38,.50,.54),'69ef1798':(.44,.585,.54,.655)}
+ 'f79e2737':(.24,.60,.36,.68),'ff1240fe':(.34,.43,.47,.52),'69ef1798':(.44,.585,.54,.655)}
 CLIPS=f'{ROOT}/clips'
 
 def beat_dur(ad,i): return dur(f"{ROOT}/voice/{ad['vid']}-v{i}.mp3")
