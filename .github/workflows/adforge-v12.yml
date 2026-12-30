@@ -36,5 +36,6 @@ jobs:
            if os.path.exists(f): subprocess.run(['ffmpeg','-y','-v','error','-ss','2','-i',f,'-frames:v','1','-vf','scale=270:480',f'v9/finals/candidates/{i}.jpg'])
           PY
       - run: python3 v9/build.py "${{ matrix.job }}"
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: {name: "adforge-v12-${{ matrix.job }}", path: v9/finals}

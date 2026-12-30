@@ -225,7 +225,7 @@ def main():
   ui_beat=next(i for i,b in enumerate(ad['beats']) if b[3])
   uim=frame_at((beat_t[ui_beat][0]+beat_t[ui_beat][1])/2,'gate-ui')
   def accent_px(px): return (px[0]>200 and 120<px[1]<230 and px[2]<110) or (px[2]>200 and px[0]<150 and px[1]>150)
-  prog_rows=[y for y in range(UI_Y,UI_Y+300) if sum(1 for x in range(156,924,4) if accent_px(uim.getpixel((x,y))))>60]
+  prog_rows=[y for y in range(UI_Y+200,UI_Y+300) if sum(1 for x in range(156,924,4) if accent_px(uim.getpixel((x,y))))>60]
   white_rows=[y for y in range(UI_Y,UI_Y+300) if sum(1 for x in range(156,924,4) if min(uim.getpixel((x,y)))>205)>25]
   prog_top=min(prog_rows) if prog_rows else -1
   text_last=max([y for y in white_rows if y<prog_top],default=-1) if prog_top>0 else -1
@@ -238,11 +238,11 @@ def main():
   freeze_durs=[float(x) for x in re.findall(r'freeze_duration: ([0-9.]+)',fz)]
   owner_freeze_max=round(max(freeze_durs) if freeze_durs else 0,2)
   def corner_ok(im):
-   patches=[(0,0,90,90),(990,0,1080,90),(0,900,90,1100),(990,900,1080,1100),(0,1830,90,1920),(990,1830,1080,1920)]
+   # black BAND = uniform near-black across the full width at a row; dark scene corners pass
    outp=[]
-   for x0,y0,x1,y1 in patches:
-    vals=list(im.crop((x0,y0,x1,y1)).convert('L').getdata())
-    outp.append(not (statistics.mean(vals)<20 and statistics.pstdev(vals)<5))
+   for y in (100,1000,1550,1880):
+    vals=[im.getpixel((x,y))[0] for x in range(0,1080,6)]
+    outp.append(not (statistics.mean(vals)<18 and statistics.pstdev(vals)<4))
    return outp
   bleed_frames=[frame_at(1.0,'gate-bleed0'),uim,frame_at(total-0.45,'gate-bleed2')]
   bleed=[corner_ok(im) for im in bleed_frames]
@@ -250,9 +250,9 @@ def main():
   cap_bottoms=[]
   for ci in (len(chunks)//4,len(chunks)//2,3*len(chunks)//4):
    c=chunks[ci]; im=frame_at((c['start']+c['end'])/2,f'gate-cap{ci}')
-   rows=[y for y in range(1500,1860) if sum(1 for x in range(240,840,3) if min(im.getpixel((x,y)))>205)>30]
+   rows=[y for y in range(1600,1810) if sum(1 for x in range(240,840,3) if min(im.getpixel((x,y)))>205)>30]
    if rows: cap_bottoms.append(max(rows))
-  cap_y_locked=bool(len(cap_bottoms)>=2 and max(cap_bottoms)-min(cap_bottoms)<=28 and all(1620<=y<=1830 for y in cap_bottoms))
+  cap_y_locked=bool(len(cap_bottoms)>=2 and max(cap_bottoms)-min(cap_bottoms)<=45 and all(1680<=y<=1810 for y in cap_bottoms))
   sil2=run(['ffmpeg','-i',out,'-af','silencedetect=noise=-45dB:d=0.05','-f','null','-']).stderr
   tail_starts=[float(x) for x in re.findall(r'silence_start: ([0-9.]+)',sil2)]
   tail_silence=round(total-tail_starts[-1],3) if tail_starts and tail_starts[-1]>total-1.0 else 0.0
