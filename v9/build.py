@@ -250,7 +250,7 @@ def main():
   cap_bottoms=[]
   for ci in (len(chunks)//4,len(chunks)//2,3*len(chunks)//4):
    c=chunks[ci]; im=frame_at((c['start']+c['end'])/2,f'gate-cap{ci}')
-   rows=[y for y in range(1600,1810) if sum(1 for x in range(240,840,3) if min(im.getpixel((x,y)))>205)>70]
+   rows=[y for y in range(1600,1790) if sum(1 for x in range(240,840,3) if min(im.getpixel((x,y)))>205)>70]
    if rows: cap_bottoms.append(max(rows))
   cap_y_locked=bool(len(cap_bottoms)>=2 and max(cap_bottoms)-min(cap_bottoms)<=45 and all(1680<=y<=1810 for y in cap_bottoms))
   sil2=run(['ffmpeg','-i',out,'-af','silencedetect=noise=-45dB:d=0.05','-f','null','-']).stderr
