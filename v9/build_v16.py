@@ -43,7 +43,8 @@ ROI={3:(0,.18,1,.78),4:(.04,.06,.82,.52),5:(.15,.25,.9,.75),
  6:(.08,.25,.96,.86),7:(0,.15,1,.85)}
 CHECK_ROWS=['Order the day first','Coffee, then routine','Training before desk',
  'One clear first move','Review tonight']
-SHEET=(60,140,880,960)  # x,y,w,h on 1080x1920; bottom 1100, card top 1180
+SHEET=(60,130,880,800)  # x,y,w,h on 1080x1920; bottom 930, pen band, card top 1180
+ROW_Y0,ROW_DY=185,122
 CLIPS=f'{ROOT}/clips'
 FAILURES=[]
 
@@ -79,7 +80,7 @@ def checklist_png(path,checked):
     fb='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
     d.text((48,34),'MORNING CHECKLIST',font=ImageFont.truetype(fb,54),fill=(255,255,255,255))
     for x in range(60,w-80,110): d.ellipse([x,132,x+22,154],fill=(210,205,195,255))
-    y=205
+    y=ROW_Y0
     for k,row in enumerate(CHECK_ROWS):
         d.rounded_rectangle([56,y,56+58,y+58],8,outline=(30,34,42,255),width=6,
                             fill=(255,255,255,255))
@@ -87,8 +88,8 @@ def checklist_png(path,checked):
             d.line([66,y+32,84,y+50],fill=(22,160,74,255),width=11)
             d.line([84,y+50,108,y+10],fill=(22,160,74,255),width=11)
         d.text((150,y+4),row,font=ImageFont.truetype(fb,47),fill=(28,32,40,255))
-        d.line([56,y+96,w-70,y+96],fill=(196,192,182,255),width=3)
-        y+=148
+        d.line([56,y+84,w-70,y+84],fill=(196,192,182,255),width=3)
+        y+=ROW_DY
     im.save(path)
 
 def make_composites(ad):
@@ -118,7 +119,7 @@ def make_composites(ad):
     segment(7594027,beat_dur(ad,3),clip_path(990000403),start=1.0,cx=.52,cy=.55)
     # beat4 notebook pen writing + literal checklist sheet ticking in
     d4=beat_dur(ad,4); base=f'{tmp}/b4-base.mp4'
-    segment(4928368,d4,base,start=0.6,cx=.5,cy=.58)
+    segment(4928368,d4,base,start=0.6,cx=.55,cy=.66,fh=.68)
     pngs=[]
     for k,checked in enumerate((1,2,3)):
         p=f'{tmp}/check{k}.png'; checklist_png(p,checked); pngs.append(p)
@@ -182,7 +183,7 @@ def checklist_probe(im):
     # checkbox squares at declared sheet coordinates, frame fractions
     w,h=im.size; gray=im.convert('L'); hits=[]
     for k in range(len(CHECK_ROWS)):
-        cx=(SHEET[0]+56+29)/1080; cy=(SHEET[1]+205+k*148+29)/1920
+        cx=(SHEET[0]+56+29)/1080; cy=(SHEET[1]+ROW_Y0+k*ROW_DY+29)/1920
         box=gray.crop((int(w*(cx-.055)),int(h*(cy-.035)),int(w*(cx+.055)),int(h*(cy+.035))))
         px=list(box.getdata())
         dark=sum(1 for p in px if p<90)/len(px); light=sum(1 for p in px if p>200)/len(px)
