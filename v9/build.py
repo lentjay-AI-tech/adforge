@@ -44,7 +44,7 @@ def thumb(ad,path):
  # owner only here; red parenthesized hook, NO dark band, hook clear of
  # presenter head (head top ~470), series bottom, all glyphs >=5% edge.
  base=Image.open(f"{ROOT}/{ad['base']}").convert('RGB')
- im=Image.new('RGB',(W,H),(8,10,14)); im.paste(base.resize((W,H-320)),(0,320)); d=ImageDraw.Draw(im)
+ im=Image.new('RGB',(W,H),(8,10,14)); im.paste(base.resize((W,H-360)),(0,360)); d=ImageDraw.Draw(im)
  boxes=[]; y=44
  for L in ad['thumb'].split('\n'):
   f,px=fit_font(L,W-2*SAFE-24,124,60); tw=text_w(L,f); x=(W-tw)/2
@@ -209,7 +209,7 @@ def main():
    max_silence=round(max(sild) if sild else 0,2),runtime_le40=dur(out)<=40,filler=filler,
    price_ok=('$299' in ' '.join(b[0] for b in ad['beats'])) if ad['kind']=='sov' else True,
    thumb_red_hook=tinfo['red_px']>5000,thumb_no_band=tinfo['band'] is False,
-   thumb_clear_presenter=tinfo['hook_bottom']<=320,thumb_series_bottom=tinfo['series_y']>=1650,
+   thumb_clear_presenter=tinfo['hook_bottom']<=360,thumb_series_bottom=tinfo['series_y']>=1650,
    thumb_fit=edge_ok(tinfo['boxes']),thumb_boxes=tinfo['boxes'],thumb_red_px=tinfo['red_px'])
   gates['pass']=bool(gates['dims_1080x1920'] and occ and motion>1.5 and gates['unique_slots'] and gates['literal_fit_sync']
    and gates['owner_cta_slots']==1 and gates['clip_unique_product'] and gates['pace_ok'] and gates['thumb_base_unique'] and gates['thumb_hook_bound'] and gates['ui_all4_deliverables'] and gates['ui_never_cover_face'] and gates['end_cta_literal'] and gates['literal_fit_noun_in_text'] and gates['caption_onset']<=0.4 and gates['caption_fit'] and gates['caption_sync'] and gates['ui_fit']

@@ -4,7 +4,7 @@
 # no skincare, no supermarket aisle, no bed. Final beat = owner + product + link.
 ADS=[
  dict(job='job-1798467216722',vid='5f5cf3e2',kind='cfb',thumb='(THE LEAK\nHAS A NAME)',base='bases/cfb-5f5cf3e2.jpg',beats=[
-  ("The leak has a name, and your competitor already fixed it.",'counter',13737109,None),
+  ("The leak has a name, and your competitor already fixed it.",'counter leak',13737109,None),
   ("Cards tap at the counter, but the till stays short.",'card terminal',3912850,None),
   ("Payroll is due Friday, so count the cash honestly.",'cash calculator',5466777,None),
   ("The Closed for Business Scorecard checks your register first.",'register',13736683,'REGISTER CHECK'),
@@ -19,7 +19,7 @@ ADS=[
   ("Payroll lands Friday whether the calculator likes it or not.",'calculator cash',6266262,None),
   ("The Closed for Business Scorecard checks the register first.",'register tablet',9046227,'REGISTER CHECK'),
   ("It scores every shop category so weak spots show.",'shop shelves',5707916,'SCORE BY CATEGORY'),
-  ("Then it writes your ranked fix list, payoff first.",'notebook writing',4928387,'RANKED FIX LIST'),
+  ("Then it writes your ranked fix list, payoff first.",'ranked fix list notebook',4928387,'RANKED FIX LIST'),
   ("Pick today's first move with your staff, then act.",'shop staff',5707917,'FIRST MOVE: TODAY'),
   ("Free to run. Count the cash in minutes, not months.",'cash notebook',5466765,None),
   ("Tap the link below for the free Closed for Business Scorecard.",'owner','owner',None)]),
@@ -37,7 +37,7 @@ ADS=[
   ("Drift ends here, starting when that alarm clock rings.",'alarm clock',7594018,None),
   ("Morning coffee first, then a plan, not a scroll.",'morning coffee',7594017,None),
   ("Training skipped again is drift you can measure.",'dumbbell training',6455340,None),
-  ("The Sovereign System: a Daily Routine Map for every day.",'desk notebook',4872863,'DAILY ROUTINE MAP'),
+  ("The Sovereign System: a Daily Routine Map for every day.",'daily routine map notebook',4872863,'DAILY ROUTINE MAP'),
   ("A Morning Checklist you write before the day starts.",'notebook checklist',4928379,'MORNING CHECKLIST'),
   ("An Evening Review, written at the desk, closes it.",'desk writing review',4928384,'EVENING REVIEW'),
   ("A Weekly Reset, like training, corrects course early.",'battle ropes training',6388406,'WEEKLY RESET'),
