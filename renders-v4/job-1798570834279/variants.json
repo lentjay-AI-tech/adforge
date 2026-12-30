@@ -23,8 +23,8 @@
    "deliverables": "the score, the ordered moves, and the first step",
    "ab_group": "A",
    "test_variable": "hook",
-   "motion": "v7-owner-contained+pan-zoom+ui-synced-to-spoken-feature+hook-first-cta-reveal+captions-0.4-1.8s-face-clear-no-sfx",
-   "prompt_version": "adforge-v7-2026-12-29",
+   "motion": "v8-fullbleed-unique-plates+decloned-script+caption-onset-gate+unique-ui+tight-thumb+pan-zoom-no-sfx",
+   "prompt_version": "adforge-v8-2026-12-29",
    "captions": [
     {
      "start": 0.0,
@@ -397,8 +397,8 @@
    "deliverables": "the score, the ordered moves, and the first step",
    "ab_group": "B",
    "test_variable": "cta+motion",
-   "motion": "v7-owner-contained+pan-zoom+ui-synced-to-spoken-feature+hook-first-cta-reveal+captions-0.4-1.8s-face-clear-no-sfx",
-   "prompt_version": "adforge-v7-2026-12-29",
+   "motion": "v8-fullbleed-unique-plates+decloned-script+caption-onset-gate+unique-ui+tight-thumb+pan-zoom-no-sfx",
+   "prompt_version": "adforge-v8-2026-12-29",
    "captions": [
     {
      "start": 0.0,
@@ -760,8 +760,8 @@
    "deliverables": "the score, the ordered moves, and the first step",
    "ab_group": "A",
    "test_variable": "hook",
-   "motion": "v7-owner-contained+pan-zoom+ui-synced-to-spoken-feature+hook-first-cta-reveal+captions-0.4-1.8s-face-clear-no-sfx",
-   "prompt_version": "adforge-v7-2026-12-29",
+   "motion": "v8-fullbleed-unique-plates+decloned-script+caption-onset-gate+unique-ui+tight-thumb+pan-zoom-no-sfx",
+   "prompt_version": "adforge-v8-2026-12-29",
    "captions": [
     {
      "start": 0.0,
