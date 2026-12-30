@@ -1,7 +1,6 @@
-# v13 cure (Thelma v12 SEND_BACK x5; e5344551 PASS untouched, not rendered in v13).
-# Literal noun start/mid/end per cured beat; composites 99000010x built in build_v13.py
-# from verified subclips; 990015914 = Mixkit 15914 card-at-terminal (free license,
-# credit in evidence only, never burned). Beats: (text, literal_visual_noun, clip, ui)
+# v14 cure 3 (33034412, ff1240fe, 69ef1798 only; PASS e5344551/5f5cf3e2/f79e2737 untouched, not rendered).
+# Composites 99000020x built in build_v14.py; preserved 990000102/103 rebuilt same design.
+# Beats: (text, literal_visual_noun, clip, ui)
 ADS=[
  dict(job='job-1798467216722',vid='5f5cf3e2',kind='cfb',thumb='(THE LEAK\nHAS A NAME)',base='bases/cfb-5f5cf3e2-v12.jpg',beats=[
   ("The leak has a name, and your competitor already fixed it.",'counter leak',13737109,None),
@@ -26,11 +25,11 @@ ADS=[
  dict(job='job-1798467216722',vid='33034412',kind='cfb',thumb='(FIX ORDER\nIS EVERYTHING)',base='bases/cfb-33034412-v12.jpg',beats=[
   ("Fix order is everything at this counter, starting now.",'counter staff register',9046254,None),
   ("Most owners rearrange the shop, not the costly leak.",'clothing shop',5707918,None),
-  ("Meanwhile payroll cash keeps leaving, week after week.",'payroll cash calculator',5466764,None),
-  ("The Closed for Business Scorecard checks the register first.",'cafe counter register',9046237,'REGISTER CHECK'),
+  ("Meanwhile payroll cash keeps leaving, week after week.",'payroll cash calculator',990000201,None),
+  ("The Closed for Business Scorecard checks the register first.",'register POS counter',9046233,'REGISTER CHECK'),
   ("It scores every category, from shelves to clothing racks.",'shelves clothing racks',990000102,'SCORE BY CATEGORY'),
   ("Then it ranks fixes by payoff on the calculator.",'calculator notebook',5466766,'RANKED FIX LIST'),
-  ("Start at the counter today. One move, then next.",'shop counter staff',5707939,'FIRST MOVE: TODAY'),
+  ("Start at the counter today. One move, then next.",'shop counter staff',9046255,'FIRST MOVE: TODAY'),
   ("Free, fast, and specific. Count the cash yourself.",'cash fan',5466773,None),
   ("Tap the link below for the free Closed for Business Scorecard.",'owner','owner',None)]),
  dict(job='job-1798549369177',vid='f79e2737',kind='sov',thumb='(DRIFT\nENDS HERE)',base='bases/sov-f79e2737.jpg',beats=[
@@ -46,10 +45,10 @@ ADS=[
  dict(job='job-1798549369177',vid='ff1240fe',kind='sov',thumb='(YOUR DAY\nNEEDS A SYSTEM)',base='bases/sov-ff1240fe-v12.jpg',beats=[
   ("Your day needs a system, written in this notebook.",'notebook writing',4872859,None),
   ("Morning coffee poured, alarm answered, day starts ahead.",'alarm clock coffee','plate:alarm-coffee',None),
-  ("No routine, no training, no review. Just reaction.",'dumbbell training',6388424,None),
+  ("No routine, no training, no review. Just reaction.",'dumbbell training',6455343,None),
   ("The Sovereign System maps your desk day, hour by hour.",'desk laptop notebook',4872866,'DAILY ROUTINE MAP'),
   ("Morning Checklist in the notebook, before anything else.",'notebook checklist writing pen',4872872,'MORNING CHECKLIST'),
-  ("Evening Review at the desk, honest and written.",'desk evening review planner pen',7594031,'EVENING REVIEW'),
+  ("Evening Review at the desk, honest and written.",'desk evening review planner pen',990000202,'EVENING REVIEW'),
   ("Weekly Reset, hard as training, before drift compounds.",'pull-up training',6388430,'WEEKLY RESET'),
   ("All four deliverables at your desk, $299 total.",'desk price total',5466772,'$299 TOTAL'),
   ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
@@ -59,9 +58,9 @@ ADS=[
   ("Skip the order and drift fills the gym gap.",'gym dumbbells',6455339,None),
   ("The Sovereign System maps that order at your desk daily.",'desk notebook',4872862,'DAILY ROUTINE MAP'),
   ("Morning Checklist opens the notebook. Every single day.",'morning checklist notebook writing pen',9046256,'MORNING CHECKLIST'),
-  ("Evening Review closes the laptop day, in writing.",'desk laptop review',4928386,'EVENING REVIEW'),
+  ("Evening Review closes the laptop day, in writing.",'evening review pen notebook desk',990000204,'EVENING REVIEW'),
   ("Weekly Reset fixes the weak spot, like battle ropes.",'battle ropes training',6388397,'WEEKLY RESET'),
-  ("Four deliverables, one desk system, one price: $299.",'desk planner cash dollars',5466775,'$299 TOTAL'),
+  ("Four deliverables, one desk system, one price: $299.",'desk planner cash dollars',990000203,'$299 TOTAL'),
   ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
 ]
 ACTIONS={
@@ -72,8 +71,8 @@ ACTIONS={
  'ff1240fe':['writing-list','alarm-coffee','dumbbell-stand','desk-laptop','writing-checklist','evening-writing','pullup','price-calc','owner-cta'],
  '69ef1798':['laptop-typing','coffee-training-desk','gym-walk','desk-notebook','writing-checklist','evening-close','battle-ropes','price-cash-planner','owner-cta'],
 }
-# subclips consumed by v13 composites (downloaded, never a beat slot themselves)
-CANDIDATES=[9046233,5707921,5707912,7594021,6455343,4928378,7594025,5466779]
+# subclips consumed by v14 composites (downloaded, never a beat slot themselves)
+CANDIDATES=[5707921,5707912,7594021,6455330,4928378,5466779,5466763,4928368,4872864,4872875,4872887,5466780,7594027]
 SOV_DELIVERABLES=['DAILY ROUTINE MAP','MORNING CHECKLIST','EVENING REVIEW','WEEKLY RESET']
 if __name__=='__main__':
  for kind in ('cfb','sov'):
