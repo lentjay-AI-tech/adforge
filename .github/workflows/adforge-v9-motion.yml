@@ -1,11 +1,10 @@
 name: adforge-v9-motion
 on:
-  workflow_dispatch:
-    inputs:
-      job: {required: true, type: string}
+  push: {branches: [v9-motion]}
 jobs:
   render:
     runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {job: [job-1798467216722, job-1798549369177]}}
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q pillow
@@ -25,6 +24,6 @@ jobs:
              print(i,c); break
            else: raise SystemExit(f'clip fail {i}')
           PY
-      - run: python3 v9/build.py "${{ inputs.job }}"
+      - run: python3 v9/build.py "${{ matrix.job }}"
       - uses: actions/upload-artifact@v4
-        with: {name: "adforge-v9-${{ inputs.job }}", path: v9/finals}
+        with: {name: "adforge-v9-${{ matrix.job }}", path: v9/finals}
