@@ -26,8 +26,8 @@ REQUIRED={
 }
 WRITING={('f79e2737',4),('ff1240fe',4),('ff1240fe',5),('69ef1798',4)}
 FACE_BOX={  # fractions of 1080x1920 thumb, owner face/neck only (sky excluded)
- '5f5cf3e2':(.40,.205,.52,.295),'33034412':(.42,.20,.55,.30),
- 'f79e2737':(.20,.585,.37,.70),'ff1240fe':(.30,.38,.50,.54),'69ef1798':(.42,.575,.55,.675)}
+ '5f5cf3e2':(.42,.235,.50,.285),'33034412':(.44,.22,.53,.28),
+ 'f79e2737':(.24,.60,.36,.68),'ff1240fe':(.30,.38,.50,.54),'69ef1798':(.44,.585,.54,.655)}
 CLIPS=f'{ROOT}/clips'
 
 def beat_dur(ad,i): return dur(f"{ROOT}/voice/{ad['vid']}-v{i}.mp3")
@@ -57,7 +57,7 @@ def make_composites(ads):
             d=beat_dur(ad,1); top=f'{tmp}/till-top.mp4'; bot=f'{tmp}/till-bot.mp4'
             segment(9046233,d,top,start=1.0,w=720,h=640)
             base=Image.open(f"{ROOT}/{ad['base']}").convert('RGB'); bw,bh=base.size
-            drawer=base.crop((int(bw*.10),int(bh*.70),int(bw*.82),int(bh*.93)))
+            drawer=base.crop((int(bw*.14),int(bh*.775),int(bw*.86),int(bh*.975)))
             drawer.save(f'{tmp}/drawer.jpg',quality=92)
             run(['ffmpeg','-y','-v','error','-loop','1','-framerate','24','-t',f'{d:.3f}','-i',f'{tmp}/drawer.jpg',
                  '-vf',f"scale=864:768:force_original_aspect_ratio=increase,crop=720:640:x='(in_w-out_w)*t/{d:.3f}':y='(in_h-out_h)/2',fps=24,setsar=1",
@@ -72,17 +72,10 @@ def make_composites(ads):
             for k,cid in enumerate((7594021,6455343,4928378)):
                 p=f'{tmp}/seq{k}.mp4'; segment(cid,d/3,p,start=1.0); parts.append(p)
             concat(parts,clip_path(990000103))
-        if vid=='f79e2737':  # planner (top) + US cash (bottom), both above UI card
-            d=beat_dur(ad,7); top=f'{tmp}/planner.mp4'; bot=f'{tmp}/cash.mp4'
-            segment(7594025,d,top,start=1.0,w=720,h=448)
-            segment(5466779,d,bot,start=1.0,w=720,h=448)
-            # stack 448+448, pad to 1280 with blurred extension of cash panel
-            run(['ffmpeg','-y','-v','error','-i',top,'-i',bot,'-filter_complex',
-                 '[0:v]scale=720:448:force_original_aspect_ratio=increase,crop=720:448[a];'
-                 '[1:v]scale=720:448:force_original_aspect_ratio=increase,crop=720:448[b];'
-                 '[b]scale=720:384:force_original_aspect_ratio=increase,crop=720:384,boxblur=24:2[c];'
-                 '[a][b][c]vstack=inputs=3,fps=24,setsar=1[v]','-map','[v]','-an','-c:v','libx264',
-                 '-preset','veryfast','-crf','19','-pix_fmt','yuv420p',clip_path(990000104)])
+        if vid=='f79e2737':  # planner -> US cash, halves aligned to spoken order
+            d=beat_dur(ad,7); a=f'{tmp}/planner.mp4'; b=f'{tmp}/cash.mp4'
+            segment(7594025,d/2,a,start=1.0); segment(5466779,d-d/2,b,start=1.0)
+            concat([a,b],clip_path(990000104))
 
 def enhance(ads):
     for ad in ads:
@@ -91,16 +84,16 @@ def enhance(ads):
             # register zoom: centre crop so register >=15% frame width, readable
             src=clip_path(13736683); tmp=src+'.tmp.mp4'
             run(['ffmpeg','-y','-v','error','-i',src,'-vf',
-                 'crop=iw*0.52:ih*0.52:iw*0.24:ih*0.16,scale=720:1280,fps=24,eq=saturation=1.12:contrast=1.06,unsharp=5:5:0.6,setsar=1',
+                 'crop=iw*0.38:ih*0.38:iw*0.31:ih*0.20,scale=720:1280,fps=24,eq=saturation=1.12:contrast=1.06,unsharp=5:5:0.6,setsar=1',
                  '-an','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',tmp]); os.replace(tmp,src)
             # card tap: Mixkit 15914 segment where card meets terminal, sharp crop
             src=clip_path(990015914); tmp=src+'.tmp.mp4'; d=beat_dur(ad,7)
             run(['ffmpeg','-y','-v','error','-ss','1.8','-i',src,'-t',f'{d+0.6:.3f}','-vf',
                  'crop=iw*0.36:ih:iw*0.47:0,scale=720:1280,fps=24,eq=saturation=1.1:contrast=1.05,unsharp=5:5:0.5,setsar=1',
                  '-an','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',tmp]); os.replace(tmp,src)
-        if vid=='69ef1798':
-            # price: full frame fit at top (planner notebook + US cash above UI), blurred fill below
-            src=clip_path(5466775); tmp=src+'.tmp.mp4'
+        if vid in ('69ef1798','ff1240fe'):
+            # full frame fit at top (hero nouns above UI), blurred fill below
+            src=clip_path(5466775 if vid=='69ef1798' else 7594031); tmp=src+'.tmp.mp4'
             run(['ffmpeg','-y','-v','error','-i',src,'-filter_complex',
                  '[0:v]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,boxblur=28:2[bg];'
                  '[0:v]scale=720:-2[fg];[bg][fg]overlay=0:30,fps=24,eq=saturation=1.12:contrast=1.05,setsar=1[v]',
@@ -148,6 +141,22 @@ def clean_ff_base(ad):
                 if x<w*0.37: sx,sy=min(w-1,x+110),min(h-1,y+10)
                 else: sx,sy=min(w-1,x+170),min(h-1,y+30)
                 c=sp[sx,sy]; o=px[x,y]
+                px[x,y]=tuple(round(o[i]*(1-a)+c[i]*a) for i in range(3))
+    # second pass for residual specks
+    mask2=Image.new('L',(w,h),0); mp2=mask2.load()
+    for y in range(box[1],box[3]):
+        for x in range(box[0],box[2]):
+            r,g,b=px[x,y]
+            if g>r+8 and b>g and b>70: mp2[x,y]=255
+    mask2=mask2.filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(3))
+    orig2=im.copy(); sp2=orig2.load(); ma2=mask2.load()
+    for y in range(box[1],box[3]):
+        for x in range(box[0],box[2]):
+            a=ma2[x,y]/255
+            if a>0:
+                if x<w*0.37: sx,sy=min(w-1,x+110),min(h-1,y+10)
+                else: sx,sy=min(w-1,x+170),min(h-1,y+30)
+                c=sp2[sx,sy]; o=px[x,y]
                 px[x,y]=tuple(round(o[i]*(1-a)+c[i]*a) for i in range(3))
     out='bases/sov-ff1240fe-v12-clean.jpg'; im.save(f'{ROOT}/{out}',quality=92)
     ad['base']=out; return changed
