@@ -1,122 +1,208 @@
-import subprocess,os,json,hashlib,sys
+import subprocess,os,json,hashlib,sys,re,statistics
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from scripts import ADS,CFB_CLIPS,SOV_CLIPS
 from PIL import Image,ImageDraw,ImageFont
-ROOT=os.path.dirname(os.path.abspath(__file__)); W,H=720,1280
+ROOT=os.path.dirname(os.path.abspath(__file__)); W,H=1080,1920
+SAFE=int(W*0.05)  # glyph >=5% from either edge
 PRES={'cfb':f'{ROOT}/presenter-cfb.jpg','sov':f'{ROOT}/presenter-sov.jpg'}
+FB='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 def run(c,**k):
  r=subprocess.run(c,capture_output=True,text=True,**k)
- if r.returncode: print('FAIL',c[:3],r.stderr[-800:]); raise SystemExit(1)
+ if r.returncode: print('FAIL',c[:4],r.stderr[-900:]); raise SystemExit(1)
  return r
 def dur(f): return float(run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]).stdout)
-FB='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+def fit_font(text,max_w,start,min_px=28,spacing=0):
+ d=ImageDraw.Draw(Image.new('RGB',(8,8)))
+ for px in range(start,min_px-1,-2):
+  f=ImageFont.truetype(FB,px)
+  if d.textlength(text,font=f)+spacing*max(len(text)-1,0)<=max_w: return f,px
+ raise SystemExit(f'TEXT-FIT SEND_BACK {text!r} cannot fit {max_w}px')
+def text_w(text,font,spacing=0):
+ d=ImageDraw.Draw(Image.new('RGB',(8,8)))
+ return d.textlength(text,font=font)+spacing*max(len(text)-1,0)
 def ui_png(title,sub,path,accent):
- im=Image.new('RGBA',(940,430),(8,10,14,235)); d=ImageDraw.Draw(im)
- d.rounded_rectangle([4,4,936,426],36,outline=accent,width=6)
- d.text((48,42),sub,font=ImageFont.truetype(FB,44),fill=accent)
+ # card 864 wide overlaid at x=108 (10%); inner pad 48 -> glyph edge 156px=14.4%
+ cw,ch,pad=864,400,48; max_w=cw-2*pad
+ im=Image.new('RGBA',(cw,ch),(8,10,14,235)); d=ImageDraw.Draw(im); boxes=[]
+ d.rounded_rectangle([3,3,cw-4,ch-4],36,outline=accent,width=6)
+ f,px=fit_font(sub,max_w,44); d.text((pad,36),sub,font=f,fill=accent)
+ boxes.append([108+pad,110+36,round(text_w(sub,f)),px])
  words=title.split(); lines=[]; cur=''
  for w in words:
-  if len(cur+' '+w)>18: lines.append(cur);cur=w
-  else: cur=(cur+' '+w).strip()
- lines.append(cur)
- y=118
- for L in lines[:2]: d.text((48,y),L,font=ImageFont.truetype(FB,84),fill=(255,255,255)); y+=104
- for i in range(4):
-  yy=330+i*0
- d.rounded_rectangle([48,352,892,386],17,fill=(50,55,65))
- d.rounded_rectangle([48,352,48+int(844*0.78),386],17,fill=accent)
- im.save(path)
+  trial=(cur+' '+w).strip()
+  if cur and text_w(trial,ImageFont.truetype(FB,80))>max_w: lines.append(cur);cur=w
+  else: cur=trial
+ lines.append(cur); assert len(lines)<=2,(title,lines)
+ y=104
+ for L in lines:
+  f,px=fit_font(L,max_w,80); d.text((pad,y),L,font=f,fill=(255,255,255))
+  boxes.append([108+pad,110+y,round(text_w(L,f)),px]); y+=98
+ d.rounded_rectangle([pad,330,cw-pad,364],17,fill=(50,55,65))
+ d.rounded_rectangle([pad,330,pad+int(max_w*0.78),364],17,fill=accent)
+ im.save(path); return boxes
 def thumb(ad,path):
- im=Image.open(PRES[ad['kind']]).convert('RGB').resize((1080,1920)); d=ImageDraw.Draw(im,'RGBA')
- d.rectangle([0,0,1080,470],fill=(0,0,0,165))
- y=36
+ # owner only here; red parenthesized hook, NO dark band, hook clear of
+ # presenter head (head top ~470), series bottom, all glyphs >=5% edge.
+ im=Image.open(PRES[ad['kind']]).convert('RGB').resize((W,H)); d=ImageDraw.Draw(im)
+ boxes=[]; y=44
  for L in ad['thumb'].split('\n'):
-  f=ImageFont.truetype(FB,118); tw=d.textlength(L,font=f)
-  d.text(((1080-tw)/2,y),L,font=f,fill=(255,210,40),stroke_width=6,stroke_fill=(0,0,0)); y+=150
- d.rectangle([0,1920-150,1080,1920],fill=(0,0,0,200))
+  f,px=fit_font(L,W-2*SAFE-24,124,60); tw=text_w(L,f); x=(W-tw)/2
+  d.text((x,y),L,font=f,fill=(255,26,26),stroke_width=7,stroke_fill=(255,255,255))
+  boxes.append([round(x),y,round(tw),px]); y+=px+26
+ hook_bottom=y
  lab='CLOSED FOR BUSINESS' if ad['kind']=='cfb' else 'THE SOVEREIGN SYSTEM'
- f=ImageFont.truetype(FB,62); tw=d.textlength(lab,font=f); d.text(((1080-tw)/2,1920-118),lab,font=f,fill=(255,255,255))
- im.save(path,quality=88)
+ f,px=fit_font(lab,W-2*SAFE-24,66,40); tw=text_w(lab,f); x=(W-tw)/2; sy=H-64-px
+ d.text((x,sy),lab,font=f,fill=(255,255,255),stroke_width=6,stroke_fill=(0,0,0))
+ boxes.append([round(x),sy,round(tw),px])
+ im.save(path,quality=90)
+ # red-pixel proof in hook zone
+ zone=im.crop((0,0,W,hook_bottom)); red=sum(1 for r,g,b in zone.getdata() if r>200 and g<90 and b<90)
+ return dict(boxes=boxes,hook_bottom=hook_bottom,series_y=sy,red_px=red,band=False)
 def ass_time(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
-results=[]
-for ad in [a for a in ADS if a['job']==sys.argv[1]]:
- vid=ad['vid']; wd=f"{ROOT}/work-{vid}"; os.makedirs(wd,exist_ok=True)
- clips=CFB_CLIPS if ad['kind']=='cfb' else SOV_CLIPS
- # voice per beat
- beat_t=[]; t=0.0; audios=[]
- for i,(text,noun,ui) in enumerate(ad['beats']):
-  a=f'{ROOT}/voice/{vid}-v{i}.mp3'
-  if not os.path.exists(a):
-   run(['/opt/hatch/bin/tts','speak','--voice','avocado_v2:vincent','--speed','138','--text',text,'--output',a])
-  d=dur(a); beat_t.append((t,t+d)); audios.append(a); t+=d
- total=t+0.35
- words=sum(len(b[0].split()) for b in ad['beats'])
- print(vid,'words',words,'dur',round(total,2),'wpm',round(words/total*60),flush=True)
- # audio concat tight + pad
- lst=f'{wd}/alist.txt'; open(lst,'w').write(''.join(f"file '{a}'\n" for a in audios))
- run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',lst,'-af',f'apad=whole_dur={total:.3f},loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000',f'{wd}/voice.wav'])
- # visual slots 2.2s
- slots=[]; st=0.0; ci={}
- while st<total-0.1:
-  # beat at st
-  bi=max([i for i,(a,b) in enumerate(beat_t) if a<=st+0.01],default=0)
-  noun=ad['beats'][bi][1]
-  dur_s=min(2.4,total-st)
-  if dur_s<1.2 and slots: slots[-1]=(*slots[-1][:2],slots[-1][2]+dur_s); break
-  slots.append((st,noun,dur_s)); st+=dur_s
- slots=[(st,('presenter' if st<beat_t[0][1] or st+ds>beat_t[-1][0] else noun),ds) for st,noun,ds in slots]
- inputs=[]; filt=[]; ci2={}
- for si,(st,noun,ds) in enumerate(slots):
-  if noun=='presenter':
-   inputs+=['-i',PRES[ad['kind']]]
-   filt.append(f"[{si}:v]scale=720:1280,zoompan=z='1+0.08*on/{int(ds*24)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(ds*24)}:s={W}x{H}:fps=24,setsar=1,trim=duration={ds:.3f},setpts=PTS-STARTPTS[v{si}]")
-  else:
-   pool=clips[noun]; k=ci2.get(noun,0); ci2[noun]=k+1; cid=pool[k%len(pool)]; off=1.0+(k*2.7)%5
-   inputs+=['-ss',str(off),'-t',f'{ds:.3f}','-i',f'{ROOT}/clips/{cid}.mp4']
-   filt.append(f"[{si}:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=24,eq=saturation=1.12:contrast=1.05,setsar=1,setpts=PTS-STARTPTS[v{si}]")
-   slots[si]=(st,noun,ds,cid)
- filt.append(''.join(f'[v{i}]' for i in range(len(slots)))+f'concat=n={len(slots)}:v=1:a=0[base]')
- # UI overlays + captions ASS
- accent=(255,190,40) if ad['kind']=='cfb' else (90,200,255)
- sub='CLOSED FOR BUSINESS SCORECARD' if ad['kind']=='cfb' else 'THE SOVEREIGN SYSTEM'
- last='base'; ui_used=[]; nslot=len(slots)
- for i,(text,noun,ui) in enumerate(ad['beats']):
-  if ui:
-   p=f'{wd}/ui{i}.png'; ui_png(ui,sub,p,accent); Image.open(p).resize((626,287)).save(p); inputs+=['-i',p]; idx=nslot+len(ui_used)
-   a,b=beat_t[i]; filt.append(f"[{last}][{idx}:v]overlay=47:73:enable='between(t,{a:.2f},{b:.2f})'[u{i}]"); last=f'u{i}'; ui_used.append(ui)
- # captions 1-2 words lower third
- lines=['[Script Info]','ScriptType: v4.00+',f'PlayResX: {W}',f'PlayResY: {H}','[V4+ Styles]',
- 'Style: Cap,DejaVu Sans,64,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,2,40,40,220,1',
- 'Style: Cred,DejaVu Sans,30,&H00CCCCCC,&H000000FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,1,1,24,24,24,1','[Events]','Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
- for i,(text,noun,ui) in enumerate(ad['beats']):
-  a,b=beat_t[i]; ws=text.split(); chunks=[' '.join(ws[j:j+3]) for j in range(0,len(ws),3)]
-  tot=sum(len(c) for c in chunks); ct=a
+def speech_span(f,d):
+ r=subprocess.run(['ffmpeg','-i',f,'-af','silencedetect=noise=-45dB:d=0.08','-f','null','-'],capture_output=True,text=True)
+ starts=[float(x) for x in re.findall(r'silence_start: ([0-9.]+)',r.stderr)]
+ ends=[float(x) for x in re.findall(r'silence_end: ([0-9.]+)',r.stderr)]
+ onset=ends[0] if ends and starts and starts[0]<0.05 else 0.0
+ offset=starts[-1] if starts and starts[-1]>d-0.6 else d
+ if offset-onset<d*0.5: onset,offset=0.0,d
+ return onset,offset
+def word_timings(text,a,b):
+ ws=text.split(); weights=[]
+ for w in ws:
+  wt=len(re.sub(r'[^A-Za-z0-9$]','',w))+2.0
+  if w.endswith(('.', '?','!')): wt+=1.6
+  elif w.endswith((',',':',';')): wt+=0.8
+  weights.append(wt)
+ tot=sum(weights); out=[]; t=a
+ for w,wt in zip(ws,weights):
+  d=(b-a)*wt/tot; out.append((w,t,t+d)); t+=d
+ return out
+def caption_chunks(beats,beat_t,spans):
+ chunks=[]
+ for i,(text,noun,ui) in enumerate(beats):
+  a=beat_t[i][0]+spans[i][0]; b=beat_t[i][0]+spans[i][1]
+  wts=word_timings(text,a,b); j=0
+  while j<len(wts):
+   take=2
+   if j+1<len(wts) and wts[j][0].endswith(('.', '?','!',',',':')): take=1
+   grp=wts[j:j+take]; j+=take
+   chunks.append(dict(text=' '.join(g[0] for g in grp),start=round(grp[0][1],3),end=round(grp[-1][2],3),beat=i))
+ return chunks
+def measure(f):
+ r=run(['ffmpeg','-i',f,'-af','loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json','-f','null','-'])
+ m=re.search(r'\{\s*"input_i".*?\}',r.stderr,re.S); j=json.loads(m.group(0))
+ return float(j['input_i']),float(j['input_tp']),j
+def main():
+ results=[]
+ for ad in [a for a in ADS if a['job']==sys.argv[1]]:
+  vid=ad['vid']; wd=f"{ROOT}/work-{vid}"; os.makedirs(wd,exist_ok=True)
+  clips=CFB_CLIPS if ad['kind']=='cfb' else SOV_CLIPS
+  beat_t=[]; t=0.0; audios=[]; spans=[]
+  for i,(text,noun,ui) in enumerate(ad['beats']):
+   a=f'{ROOT}/voice/{vid}-v{i}.mp3'; assert os.path.exists(a),a
+   d=dur(a); beat_t.append((t,t+d)); audios.append(a); spans.append(speech_span(a,d)); t+=d
+  total=t+0.35; words=sum(len(b[0].split()) for b in ad['beats'])
+  print(vid,'words',words,'dur',round(total,2),flush=True)
+  lst=f'{wd}/alist.txt'; open(lst,'w').write(''.join(f"file '{a}'\n" for a in audios))
+  run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',lst,'-af',f'apad=whole_dur={total:.3f}','-ar','48000',f'{wd}/voice_raw.wav'])
+  # two-pass loudnorm (measured, linear) on the voice track
+  _,_,m=measure(f'{wd}/voice_raw.wav')
+  af=(f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+      f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000")
+  run(['ffmpeg','-y','-v','error','-i',f'{wd}/voice_raw.wav','-af',af,'-ar','48000',f'{wd}/voice.wav'])
+  # slots = beats exactly (literal FIT sync), unique stock id per slot, no presenter
+  slots=[]; used=set()
+  for i,(text,noun,ui) in enumerate(ad['beats']):
+   assert noun!='presenter'
+   cid=next((c for c in clips[noun] if c not in used and os.path.exists(f'{ROOT}/clips/{c}.mp4')),None)
+   assert cid is not None,f'UNIQUE-FIT SEND_BACK {vid} beat{i} {noun} pool exhausted/missing {clips[noun]} used={sorted(used)}'
+   used.add(cid)
+   ds=(beat_t[i][1]-beat_t[i][0])+(0.35 if i==len(ad['beats'])-1 else 0)
+   slots.append(dict(start=round(beat_t[i][0],3),noun=noun,dur=round(ds,3),clip=cid,beat=i))
+  inputs=[]; filt=[]
+  for si,s in enumerate(slots):
+   cf=f"{ROOT}/clips/{s['clip']}.mp4"; cd=dur(cf)
+   off=max(0.0,min(1.0,cd-s['dur']-0.05))
+   inputs+=['-i',cf]
+   filt.append(f"[{si}:v]trim=start={off:.3f}:duration={s['dur']:.3f},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={s['dur']:.3f},trim=duration={s['dur']:.3f},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps=24,eq=saturation=1.12:contrast=1.05,setsar=1,setpts=PTS-STARTPTS[v{si}]")
+  filt.append(''.join(f'[v{i}]' for i in range(len(slots)))+f'concat=n={len(slots)}:v=1:a=0[base]')
+  accent=(255,190,40) if ad['kind']=='cfb' else (90,200,255)
+  sub='CLOSED FOR BUSINESS' if ad['kind']=='cfb' else 'THE SOVEREIGN SYSTEM'
+  last='base'; ui_used=[]; ui_boxes=[]
+  for i,(text,noun,ui) in enumerate(ad['beats']):
+   if ui:
+    p=f'{wd}/ui{i}.png'; ui_boxes+=ui_png(ui,sub,p,accent)
+    inputs+=['-i',p]; idx=len(slots)+len(ui_used); a,b=beat_t[i]
+    filt.append(f"[{last}][{idx}:v]overlay=108:110:enable='between(t,{a:.3f},{b:.3f})'[u{i}]"); last=f'u{i}'; ui_used.append(ui)
+  # captions: 1-2 words, word-timed inside detected speech span of each beat
+  chunks=caption_chunks(ad['beats'],beat_t,spans)
+  widest=max(chunks,key=lambda c:text_w(c['text'].upper(),ImageFont.truetype(FB,76),1))
+  cap_font,cap_px=fit_font(widest['text'].upper(),864,76,52,spacing=1)
+  cap_w=round(text_w(widest['text'].upper(),cap_font,1))
+  lines=['[Script Info]','ScriptType: v4.00+',f'PlayResX: {W}',f'PlayResY: {H}','[V4+ Styles]',
+   f'Style: Cap,DejaVu Sans,{cap_px},&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,6,2,2,108,108,280,1',
+   '[Events]','Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
   for c in chunks:
-   cd=(b-a)*len(c)/tot
-   lines.append(f"Dialogue: 0,{ass_time(ct)},{ass_time(ct+cd)},Cap,,0,0,0,,{c.upper()}")
-   ct+=cd
- lines.append(f"Dialogue: 0,{ass_time(2.6)},{ass_time(total-2.6)},Cred,,0,0,0,,Footage: Pexels")
- open(f'{wd}/cap.ass','w').write('\n'.join(lines))
- os.makedirs(f'{ROOT}/finals',exist_ok=True); out=f"{ROOT}/finals/{ad['job']}-ad-{vid}-v9.mp4"
- filt.append(f"[{last}]ass={wd}/cap.ass[vout]")
- run(['ffmpeg','-y','-v','error']+inputs+['-i',f'{wd}/voice.wav','-filter_complex',';'.join(filt),'-map','[vout]','-map',f'{nslot+len(ui_used)}:a','-t',f'{total:.3f}','-c:v','libx264','-preset','ultrafast','-crf','23','-threads','2','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',out])
- th=f"{ROOT}/finals/{ad['job']}-ad-{vid}-v9-thumb.jpg"; thumb(ad,th)
- sha=hashlib.sha256(open(out,'rb').read()).hexdigest()
- # gates: occupancy/motion, FIT, silence, runtime, filler, price, thumb
- import re
- sil=run(['ffmpeg','-i',out,'-af','silencedetect=noise=-45dB:d=0.4','-f','null','-']).stderr
- sild=[float(x) for x in re.findall(r'silence_duration: ([0-9.]+)',sil)]
- fr=[]
- for tt in (total*0.3,total*0.3+1.0,total*0.7):
-  fp=f'{wd}/gate{len(fr)}.png'; run(['ffmpeg','-y','-v','error','-ss',str(tt),'-i',out,'-frames:v','1','-vf','scale=72:128',fp]); fr.append(list(Image.open(fp).convert('L').getdata()))
- import statistics as st_
- occ=all(st_.pstdev(f)>12 and 8<st_.mean(f)<248 for f in fr)
- motion=sum(abs(a-b) for a,b in zip(fr[0],fr[1]))/len(fr[0])
- filler=sum((' '+b[0].lower()+' ').count(w) for b in ad['beats'] for w in (' honestly ',' um ',' uh ',' you know ',' like,'))
- gates=dict(occupancy=bool(occ),motion=round(motion,2),fit=all(n in [b[1] for b in ad['beats']] for _,n,_ in [(a,b,c) for a,b,c,*_ in slots]) and slots[0][1]=='presenter' and slots[-1][1]=='presenter',max_silence=round(max(sild) if sild else 0,2),runtime_le40=dur(out)<=40,filler=filler,price_ok=('$299' in ' '.join(b[0] for b in ad['beats'])) if ad['kind']=='sov' else True,thumb_presenter_pct=round((1920-470-150)/1920*100,1))
- gates['pass']=bool(gates['occupancy'] and motion>1.5 and gates['fit'] and gates['max_silence']<=1.5 and gates['runtime_le40'] and filler<=2 and gates['price_ok'] and gates['thumb_presenter_pct']>=60)
- print('GATES',vid,gates,flush=True); assert gates['pass'],gates
- results.append(dict(gates=gates,job=ad['job'],id=vid,file=out,thumb=th,sha256=sha,seconds=round(dur(out),2),words=words,wpm=round(words/total*60),slots=[list(s) for s in slots],ui=ui_used,script=' '.join(b[0] for b in ad['beats'])))
- print('DONE',vid,sha[:12],results[-1]['seconds'],flush=True)
-json.dump(results,open(f'{ROOT}/finals/evidence-v9.json','w'),indent=1)
-print(json.dumps([{k:r[k] for k in ('job','id','sha256','seconds','words','wpm')} for r in results],indent=1))
+   lines.append(f"Dialogue: 0,{ass_time(c['start'])},{ass_time(c['end'])},Cap,,0,0,0,,{c['text'].upper()}")
+  ass='\n'.join(lines); open(f'{wd}/cap.ass','w').write(ass)
+  os.makedirs(f'{ROOT}/finals',exist_ok=True); out=f"{ROOT}/finals/{ad['job']}-ad-{vid}-v10.mp4"
+  filt.append(f"[{last}]ass={wd}/cap.ass[vout]")
+  n_in=len(slots)+len(ui_used)
+  run(['ffmpeg','-y','-v','error']+inputs+['-i',f'{wd}/voice.wav','-filter_complex',';'.join(filt),'-map','[vout]','-map',f'{n_in}:a','-t',f'{total:.3f}','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',out])
+  # final-file loudness verify + correction loop (audio-only, video copy)
+  gain=0.0
+  for it in range(4):
+   lufs,tp,_=measure(out); print(vid,'loudness iter',it,lufs,tp,flush=True)
+   if abs(lufs+14)<=0.4 and tp<=-1.0: break
+   gain+=max(-3.0,min(3.0,-14-lufs))
+   tmp=f'{wd}/fix.mp4'
+   run(['ffmpeg','-y','-v','error','-i',out,'-i',f'{wd}/voice.wav','-map','0:v','-map','1:a','-c:v','copy',
+        '-af',f'volume={gain:.2f}dB,alimiter=limit=0.841:level=false,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart',tmp])
+   os.replace(tmp,out)
+  lufs,tp,_=measure(out)
+  th=f"{ROOT}/finals/{ad['job']}-ad-{vid}-v10-thumb.jpg"; tinfo=thumb(ad,th)
+  sha=hashlib.sha256(open(out,'rb').read()).hexdigest()
+  sil=run(['ffmpeg','-i',out,'-af','silencedetect=noise=-45dB:d=0.4','-f','null','-']).stderr
+  sild=[float(x) for x in re.findall(r'silence_duration: ([0-9.]+)',sil)]
+  fr=[]
+  for tt in (total*0.3,total*0.3+1.0,total*0.7):
+   fp=f'{wd}/gate{len(fr)}.png'; run(['ffmpeg','-y','-v','error','-ss',str(tt),'-i',out,'-frames:v','1','-vf','scale=108:192',fp])
+   fr.append(list(Image.open(fp).convert('L').getdata()))
+  occ=all(statistics.pstdev(f)>12 and 8<statistics.mean(f)<248 for f in fr)
+  motion=sum(abs(a-b) for a,b in zip(fr[0],fr[1]))/len(fr[0])
+  filler=sum((' '+b[0].lower()+' ').count(w) for b in ad['beats'] for w in (' honestly ',' um ',' uh ',' you know ',' like,'))
+  probe=run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',out]).stdout.strip()
+  cap_words=' '.join(c['text'] for c in chunks).split()
+  script_words=' '.join(b[0] for b in ad['beats']).split()
+  def edge_ok(boxes): return all(b[0]>=SAFE and b[0]+b[2]<=W-SAFE for b in boxes)
+  gates=dict(
+   dims_1080x1920=probe=='1080,1920',occupancy=bool(occ),motion=round(motion,2),
+   unique_slots=len({s['clip'] for s in slots})==len(slots),
+   literal_fit_sync=all(s['noun']==ad['beats'][s['beat']][1] and abs(s['start']-beat_t[s['beat']][0])<0.01 for s in slots),
+   presenter_slots=sum(1 for s in slots if s['noun']=='presenter'),
+   caption_fit=cap_w<=864 and (W-cap_w)/2>=SAFE,cap_px=cap_px,cap_widest_px=cap_w,cap_widest=widest['text'],
+   cap_edge_pct=round((W-cap_w)/2/W*100,1),
+   caption_sync=cap_words==script_words and all(chunks[i]['start']<chunks[i]['end']<= (chunks[i+1]['start']+0.001 if i+1<len(chunks) else total) for i in range(len(chunks))),
+   cap_chunk_dur=[round(min(c['end']-c['start'] for c in chunks),2),round(max(c['end']-c['start'] for c in chunks),2)],
+   ui_fit=edge_ok(ui_boxes),ui_boxes=ui_boxes,
+   loudness_lufs=lufs,true_peak=tp,loudness_ok=abs(lufs+14)<=0.4 and tp<=-1.0,
+   no_burned_credit=('pexels' not in ass.lower() and 'footage' not in ass.lower() and 'credit' not in ass.lower()),
+   max_silence=round(max(sild) if sild else 0,2),runtime_le40=dur(out)<=40,filler=filler,
+   price_ok=('$299' in ' '.join(b[0] for b in ad['beats'])) if ad['kind']=='sov' else True,
+   thumb_red_hook=tinfo['red_px']>5000,thumb_no_band=tinfo['band'] is False,
+   thumb_clear_presenter=tinfo['hook_bottom']<=450,thumb_series_bottom=tinfo['series_y']>=1650,
+   thumb_fit=edge_ok(tinfo['boxes']),thumb_boxes=tinfo['boxes'],thumb_red_px=tinfo['red_px'])
+  gates['pass']=bool(gates['dims_1080x1920'] and occ and motion>1.5 and gates['unique_slots'] and gates['literal_fit_sync']
+   and gates['presenter_slots']==0 and gates['caption_fit'] and gates['caption_sync'] and gates['ui_fit']
+   and gates['loudness_ok'] and gates['no_burned_credit'] and gates['max_silence']<=1.5 and gates['runtime_le40']
+   and filler<=2 and gates['price_ok'] and gates['thumb_red_hook'] and gates['thumb_no_band']
+   and gates['thumb_clear_presenter'] and gates['thumb_series_bottom'] and gates['thumb_fit'])
+  print('GATES',vid,json.dumps(gates),flush=True); assert gates['pass'],gates
+  results.append(dict(gates=gates,job=ad['job'],id=vid,file=out,thumb=th,sha256=sha,seconds=round(dur(out),2),
+   words=words,wpm=round(words/total*60),slots=slots,ui=ui_used,captions=chunks,
+   script=' '.join(b[0] for b in ad['beats'])))
+  print('DONE',vid,sha,results[-1]['seconds'],flush=True)
+ json.dump(results,open(f'{ROOT}/finals/evidence-v10.json','w'),indent=1)
+ print(json.dumps([{k:r[k] for k in ('job','id','sha256','seconds')} for r in results],indent=1))
+if __name__=='__main__': main()
