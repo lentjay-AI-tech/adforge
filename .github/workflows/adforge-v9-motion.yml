@@ -1,0 +1,30 @@
+name: adforge-v9-motion
+on:
+  workflow_dispatch:
+    inputs:
+      job: {required: true, type: string}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q pillow
+      - name: Download Pexels clips (free license, credited in-video)
+        run: |
+          mkdir -p v9/clips
+          python3 - <<'PY'
+          import subprocess,os,sys
+          sys.path.insert(0,'v9'); from scripts import CFB_CLIPS,SOV_CLIPS
+          ids=sorted({i for d in (CFB_CLIPS,SOV_CLIPS) for v in d.values() for i in v})
+          combos=[f"hd_{w}_{h}_{f}fps" for w,h in [(720,1280),(1280,720),(1080,1920),(1920,1080)] for f in (24,25,30)]
+          for i in ids:
+           out=f'v9/clips/{i}.mp4'
+           for c in combos:
+            url=f'https://videos.pexels.com/video-files/{i}/{i}-{c}.mp4'
+            if subprocess.run(['curl','-sfL','--max-time','120','-o',out,url]).returncode==0 and os.path.getsize(out)>100000:
+             print(i,c); break
+           else: raise SystemExit(f'clip fail {i}')
+          PY
+      - run: python3 v9/build.py "${{ inputs.job }}"
+      - uses: actions/upload-artifact@v4
+        with: {name: "adforge-v9-${{ inputs.job }}", path: v9/finals}
