@@ -1,0 +1,177 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Wait.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 0.401
+  },
+  {
+   "text": "Men over 30 \u2014 drifting without discipline is quietly costing you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 405,
+   "emphasis": false,
+   "start": 0.401,
+   "speech_sec": 4.406
+  },
+  {
+   "text": "Monday you swear this week runs different.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 4.807,
+   "speech_sec": 2.804
+  },
+  {
+   "text": "You'd mean it, too.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 7.611,
+   "speech_sec": 1.602
+  },
+  {
+   "text": "Thursday, same couch, same scroll.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 9.213,
+   "speech_sec": 2.003
+  },
+  {
+   "text": "Honestly, that slide, I mean that Thursday slide, isn't laziness \u2014 um, it's a day with no rails on it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 925,
+   "emphasis": false,
+   "start": 11.216,
+   "speech_sec": 8.012
+  },
+  {
+   "text": "The Sovereign System puts rails on with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 wait, not motivation.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 19.228,
+   "speech_sec": 10.015
+  },
+  {
+   "text": "Structure.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 29.243,
+   "speech_sec": 0.401
+  },
+  {
+   "text": "Your morning gets a first move before your phone gets a vote.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": true,
+   "start": 29.643,
+   "speech_sec": 4.807
+  },
+  {
+   "text": "That's the whole fight, and you can't win it half-asleep.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 34.45,
+   "speech_sec": 4.006
+  },
+  {
+   "text": "You know, willpower was never the missing piece.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 545,
+   "emphasis": false,
+   "start": 38.456,
+   "speech_sec": 3.205
+  },
+  {
+   "text": "Well, another month of drift is a choice too.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 41.661,
+   "speech_sec": 3.605
+  },
+  {
+   "text": "You'd feel it by week two, honestly \u2014 I mean, you'd know.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 45.266,
+   "speech_sec": 4.807
+  },
+  {
+   "text": "That's the cost.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 50.073,
+   "speech_sec": 1.202
+  },
+  {
+   "text": "Tap the link to start.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 51.275,
+   "speech_sec": 2.003
+  },
+  {
+   "text": "Honestly, choose the rails.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 53.278,
+   "speech_sec": 1.602
+  }
+ ],
+ "script_hash": "4b0fecaa02d2f9d77d2514ea43ad8e55c594ba8a66c1b4545c925835332c6e9b",
+ "voice_file": "ad-c649b79b.voice.mp3",
+ "voice_sha256": "8f1895996c6671c957305465a54a8d3b953634626da7e8008dec800131ff44aa",
+ "voice_bytes": 1099791,
+ "job_id": "job-1798549369177",
+ "score": {
+  "hook": 98,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 96,
+  "brand_fit": 95,
+  "ctr_curiosity": 92,
+  "liveliness": 95,
+  "specificity": 96,
+  "human_ness": 90.9,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

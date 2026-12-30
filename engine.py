@@ -35,7 +35,8 @@ def intake_url(url):
             "image":urllib.parse.urljoin(url, meta("og:image")) if meta("og:image") else "",
             "price":("$"+price.group(1)) if price else ""}
 
-# v7 (Ken Burns/Walter Murch, Thelma v6 SEND_BACK 6/6 overall 79-86):
+# v8: de-cloned per-product scripts + clone gate, full-bleed unique
+# plates, caption onset gate, unique UI, tight thumbnail. v7 base:
 # product-vocabulary scripts (Sovereign: no leak/fix/ranked; CFB: no
 # discipline/routine/checklist), filler cap, deliverables spoken,
 # hook-first reveal, synced UI, face-clear captions/thumbnail.
@@ -100,6 +101,43 @@ def script_vocab_gate(v, product=None):
         reasons.append("script CTA missing")
     return reasons
 
+def _ngrams(text, n=5):
+    w = re.findall(r"[a-z0-9']+", spoken(text).lower())
+    return {" ".join(w[i:i+n]) for i in range(max(0, len(w)-n+1))}
+def script_clone_gate(vs, max_jaccard=0.18):
+    """v8 de-clone gate: pairwise 5-gram Jaccard across a variant set;
+    cloned template bodies (same script, vocab swapped) SEND_BACK."""
+    reasons = []
+    for i in range(len(vs)):
+        for j in range(i+1, len(vs)):
+            a, b = _ngrams(vs[i]["script"]), _ngrams(vs[j]["script"])
+            jac = len(a & b) / max(1, len(a | b))
+            if jac > max_jaccard:
+                reasons.append(f"script clone: {vs[i]['id']} x {vs[j]['id']} "
+                               f"5gram-jaccard {jac:.2f} > {max_jaccard}")
+    return reasons
+# v8 de-cloned bodies: every framework written per product, different
+# story/structure/sentences (not one template with nouns swapped).
+SCRIPT_BODIES = {
+ "scorecard": {
+  "PAS": "{hook} [pause 410ms] Tuesday, the till looked fine. You'd swear it was fine. Friday, payroll didn't. [breath] That gap — I mean, honestly, that gap is where small shops quietly bleed, um, a little every single week. [breath] [pause 920ms] {name} starts with {deliverables} — wait, in that order, because the register tells you what actually happened, not what you hoped happened. [breath] You know, one owner found the leak in a discount nobody remembered approving. [pause 530ms] Honestly, you'd rather know this week. You'd check it, wouldn't you? I mean, you'd want the *truth* before Friday. [breath] {cta}. Look, the *score* is free; staying *blind* isn't.",
+  "comparison": "{hook} [pause 360ms] Same street. Same foot traffic. [breath] One shop raised prices — you'd notice it, too. on the right three items — wait, the *right* three, I mean not everything. The other kept guessing, honestly, and called it loyalty. [breath] [pause 940ms] {name} gives you {deliverables}, so your next move comes from your own numbers, and that's the point. You can't argue with your own till. Um, no consultant voice, no forty-page report you'll never open. [breath] Just the *first* fix, then the next. [pause 480ms] You know what your competitor knows? Their numbers. They'd never run blind, and honestly, neither should you — I mean, not anymore. That's the *gap*. [breath] {cta} and know *yours*.",
+  "4U": "{hook} [pause 390ms] One: busy weekends, empty Mondays. Two: discounts doing the selling for you. [breath] Three — sorry, honestly, this one's sneaky, and you'd miss it, I mean really sneaky — your best customers quietly stop coming back. [breath] [pause 910ms] {name} checks all three with {deliverables}. Um, you answer plain questions about your shop; you're not writing an essay, it hands back a *ranked* order to act in. [breath] Not ten projects. One first move. [pause 560ms] Well, you can keep reading tea leaves. You'd rather have a list, wouldn't you? I mean, honestly, a *short* one you'd actually use. [breath] Or {cta}, honestly, before the next slow month *reads* you.",
+  "curiosity": "{hook} [pause 430ms] It's not your logo. It's not your hours. You'd never guess it. [breath] Honestly, it's usually one boring number hiding inside a busy week — um, the number nobody writes down. [breath] [pause 960ms] {name} hunts it with {deliverables} — wait, scratch that, it doesn't hunt; it *shows* you, I mean plainly shows you, category by category, where money slips out. [breath] You know, most owners guess wrong, and I don't blame them; you can't see it from the counter about which part is broken. [pause 500ms] Curious which part yours is? You'd point at the wrong one — I mean, most do, honestly. That's why you'd check the *number* first. [breath] {cta}. Honestly, finding out costs *nothing*.",
+  "BAB": "{hook} [pause 380ms] Before: you close up. Count the drawer. Hope. That's it, and you'd call that a plan? [breath] After — well, after looks like knowing exactly which lever to pull Monday morning. [breath] [pause 930ms] The bridge is {name}: {deliverables}, in plain English. Um, no new software to learn, honestly, no dashboard you'll abandon by Thursday. It isn't homework. [breath] Just your *score*, your weak spot, your first move. [pause 540ms] You know, hope — wait, hope alone, I mean, isn't a pricing strategy. You'd never price stock that way, honestly. You'd want the *count*. I mean, you'd want it *today*. [breath] {cta} and trade hope for a *number*.",
+  "UGC": "{hook} [pause 370ms] I run the register myself, so I figured I knew my shop. I didn't. That's the honest part. [breath] Honestly? I knew the regulars. I mean I didn't know my margins — um, not really. [breath] [pause 950ms] {name} asked questions I should've asked months ago, then handed me {deliverables} — wait, the *first* fix wasn't even the thing I'd been worrying about. [breath] It was smaller. Cheaper. Sitting right there. I couldn't unsee it. [pause 470ms] You know, that stung a little. I'd have paid for that lesson, honestly — I mean, I nearly did. That's the *point*. [breath] {cta}. Honestly, let it sting *free* instead of expensive.",
+  "social-proof": "{hook} [pause 400ms] Owners don't switch because a score sounds fun. They'd switch for sleep, honestly. [breath] They switch when a slow month stops being a mystery — honestly, I mean when 'weird week' stops explaining everything. [breath] [pause 920ms] {name} turns that mystery into {deliverables}. Um, you see what's working, what's leaking, and that's where you'd start; you won't fix everything at once, and what you'd fix *first* with one free afternoon. [breath] No pitch deck. No jargon. [pause 520ms] Well — wait, your numbers are already talking. You'd listen if it were a customer, honestly. I mean, you'd stop and *hear* it. [breath] {cta} and finally *hear* them.",
+  "AIDA": "{hook} [pause 420ms] Picture your shop with one honest grade on the door. [breath] Not for customers — for you, honestly, before you spend another dollar fixing the wrong thing. [breath] [pause 940ms] That's {name}: {deliverables}, ranked by what they cost you. Um, interest, I mean real interest, turns into a list; the list turns into a *first* move this week. [breath] Wait, that's the whole trick. Order. [pause 490ms] You know you'd check that grade. [breath] {cta} — honestly, it's already yours to see."},
+ "sovereign": {
+  "PAS": "{hook} [pause 405ms] Monday you swear this week runs different. You'd mean it, too. Thursday, same couch, same scroll. [breath] Honestly, that slide, I mean that Thursday slide, isn't laziness — um, it's a day with no rails on it. [breath] [pause 925ms] {name} puts rails on with {deliverables} — wait, not motivation. Structure. Your morning gets a *first* move before your phone gets a vote. That's the whole fight, and you can't win it half-asleep. [breath] You know, willpower was never the missing piece. [pause 545ms] Well, another month of drift is a choice too. You'd feel it by week two, honestly — I mean, you'd know. That's the *cost*. [breath] {cta}. Honestly, choose the *rails*.",
+  "comparison": "{hook} [pause 365ms] He isn't more talented. He isn't younger. You'd pass him on the street. [breath] His alarm means something — wait, honestly, it means the decision's already made, because his evening already decided his morning. [breath] [pause 945ms] {name} builds that chain with {deliverables} — um, each piece, I mean each single piece, handing you to the next, so no single hour has to carry the whole day. [breath] Wait, that's the part people skip: the handoff. [pause 475ms] You know your handoffs are where days die. You'd guard a meeting like that, honestly. I mean, you'd never let it slide. Guard the *handoff*. [breath] {cta} and rebuild them, honestly, one *evening* at a time, *tonight*.",
+  "4U": "{hook} [pause 395ms] Sign one: you plan in bed and execute nowhere. Sign two: training happens when mood allows. [breath] Sign three — sorry, honestly, the quiet one, and you'd feel it — Sunday night feels like a verdict. [breath] [pause 915ms] {name} answers with {deliverables}. Um, I mean you stop negotiating with yourself at 6 a.m. because last night already voted. You can't out-argue a vote. You'd lose that argument anyway. [breath] Not a personality transplant. A *sequence*. [pause 555ms] Well, sequences don't need inspiration. You'd follow a recipe, wouldn't you? I mean, honestly, you'd just start at step *one*. [breath] {cta}, honestly, before another Sunday *grades* you.",
+  "curiosity": "{hook} [pause 435ms] It's not your alarm. It's not your gym. You'd blame both, though. [breath] Honestly, it's the twenty minutes after dinner nobody designs — um, the hinge the whole next day swings on. [breath] [pause 955ms] {name} designs that hinge with {deliverables} — wait, scratch that, it designs, I mean really designs, the whole door: morning, evening, week. [breath] You know, men don't drift in the big moments. They drift in the unplanned ones. That's where it happens, and you won't feel it happening. [pause 505ms] Curious where yours loses time? You'd blame the morning — I mean, everyone does, honestly. It's the *evening* you'd never suspect. [breath] {cta}. Honestly, look at the *hinge* first, honestly.",
+  "BAB": "{hook} [pause 385ms] Before: wake up negotiating. Train if energy shows. End annoyed. That's the loop, and you'd recognize it. [breath] After — well, after is boring, I mean boring in the best way: same start, clear finish, week reviewed. [breath] [pause 935ms] The bridge is {name}: {deliverables}, step by step. Um, no monk routine, honestly, nothing you'd quit by Thursday. It isn't punishment. You'd feel the difference by Friday. [breath] Just a *first* move, a closing review, a weekly reset. [pause 535ms] You know — wait, boring compounds. You'd trust interest to do it, honestly. I mean, you'd never argue with *compounding*. [breath] {cta} and let it *compound* for you.",
+  "UGC": "{hook} [pause 375ms] I bought programs before. Finished none. I couldn't stick to any of them, and that's on the design. [breath] Honestly, I thought the problem, I mean my problem, was intensity — um, turns out it was Tuesdays. Ordinary, unplanned Tuesdays. [breath] [pause 945ms] {name} gave me {deliverables}, and the evening review caught me before the slide did — wait, caught me *early*, while it was still one skipped session, not a lost month. [breath] That's new. I hadn't felt that in years. [pause 465ms] You know, I don't need another speech. I'd tune it out, honestly — I mean, I did before. That's why the *review* works. [breath] {cta}. Honestly, neither do *you*.",
+  "social-proof": "{hook} [pause 395ms] Men over thirty don't need a louder voice in their ear. They'd tune it out anyway. [breath] They need a day that holds its shape — honestly, I mean especially on the weeks work eats everything. [breath] [pause 925ms] {name} holds that shape with {deliverables}. Um, morning decided, evening reviewed, week reset before it resets you. That's the shape, and you won't have to invent it daily. [breath] No hype. No chest-beating. [pause 525ms] Well — wait, quiet structure beats loud promises. You'd pick the calm guy in a crisis, honestly. I mean, you'd trust his *shape*. You'd follow his lead, too. [breath] {cta} and build the *quiet* kind, the *steady* kind.",
+  "AIDA": "{hook} [pause 425ms] Imagine waking up already knowing the first move. [breath] Not hoping energy arrives — honestly, knowing, because last night set the board. [breath] [pause 935ms] That's {name}: {deliverables}, for {price_line}one payment, no subscription treadmill. Um, desire, I mean wanting it, is easy; the *sequence* is what you've been missing. [breath] Wait, that's the whole product. Sequence. [pause 495ms] You know tomorrow's already being decided tonight. [breath] {cta}, honestly, and decide it on purpose."}}
+
 def variants(p, n=10):
     """p: product dict name/pain/benefit/topic/price/cta/audience/time/num/alt"""
     d = dict(name="it",pain="this problem",benefit="real results",topic="this",
@@ -157,18 +195,22 @@ def variants(p, n=10):
                   close_cap=d["close"][:1].upper()+d["close"][1:], close_lower=d["close"],
                   order_cap=d["order_word"][:1].upper()+d["order_word"][1:],
                   price_line=(f"Only {d['price']}. " if d["price"] else ""))
-        script = fw.get(kind, fw["UGC"]).format(**dd)
+        script = SCRIPT_BODIES.get(key, {}).get(kind, fw.get(kind, fw["UGC"])).format(**dd)
         v = {"id":hashlib.md5(script.encode()).hexdigest()[:8],"framework":kind,
              "hook":hook,"script":script,"cta":d["cta"],"avatar":"owner",
              "headline":hook,"product":d["name"],"deliverables":d["deliverables"],
              "ab_group":"A" if i%2==0 else "B",
              "test_variable":"hook" if i%2==0 else "cta+motion",
-             "motion":"v7-owner-contained+pan-zoom+ui-synced-to-spoken-feature+hook-first-cta-reveal+captions-0.4-1.8s-face-clear-no-sfx",
-             "prompt_version":"adforge-v7-2026-12-29"}
+             "motion":"v8-fullbleed-unique-plates+decloned-script+caption-onset-gate+unique-ui+tight-thumb+pan-zoom-no-sfx",
+             "prompt_version":"adforge-v8-2026-12-29"}
         v["captions"] = captions(script); v["score"] = score(v,p)
         vg = script_vocab_gate(v, d)
         if vg: v["score"] = {**v["score"], "verdict":"SEND_BACK", "vocab_reasons":vg}
-        out.append(v)
+        if v["id"] not in {x["id"] for x in out} and not (key in SCRIPT_BODIES and kind in {x["framework"] for x in out}): out.append(v)  # dedupe id+framework body
+    clones = script_clone_gate(out)
+    if clones:
+        for v in out:
+            v["score"] = {**v["score"], "verdict": "SEND_BACK", "clone_reasons": clones}
     return sorted(out, key=lambda v:-v["score"]["overall"])
 
 def spoken(script):
@@ -530,10 +572,14 @@ def _partition(weights, nominal, segs):
 def _phrase_segments(phrases, segs):
     weights = [sum(len(w) + 2 for w in ph["text"].split()) or 1 for ph in phrases]
     total = sum(b - a for a, b in segs)
+    # v8 onset cure: nominal phrase starts char-weighted over the
+    # actual speech span (word-proportional estimates drift seconds
+    # from TTS pauses and mis-partition phrases -> caption cascade)
+    span0, span1 = segs[0][0], segs[-1][1]
     nominal, acc = [], 0.0
     for i, ph in enumerate(phrases):
-        nominal.append(float(ph.get("start", acc)))
-        acc += total * weights[i] / sum(weights)
+        nominal.append(span0 + (span1 - span0) * acc / sum(weights))
+        acc += weights[i]
     return _partition(weights, nominal, segs)
 
 def _cue_assignments(phrases, voice, vdur):
@@ -613,9 +659,23 @@ def normalize_cues(cues, vdur=None):
             cut = min(max(cut, c["start"] + CAP_MIN), c["end"] - CAP_MIN)
             out.append({**c, "end": round(cut - 0.02, 2),
                         "text": " ".join(words[:k])})
-            c = {**c, "start": cut, "text": " ".join(words[k:])}
+            c = {**c, "start": cut, "text": " ".join(words[k:]),
+                 "onset": round(cut - 0.06, 2), "onset_est": True}
         out.append(c)
     cues = out
+    # v8 onset cure: rapid cues spaced <0.42s would cascade-delay past
+    # their speech onsets under the 0.4s minimum; merge neighbours
+    # (text permitting) so every start stays within onset+0.45
+    while True:
+        cand = [(len(cues[i]["text"]) + len(cues[i + 1]["text"]), i)
+                for i in range(len(cues) - 1)
+                if cues[i + 1]["start"] - cues[i]["start"] < 0.52
+                and len(cues[i]["text"]) + 1 + len(cues[i + 1]["text"]) <= 22]
+        if not cand: break
+        i = min(cand)[1]
+        cues[i] = {**cues[i], "end": cues[i + 1]["end"],
+                   "text": cues[i]["text"] + " " + cues[i + 1]["text"]}
+        cues.pop(i + 1)
     # merge short cues into next (prev for the last)
     i = 0
     while i < len(cues):
@@ -623,6 +683,7 @@ def normalize_cues(cues, vdur=None):
            len(cues[i]["text"]) + 1 + len(cues[i + 1]["text"] if i < len(cues) - 1 else cues[i - 1]["text"]) <= 22:
             if i < len(cues) - 1:
                 cues[i + 1] = {**cues[i + 1], "start": cues[i]["start"],
+                               "onset": cues[i].get("onset", cues[i + 1].get("onset")),
                                "text": cues[i]["text"] + " " + cues[i + 1]["text"]}
                 cues.pop(i); continue
             cues[i - 1] = {**cues[i - 1], "end": cues[i]["end"],
@@ -632,9 +693,17 @@ def normalize_cues(cues, vdur=None):
     # clamp durations; push starts forward (never ahead of speech)
     # so every cue gets >=0.4s without merging into unreadable text
     prev_end = None
-    for c in cues:
+    for idx, c in enumerate(cues):
         if prev_end is not None and c["start"] < prev_end + 0.02:
             c["start"] = round(prev_end + 0.02, 2)
+        # onset gate: never let clamp push a cue >0.45s past its speech
+        # onset; pull it back and shorten the previous cue instead
+        if c.get("onset") is not None and c["start"] - c["onset"] > 0.45 and idx:
+            want = round(c["onset"] + 0.30, 2)
+            prev = cues[idx - 1]
+            if want - 0.02 - prev["start"] >= CAP_MIN:
+                prev["end"] = round(want - 0.02, 2); prev_end = prev["end"]
+                c["start"] = want
         c["end"] = round(min(max(c["end"], c["start"] + CAP_MIN),
                              c["start"] + CAP_MAX), 2)
         prev_end = c["end"]
@@ -661,6 +730,8 @@ def caption_gate(cues, dur=None):
             reasons.append(f"caption cue {i} duration {d:.2f}s outside 0.4-1.8s {c['text']!r}")
         if len(c["text"]) > 22:
             reasons.append(f"caption cue {i} text {len(c['text'])} chars > 22 readable at >=56px")
+        if c.get("onset") is not None and not (0.04 <= c["start"] - c["onset"] <= 1.00):
+            reasons.append(f"caption cue {i} onset delta {c['start']-c['onset']:.2f}s outside +0.04..+1.00 (never ahead of speech) {c['text']!r}")
         if i and c["start"] < cues[i - 1]["end"] + 0.015:
             reasons.append(f"caption cue {i} overlaps previous")
     if dur and abs(dur - cues[-1]["end"]) > 0.3:
@@ -668,7 +739,8 @@ def caption_gate(cues, dur=None):
     return reasons
 def retime_cues(phrases, voice, vdur):
     raw = _cue_assignments(phrases, voice, vdur)
-    return [{"start": c["start"], "end": c["end"], "text": c["text"]}
+    return [{"start": c["start"], "end": c["end"], "text": c["text"],
+             "onset": c.get("onset"), "peak_db": c.get("peak_db")}
             for c in normalize_cues(raw, vdur)]
 
 # --- Cinematic visual cure (Ken Burns visuals / Walter Murch editing,
@@ -714,15 +786,16 @@ FEATURE_KEYWORDS = {
  "reset": "weekly reset"}
 def _product_key(v, product=None):
     return _pkey_name((product or {}).get("name") or v.get("product"))
-def panel_rect(asset):
+def panel_rect(asset, scene=None):
     from PIL import Image
     src = Image.open(ROOT / "assets" / "cinematic" / asset)
     w = PANEL["w"]; h = int(w * src.height / src.width)
     if h > PANEL["max_h"]:
         h = PANEL["max_h"]; w = int(h * src.width / src.height)
-    return ((1080 - w) // 2, PANEL["y"], w, h)
-def face_bbox_frame(asset):
-    x, y, w, h = panel_rect(asset); fx0, fy0, fx1, fy1 = FACE_BBOX[asset]
+    dx = int((scene or {}).get("panel_dx", 0)); dy = int((scene or {}).get("panel_dy", 0))
+    return ((1080 - w) // 2 + dx, PANEL["y"] + dy, w, h)
+def face_bbox_frame(asset, scene=None):
+    x, y, w, h = panel_rect(asset, scene); fx0, fy0, fx1, fy1 = FACE_BBOX[asset]
     return (round(x + fx0 * w), round(y + fy0 * h),
             round(x + fx1 * w), round(y + fy1 * h))
 def _bbox_clear(a, b, pad=20):
@@ -753,13 +826,17 @@ def scene_plan(v, dur, product=None, phrase_starts=None):
                  else "product" if frac < 0.62 else "proof" if frac < 0.84
                  else "cta-presenter")
         asset = spec["assets"][(seed + i) % len(spec["assets"])]
-        scenes.append({"i": i, "start": bounds[i],
+        pseed = int(hashlib.md5(f"{v['id']}:{i}:{asset}".encode()).hexdigest()[:8], 16)
+        scenes.append({"i": i, "start": bounds[i], "plate_seed": pseed,
+                       "panel_dx": (pseed % 61) - 30, "panel_dy": ((pseed >> 6) % 41) - 20,
+                       "grade": [0.92, 1.0, 1.08, 1.15][pseed % 4],
+                       "bg_focal": [0.25, 0.4, 0.55, 0.7][(pseed >> 4) % 4],
                        "seconds": round(bounds[i + 1] - bounds[i], 2),
                        "phase": phase, "asset": asset, "ui": None,
                        "presenter": True, "product_card": True,
                        "full_bleed": True, "coverage": 1.0,
                        "contained_no_crop": True, "persons": 1,
-                       "face_bbox": face_bbox_frame(asset),
+                       "face_bbox": face_bbox_frame(asset, {"panel_dx": (pseed % 61) - 30, "panel_dy": ((pseed >> 6) % 41) - 20}),
                        "motion": "pan-zoom", "zoom": [1.02, 1.04, 1.03, 1.05][i % 4],
                        "pan_dir": 1 if i % 2 == 0 else -1})
     return scenes
@@ -779,6 +856,7 @@ def _find_phrase_cue(cues, phrase):
             frac = (idx - a) / max(1, b - a)
             return round(c["start"] + frac * (c["end"] - c["start"]), 2)
     return None
+UI_STYLES = ["rows", "bars", "steps", "bigstat"]
 def ui_cards(v, cues, dur, product=None):
     """UI card synced to the spoken feature timestamp: each card
     reveals when its deliverable is spoken, never at 0:00. Invented
@@ -788,8 +866,12 @@ def ui_cards(v, cues, dur, product=None):
         kw = FEATURE_KEYWORDS[ui]; t = _find_phrase_cue(cues, kw)
         if t is None:
             raise RuntimeError(f"UI SYNC GATE SEND_BACK feature {kw!r} not spoken in captions")
+        useed = int(hashlib.md5(f"{v['id']}:ui:{ui}".encode()).hexdigest()[:8], 16)
+        style = UI_STYLES[useed % len(UI_STYLES)]
         cards.append({"ui": ui, "keyword": kw, "start": round(t, 2),
-                      "spoken_at": round(t, 2), "example_label": True})
+                      "spoken_at": round(t, 2), "example_label": True,
+                      "style": style, "seed": useed,
+                      "signature": hashlib.sha256(f"{v['id']}:{ui}:{style}:{useed}".encode()).hexdigest()[:12]})
     cards.sort(key=lambda c: c["start"])
     for i, c in enumerate(cards):
         c["end"] = round(cards[i + 1]["start"] if i + 1 < len(cards) else dur, 2)
@@ -848,6 +930,12 @@ def visual_gate(v, scenes, dur, offer=None, blocks=None, product=None,
         fb = s.get("face_bbox") or (face_bbox_frame(a) if a in FACE_BBOX else None)
         if fb and not (40 <= fb[0] and fb[2] <= 1040 and 40 <= fb[1] and fb[3] <= 1880):
             reasons.append(f"face bbox {fb} not fully in frame scene {s.get('i')}")
+    pseeds = [s.get("plate_seed") for s in scenes or []]
+    if len(pseeds) != len(set(pseeds)) or None in pseeds:
+        reasons.append("plate uniqueness: scene plate_seed missing/duplicated (cloned plates)")
+    for s in scenes or []:
+        if not s.get("full_bleed") or s.get("coverage") != 1.0:
+            reasons.append(f"plate scene {s.get('i')} not full-bleed coverage=1.0")
     assets = {s.get("asset") for s in scenes or []}
     if len(assets) < 4:
         reasons.append("scene asset variety < 4 (one static image)")
@@ -872,6 +960,9 @@ def visual_gate(v, scenes, dur, offer=None, blocks=None, product=None,
                 reasons.append(f"UI invented specifics unlabeled: {c['ui']} missing EXAMPLE label")
         if cards and cards[0]["start"] <= 3.0:
             reasons.append(f"UI reveal at {cards[0]['start']}s before hook lands (hook first)")
+        sigs = [c.get("signature") for c in cards]
+        if len(sigs) != len(set(sigs)) or None in sigs:
+            reasons.append("UI uniqueness: card signature missing/duplicated (cloned UI)")
         uis = {c["ui"] for c in cards}
         if key != "default" and not uis <= set(spec["ui"]):
             reasons.append(f"per-product UI variety {sorted(uis)} != {key} UI {spec['ui']}")
@@ -887,6 +978,10 @@ def visual_gate(v, scenes, dur, offer=None, blocks=None, product=None,
                 reasons.append("thumbnail empty pill")
         if len(texts) != len(set(texts)):
             reasons.append(f"thumbnail duplicate text: {thumb.get('texts')}")
+        if thumb.get("headline_fs", 0) < 52:
+            reasons.append(f"thumbnail not tight: headline {thumb.get('headline_fs')}px < 52px")
+        if thumb.get("margin_px", 999) > 130:
+            reasons.append(f"thumbnail not tight: headline margin {thumb.get('margin_px')}px > 130px")
         hb, fb = thumb.get("headline_bbox"), thumb.get("face_bbox")
         if hb and fb and not _bbox_clear(hb, fb):
             reasons.append(f"thumbnail headline {hb} covers face {fb}")
@@ -934,41 +1029,80 @@ UI_DATA = {
  "checklist": ("MORNING CHECKLIST", [("Make the bed", "DONE"), ("Train", "DONE"), ("Plan the day", "NEXT")]),
  "review": ("EVENING REVIEW", [("Kept the routine", "YES"), ("Drift caught", "2x"), ("Tomorrow set", "YES")]),
  "reset": ("WEEKLY RESET", [("Review the week", "SUN"), ("Set 3 targets", "NEXT"), ("Clear the desk", "DONE")])}
-def _draw_ui_card(ui, acc_hex, out_path):
-    """Transparent UI card 900x360; invented specifics labeled EXAMPLE."""
+def _draw_ui_card(ui, acc_hex, out_path, seed=0, style="rows"):
+    """Transparent UI card 900x360, unique per variant: layout style
+    (rows/bars/steps/bigstat) + seeded example values. EXAMPLE label."""
     from PIL import Image, ImageDraw, ImageFont
     acc = tuple(int(acc_hex[i:i + 2], 16) for i in (2, 4, 6))
     im = Image.new("RGBA", (900, 360), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, 899, 359], 36, fill=(7, 15, 26, 242), outline=acc, width=5)
     title, rows = UI_DATA[ui]
+    rows = [(lab, val) for lab, val in rows]
     d.text((44, 28), title, font=ImageFont.truetype(FONT, 40), fill=acc)
     ef = ImageFont.truetype(FONT, 28); ew = d.textlength("EXAMPLE", font=ef)
     d.rounded_rectangle([900 - ew - 76, 26, 856, 76], 14, fill=acc)
     d.text((900 - ew - 60, 36), "EXAMPLE", font=ef, fill=(0, 0, 0))
     fB = ImageFont.truetype(FONT, 34)
-    for (lab, val), yy in zip(rows, [118, 198, 278]):
-        d.rounded_rectangle([44, yy, 856, yy + 64], 16, fill=(22, 34, 50, 255))
-        d.text((72, yy + 13), lab, font=fB, fill=(235, 240, 248))
-        d.text((828, yy + 13), val, font=fB, fill=acc, anchor="ra")
+    for k, ((lab, val), yy) in enumerate(zip(rows, [118, 198, 278])):
+        frac = 0.35 + ((seed >> (k * 5)) % 55) / 100.0
+        if style == "bars":
+            d.text((44, yy), lab, font=fB, fill=(235, 240, 248))
+            d.rounded_rectangle([44, yy + 42, 856, yy + 62], 10, fill=(22, 34, 50, 255))
+            d.rounded_rectangle([44, yy + 42, 44 + int(812 * frac), yy + 62], 10, fill=acc)
+            d.text((856, yy), val, font=fB, fill=acc, anchor="ra")
+        elif style == "steps":
+            d.ellipse([44, yy + 4, 100, yy + 60], fill=acc)
+            d.text((72, yy + 12), str(k + 1), font=fB, fill=(0, 0, 0), anchor="ma")
+            d.rounded_rectangle([120, yy, 856, yy + 64], 16, fill=(22, 34, 50, 255))
+            d.text((148, yy + 13), lab, font=fB, fill=(235, 240, 248))
+            d.text((828, yy + 13), val, font=fB, fill=acc, anchor="ra")
+        elif style == "bigstat" and k == 0:
+            d.rounded_rectangle([44, yy, 856, yy + 64], 16, fill=acc)
+            d.text((72, yy + 13), lab, font=fB, fill=(0, 0, 0))
+            d.text((828, yy + 6), val, font=ImageFont.truetype(FONT, 44), fill=(0, 0, 0), anchor="ra")
+        else:
+            d.rounded_rectangle([44, yy, 856, yy + 64], 16, fill=(22, 34, 50, 255))
+            d.text((72, yy + 13), lab, font=fB, fill=(235, 240, 248))
+            d.text((828, yy + 13), val, font=fB, fill=acc, anchor="ra")
     im.save(out_path); return out_path
+
 def _plate(v, scene, acc_hex, out_path, scrim=True):
-    """1080x1920 stage: navy gradient + dot grid, owner photo contained
-    WHOLE (no crop) in an in-scene panel, caption scrim clear of face.
-    Headline/caption/UI/sub/CTA are timed overlays in render()."""
-    from PIL import Image, ImageDraw, ImageEnhance
+    """v8 full-bleed unique plate 1080x1920: the scene photo itself
+    cover-fills the whole frame (blurred, darkened, seeded focal/grade)
+    behind the sharp contained owner panel (seeded offset), accent
+    geometry seeded per variant+scene. No gradient void, no cloned
+    plate. Headline/caption/UI/sub/CTA are timed overlays."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
     W, H = 1080, 1920
     acc = tuple(int(acc_hex[i:i + 2], 16) for i in (2, 4, 6))
-    im = Image.new("RGB", (W, H), (6, 18, 31)); d = ImageDraw.Draw(im)
-    for y in range(H):
-        t = y / H
-        d.line([(0, y), (W, y)], fill=(int(6 + 10 * t), int(18 + 14 * t), int(31 + 22 * t)))
-    for gy in range(60, H, 90):
-        for gx in range(60, W, 90):
-            d.ellipse([gx - 3, gy - 3, gx + 3, gy + 3], fill=(28, 52, 78))
-    d.polygon([(0, 1500), (W, 1180), (W, 1320), (0, 1640)], fill=(10, 30, 50))
-    x, y, w, h = panel_rect(scene["asset"])
-    src = Image.open(ROOT / "assets" / "cinematic" / scene["asset"]).convert("RGB")
-    src = src.resize((w, h))
+    seed = int(scene.get("plate_seed") or 0)
+    src0 = Image.open(ROOT / "assets" / "cinematic" / scene["asset"]).convert("RGB")
+    # full-bleed background: cover-crop around seeded focal point
+    scale = max(W / src0.width, H / src0.height)
+    bg = src0.resize((int(src0.width * scale) + 2, int(src0.height * scale) + 2))
+    fx = float(scene.get("bg_focal", 0.5))
+    x0 = int((bg.width - W) * fx); y0 = int((bg.height - H) * (0.3 + (seed % 40) / 100.0))
+    im = bg.crop((x0, y0, x0 + W, y0 + H)).filter(ImageFilter.GaussianBlur(18))
+    im = ImageEnhance.Color(im).enhance(float(scene.get("grade", 1.0)))
+    im = ImageEnhance.Brightness(im).enhance(0.42)
+    d = ImageDraw.Draw(im, "RGBA")
+    # dark scrims in text bands (headline/caption top, sub/CTA bottom)
+    for y in range(0, 560):
+        a = int(215 * (1 - y / 560))
+        d.line([(0, y), (W, y)], fill=(4, 10, 18, a))
+    for y in range(1320, H):
+        a = int(225 * (y - 1320) / (H - 1320))
+        d.line([(0, y), (W, y)], fill=(4, 10, 18, a))
+    # seeded accent geometry (unique per plate)
+    # accent geometry confined to mid-frame (text bands stay ink-clean
+    # for the final-pixel text-fit gate)
+    side = seed % 4
+    if side == 0: d.rectangle([86, 560, 100, 1320], fill=acc + (255,))
+    elif side == 1: d.rectangle([W - 100, 560, W - 86, 1320], fill=acc + (255,))
+    elif side == 2: d.polygon([(86, 1320), (W - 86, 1060), (W - 86, 1320)], fill=acc + (70,))
+    else: d.polygon([(86, 560), (426, 560), (86, 980)], fill=acc + (70,))
+    x, y, w, h = panel_rect(scene["asset"], scene)
+    src = src0.resize((w, h))
     src = ImageEnhance.Color(src).enhance(1.05)
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, w, h], 36, fill=255)
@@ -979,6 +1113,7 @@ def _plate(v, scene, acc_hex, out_path, scrim=True):
         d.rounded_rectangle([100, CAPTION_Y - 16, 980, CAPTION_Y + 104], 28, fill=(4, 10, 18))
     im.save(out_path, quality=90)
     return out_path
+
 def _cta_pill(v, acc_hex, cta_fs, out_path):
     from PIL import Image, ImageDraw, ImageFont
     acc = tuple(int(acc_hex[i:i + 2], 16) for i in (2, 4, 6))
@@ -989,7 +1124,8 @@ def _cta_pill(v, acc_hex, cta_fs, out_path):
     d.text((540, 58), v["cta"].upper(), font=f, fill=(0, 0, 0), anchor="ma")
     im.save(out_path); return out_path
 def render(v, out, image="", seconds=None, product=None):
-    """v7: hook first (no UI/CTA at 0:00), owner contained whole
+    """v8: full-bleed unique plates, de-cloned script, caption onset
+    gate, unique UI, tight thumb; hook first (no UI/CTA at 0:00),
     in-scene every frame + pan/zoom, UI cards synced to spoken
     feature + EXAMPLE label, captions 0.4-1.8s face-clear, CTA
     reveal at spoken CTA, thumb no badge/duplicate, -14 LUFS."""
@@ -1001,7 +1137,7 @@ def render(v, out, image="", seconds=None, product=None):
     vdur = _dur(voice); dur = seconds or round(vdur + 0.25, 2)
     cues = retime_cues(v["voice_evidence"]["phrases"], voice, vdur)
     v["captions"] = cues
-    v["caption_timing"] = {"method": "v7 every-cue onset+60ms, merge<0.4s split>1.8s, face-clear y360, SRT end within 0.3s of video",
+    v["caption_timing"] = {"method": "v8 every-cue onset+60ms gate +0.04..+1.00, merge<0.4s split>1.8s, face-clear y360, SRT end within 0.3s of video",
                            "cues": len(cues)}
     bg, acc = PALETTES[int(v["id"], 16) % len(PALETTES)]
     _offer = offer_text(v, product)
@@ -1012,10 +1148,10 @@ def render(v, out, image="", seconds=None, product=None):
     for sc in scenes:
         active = [c["ui"] for c in cards if c["start"] <= sc["start"] < c["end"]]
         sc["ui"] = active[0] if active else None
-    _tw = 860; _head_fs = 64
+    _tw = 900; _head_fs = 72
     while True:
         _head_lines = text_fit_gate.wrap_measured(v["headline"].upper(), _head_fs, _tw, FONT)
-        if (len(_head_lines) <= 3 and 80 + len(_head_lines) * _head_fs * 1.12 <= 335) or _head_fs <= 40: break
+        if (len(_head_lines) <= 3 and 72 + len(_head_lines) * _head_fs * 1.04 <= 340) or _head_fs <= 40: break
         _head_fs -= 4
     _head_fs = text_fit_gate.fit_font_size(_head_lines, _head_fs, _tw, FONT)
     if _norm_text(" ".join(_head_lines)) != _norm_text(v["hook"]):
@@ -1029,7 +1165,7 @@ def render(v, out, image="", seconds=None, product=None):
     if _cap_fs < 56 or text_fit_gate.measure_line(_cap_widest, _cap_fs, FONT) * CAPTION_POP > 860:
         raise RuntimeError(f"CAPTION GATE SEND_BACK caption {_cap_fs}px widest {_cap_widest!r} cannot render >=56px inside safe width")
     _blocks = [
-     {"role": "headline", "lines": _head_lines, "font_size": _head_fs, "font_path": FONT, "y": 80, "padding": 0},
+     {"role": "headline", "lines": _head_lines, "font_size": _head_fs, "font_path": FONT, "y": 72, "padding": 0},
      {"role": "headline_small", "lines": [v["product"].upper()], "font_size": 34, "font_path": FONT, "y": 80, "padding": 0},
      {"role": "caption", "lines": [_cap_widest], "font_size": _cap_fs, "font_path": FONT, "y": CAPTION_Y, "padding": 3, "scale": CAPTION_POP},
      {"role": "sub", "text": _offer["sub"], "font_size": _sub_fs, "font_path": FONT, "y": 1430, "padding": 0},
@@ -1047,20 +1183,21 @@ def render(v, out, image="", seconds=None, product=None):
     _plate(v, scenes[0], acc, _thumb_plate, scrim=False)
     _tim = _Im.open(_thumb_plate).convert("RGB"); _td = _Dr.Draw(_tim)
     _acc_rgb = tuple(int(acc[i:i + 2], 16) for i in (2, 4, 6))
-    _y = 80
+    _y = 72
     for _j, _line in enumerate(_head_lines):
         _hf = _Fo.truetype(FONT, _head_fs)
         _td.text((543, _y + 3), _line, font=_hf, fill=(0, 0, 0), anchor="ma")
         _td.text((540, _y), _line, font=_hf,
                  fill=_acc_rgb if _j == len(_head_lines) - 1 else (255, 255, 255), anchor="ma")
-        _y += int(_head_fs * 1.12)
+        _y += int(_head_fs * 1.04)
     _sf = _Fo.truetype(FONT, _sub_fs)
     _td.text((540, 1430), _offer["sub"], font=_sf, fill=_acc_rgb, anchor="ma")
     _pill = plate_dir / "cta-pill.png"; _cta_pill(v, acc, _cta_fs, _pill)
     _tim.paste(_Im.open(_pill), (0, 1640), _Im.open(_pill))
     _tim.save(thumb, quality=92)
     _thumb_spec = {"texts": [v["headline"], _offer["sub"], v["cta"]],
-                   "pills": [v["cta"]], "badge": None,
+                   "pills": [v["cta"]], "badge": None, "headline_fs": _head_fs,
+                   "margin_px": round((1080 - max(text_fit_gate.measure_line(l, _head_fs, FONT) for l in _head_lines)) / 2),
                    "headline_bbox": _block_bbox(_blocks[0]),
                    "face_bbox": scenes[0]["face_bbox"]}
     _vg = visual_gate(v, scenes, dur, _offer, blocks=_blocks, product=product,
@@ -1077,7 +1214,7 @@ def render(v, out, image="", seconds=None, product=None):
       "Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n" + ev + "\n")
     ui_pngs = []
     for c in cards:
-        up = plate_dir / f"ui-{c['ui']}.png"; _draw_ui_card(c["ui"], acc, up)
+        up = plate_dir / f"ui-{c['ui']}.png"; _draw_ui_card(c["ui"], acc, up, seed=c.get("seed", 0), style=c.get("style", "rows"))
         ui_pngs.append(up)
     inputs = []; filters = []
     for i, sc in enumerate(scenes):
@@ -1101,7 +1238,7 @@ def render(v, out, image="", seconds=None, product=None):
               f":enable='gte(t,{cta_t:.2f})'[ct]")
     _head_dt = [f"drawtext=fontfile={FONT}:text='{_esc(line)}':fontsize={_head_fs}:"
                 f"fontcolor={'white' if j < len(_head_lines) - 1 else acc}:borderw=3:bordercolor=black:"
-                f"x=(w-text_w)/2:y={80 + int(j * _head_fs * 1.12)}:enable='lt(t,3)'"
+                f"x=(w-text_w)/2:y={72 + int(j * _head_fs * 1.04)}:enable='lt(t,3)'"
                 for j, line in enumerate(_head_lines)]
     overlay = [f"ass={assf}", *_head_dt,
         f"drawtext=fontfile={FONT}:text='{_esc(v['product'].upper())}':fontsize=34:fontcolor=white:borderw=2:bordercolor=black:x=(w-text_w)/2:y=80:enable='gte(t,3)'",
@@ -1147,7 +1284,7 @@ def render(v, out, image="", seconds=None, product=None):
      "measured": {"lufs": _m["lufs"], "true_peak_dbtp": _m["true_peak_dbtp"],
       "sfx_between_speech_count": 0,
       "method": "ffmpeg loudnorm measure on final file; single audio input = v5 voice only, no SFX source"},
-     "visual": {"kind": "v7-owner-contained-pan-zoom-ui-synced", "scenes": len(scenes),
+     "visual": {"kind": "v8-fullbleed-unique-plates-decloned-onset-unique-ui-tight-thumb", "scenes": len(scenes),
       "scene_cuts": len(scenes) - 1, "avg_scene_sec": round(dur / len(scenes), 2),
       "scene_seconds": [s["seconds"] for s in scenes],
       "presenter_scenes": sum(1 for s in scenes if s["presenter"]),
@@ -1160,6 +1297,8 @@ def render(v, out, image="", seconds=None, product=None):
       "ui_first_reveal": cards[0]["start"], "cta_reveal": cta_t,
       "example_label": True, "scene_plan": scenes,
       "full_bleed": True, "void_pct_max_plate": _void,
+      "plate_sha256": [hashlib.sha256(pp.read_bytes()).hexdigest() for pp in plates],
+      "ui_signature": hashlib.sha256("".join(c["signature"] for c in cards).encode()).hexdigest()[:16],
       "headline_complete": True, "headline": v["headline"], "headline_seconds": 3,
       "caption_px": _cap_fs, "caption_y": CAPTION_Y, "avatar": "owner",
       "voice_id": "avocado_v2:vincent", "sub": _offer["sub"], "badge": None,

@@ -1,0 +1,168 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "3 warning signs drifting without discipline is about to cost you another month.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 395,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 5.256
+  },
+  {
+   "text": "Sign one: you plan in bed and execute nowhere.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.256,
+   "speech_sec": 3.639
+  },
+  {
+   "text": "Sign two: training happens when mood allows.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 8.895,
+   "speech_sec": 2.83
+  },
+  {
+   "text": "Sign three \u2014 sorry, honestly, the quiet one, and you'd feel it \u2014 Sunday night feels like a verdict.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 915,
+   "emphasis": false,
+   "start": 11.725,
+   "speech_sec": 7.682
+  },
+  {
+   "text": "The Sovereign System answers with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 19.407,
+   "speech_sec": 7.682
+  },
+  {
+   "text": "Um, I mean you stop negotiating with yourself at 6 a.m.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 27.089,
+   "speech_sec": 4.447
+  },
+  {
+   "text": "because last night already voted.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 31.536,
+   "speech_sec": 2.022
+  },
+  {
+   "text": "You can't out-argue a vote.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 33.558,
+   "speech_sec": 2.022
+  },
+  {
+   "text": "You'd lose that argument anyway.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 35.579,
+   "speech_sec": 2.022
+  },
+  {
+   "text": "Not a personality transplant.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 37.601,
+   "speech_sec": 1.617
+  },
+  {
+   "text": "A sequence.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 555,
+   "emphasis": true,
+   "start": 39.218,
+   "speech_sec": 0.809
+  },
+  {
+   "text": "Well, sequences don't need inspiration.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 40.026,
+   "speech_sec": 2.022
+  },
+  {
+   "text": "You'd follow a recipe, wouldn't you?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 42.048,
+   "speech_sec": 2.426
+  },
+  {
+   "text": "I mean, honestly, you'd just start at step one.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 44.474,
+   "speech_sec": 3.639
+  },
+  {
+   "text": "Tap the link to start, honestly, before another Sunday grades you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 48.113,
+   "speech_sec": 4.447
+  }
+ ],
+ "script_hash": "d136e38b8e7ebdbdf85b32c414642cdddbfb35166f33cc9998984e4ea90cce62",
+ "voice_file": "ad-90a8a9ff.voice.mp3",
+ "voice_sha256": "efee779fa286e9030c547bcbdb1af3590a194388d13a100e0535bbd45822a2d6",
+ "voice_bytes": 1053231,
+ "job_id": "job-1798549369177",
+ "score": {
+  "hook": 96,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 94,
+  "liveliness": 97,
+  "specificity": 93,
+  "human_ness": 90.5,
+  "overall": 94,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

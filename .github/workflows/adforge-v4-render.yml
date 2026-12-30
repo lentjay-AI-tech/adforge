@@ -8,6 +8,9 @@ on:
       job:
         description: "single job id e.g. job-1798467216722 (required: scoped, never re-render SEND_BACK sets)"
         required: true
+concurrency:
+  group: adforge-render-${{ inputs.job }}
+  cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -25,6 +28,11 @@ jobs:
           job="${{ inputs.job }}"; assert job.startswith("job-") and "/" not in job, job
           for jobdir in [pathlib.Path("renders-v4")/job]:
               data = json.loads((jobdir / "variants.json").read_text())
+              assert len(data["variants"]) == 3, len(data["variants"])
+              assert all(v.get("prompt_version","").startswith("adforge-v8") for v in data["variants"]), [v.get("prompt_version") for v in data["variants"]]
+              assert len({v["id"] for v in data["variants"]}) == 3
+              sys.path.insert(0, "."); import engine as _e
+              assert not _e.script_clone_gate(data["variants"]), _e.script_clone_gate(data["variants"])
               for v in data["variants"]:
                   if not v.get("voice_evidence"):
                       continue
@@ -44,5 +52,5 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: adforge-v4-renders
+          name: adforge-v8-renders-${{ inputs.job }}
           path: renders-v4/${{ inputs.job }}
