@@ -3,7 +3,7 @@
 # Cured beats (0-indexed): 33034412 b2 payroll composite cash+calculator,
 # b3 register/POS 9046233 zoom dominant, b6 real counter 9046255;
 # ff1240fe b2 bright dumbbell training 6455343, b5 pen-on-paper desk composite;
-# 69ef1798 b5 pen-motion composite, b7 currency+planner side-by-side full-bleed
+# 69ef1798 b5 pen-motion composite, b7 currency+planner stack full-bleed
 # (no blurred fill). Fail-closed gates: noun ROI dominant>=15% frame area +
 # ROI edge sharpness + luminance/near-black, pen motion (top half), blurred-fill
 # border-band edge ratio, thumb artifact. Captions/bar/CTA/tail/LUFS/no-SFX/
@@ -30,7 +30,7 @@ ROI={
  ('ff1240fe',2):[(.12,.04,.92,.78)],
  ('ff1240fe',5):[(0,0,1,.5)],
  ('69ef1798',5):[(0,0,1,.5)],
- ('69ef1798',7):[(0,0,.5,1),(.5,0,1,1)],
+ ('69ef1798',7):[(0,0,1,.5),(0,.5,1,1)],
 }
 WRITING={('ff1240fe',5),('69ef1798',5)}
 FACE_BOX={'33034412':(.20,.35,.30,.43),'ff1240fe':(.34,.43,.47,.52),'69ef1798':(.44,.585,.54,.655)}
@@ -49,7 +49,7 @@ def segment(cid,d,out,start=1.0,w=720,h=1280,cx=.5,cy=.5,fh=1.0):
     if bw>iw: bw=iw; bh=bw/asp
     x=max(0,min(iw-bw,cx*iw-bw/2)); y=max(0,min(ih-bh,cy*ih-bh/2))
     run(['ffmpeg','-y','-v','error','-ss',str(start),'-i',clip_path(cid),'-t',f'{d:.3f}',
-         '-vf',f'crop={int(bw)}:{int(bh)}:{int(x)}:{int(y)},scale={w}:{h},fps=24,eq=saturation=1.12:contrast=1.05,unsharp=5:5:0.5,setsar=1',
+         '-vf',f'crop={int(bw)}:{int(bh)}:{int(x)}:{int(y)},scale={w}:{h},fps=24,eq=saturation=1.12:contrast=1.05,unsharp=5:5:0.9,setsar=1',
          '-an','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',out])
 
 def concat(parts,out):
@@ -83,7 +83,7 @@ def make_composites(ads):
         if vid=='ff1240fe':
             # b5 evening review: pen-on-paper close (top, above UI) + desk writing (bottom)
             d=beat_dur(ad,5); a=f'{tmp}/ff-pen.mp4'; b=f'{tmp}/ff-desk.mp4'
-            segment(4928368,d,a,w=720,h=640,cx=.48,cy=.68,fh=.68)
+            segment(4928368,d,a,w=720,h=640,cx=.52,cy=.74,fh=.52)
             segment(4872864,d,b,w=720,h=640,cx=.5,cy=.55,fh=.9)
             stack(a,b,clip_path(990000202))
         if vid=='69ef1798':
@@ -94,14 +94,14 @@ def make_composites(ads):
             concat(parts,clip_path(990000103))
             # b5 evening review: pen-on-paper close (top) + desk wide (bottom)
             d=beat_dur(ad,5); a=f'{tmp}/sov-pen.mp4'; b=f'{tmp}/sov-desk.mp4'
-            segment(4872875,d,a,w=720,h=640,cx=.5,cy=.78,fh=.58)
+            segment(4872875,d,a,w=720,h=640,cx=.5,cy=.82,fh=.48)
             segment(4872887,d,b,w=720,h=640,cx=.5,cy=.5,fh=.95)
             stack(a,b,clip_path(990000204))
-            # b7 price: currency (left) + planner papers (right), full-bleed, NO blurred fill
+            # b7 price: currency (top) + planner papers (bottom), full-bleed, NO blurred fill
             d=beat_dur(ad,7); a=f'{tmp}/price-cash.mp4'; b=f'{tmp}/price-planner.mp4'
-            segment(5466780,d,a,w=360,h=1280,cx=.5,cy=.55,fh=1.0)
-            segment(7594027,d,b,w=360,h=1280,cx=.5,cy=.5,fh=1.0)
-            hstack(a,b,clip_path(990000203))
+            segment(5466780,d,a,w=720,h=640,cx=.5,cy=.55,fh=.92)
+            segment(7594027,d,b,w=720,h=640,cx=.5,cy=.62,fh=.92)
+            stack(a,b,clip_path(990000203))
 
 def enhance(ads):
     for ad in ads:
@@ -109,10 +109,10 @@ def enhance(ads):
         if vid=='33034412':
             # b3 register/POS dominant: zoom box on POS screen, lifted above UI card
             src=clip_path(9046233); tmp=src+'.tmp.mp4'; d=dur(src)
-            segment(9046233,d,tmp,start=0.0,cx=.72,cy=.68,fh=.5); os.replace(tmp,src)
+            segment(9046233,d,tmp,start=0.0,cx=.72,cy=.74,fh=.5); os.replace(tmp,src)
             # b6 real counter: light zoom, counter+POS+serving arm dominant
             src=clip_path(9046255); tmp=src+'.tmp.mp4'; d=dur(src)
-            segment(9046255,d,tmp,start=0.0,cx=.5,cy=.46,fh=.85); os.replace(tmp,src)
+            segment(9046255,d,tmp,start=0.0,cx=.5,cy=.54,fh=.72); os.replace(tmp,src)
         if vid=='ff1240fe':
             # b2 bright training: luminance lift + sharp, full frame motion
             src=clip_path(6455343); tmp=src+'.tmp.mp4'
@@ -181,13 +181,16 @@ def pen_motion(imgs):
     a,b=imgs[0].crop((0,0,360,320)),imgs[-1].crop((0,0,360,320))
     return round(statistics.mean(abs(x-y) for x,y in zip(a.getdata(),b.getdata())),2)
 
-def check_rois(vid,i,im,label):
+FAILURES=[]
+def check_rois(vid,i,im,label,collect=False):
     out=[]
     for box in ROI.get((vid,i),[]):
         st=roi_stats(im,box); out.append(st)
-        assert st['area_frac']>=0.15,(vid,i,label,'dominant<15%',st)
-        assert st['edge']>=0.9,(vid,i,label,'noun not sharp',st)
-        assert st['mean']>=45 and st['near_black']<=0.50,(vid,i,label,'luminance',st)
+        for ok,why in [(st['area_frac']>=0.15,'dominant<15%'),(st['edge']>=0.9,'noun not sharp'),
+                       (st['mean']>=45 and st['near_black']<=0.50,'luminance')]:
+            if not ok:
+                if collect: FAILURES.append((vid,i,label,why,st))
+                else: assert ok,(vid,i,label,why,st)
     return out
 
 def preflight(ads):
@@ -247,23 +250,24 @@ def post_gates(ads,pre):
                 if i in REQUIRED.get(vid,{}):
                     assert st['mean']>=45,(vid,i,label,'luminance',st)
             if (vid,i) in ROI:
-                entry['roi']=[check_rois(vid,i,im,'rendered') for im in ims]
+                entry['roi']=[check_rois(vid,i,im,'rendered',collect=True) for im in ims]
                 entry['blurred_fill']=blurred_fill(ims[1])
-                assert entry['blurred_fill']['min_band_ratio']>=0.08,(vid,i,'rendered blurred fill',entry['blurred_fill'])
+                if entry['blurred_fill']['min_band_ratio']<0.08: FAILURES.append((vid,i,'rendered blurred fill',entry['blurred_fill']))
                 if (vid,i)==('ff1240fe',2):
                     assert entry['mid']['mean']>=60,(vid,i,'rendered training not bright',entry['mid'])
             if (vid,i) in WRITING:
                 entry['pen_motion_rendered']=pen_motion(ims)
-                assert entry['pen_motion_rendered']>=0.8,(vid,i,'rendered pen motion',entry['pen_motion_rendered'])
+                if entry['pen_motion_rendered']<0.8: FAILURES.append((vid,i,'rendered pen motion',entry['pen_motion_rendered']))
             proof[str(i)]=entry
         art=thumb_artifact(new_th,vid)
-        assert art['teal_frac']<=(0.002 if vid=='ff1240fe' else 0.03),(vid,'thumb facial/neck artifact',art)
+        if art['teal_frac']>(0.002 if vid=='ff1240fe' else 0.03): FAILURES.append((vid,'thumb artifact',art))
         r['v14_gates']=dict(preflight=pre[vid],rendered_frames=proof,thumb_artifact=art,
                             required_nouns={str(k):v for k,v in REQUIRED.get(vid,{}).items()},
                             roi={str(k[1]):v for k,v in ROI.items() if k[0]==vid},
                             pass_untouched=PASS)
         out.append(r); print('V14 DONE',vid,r['sha256'],flush=True)
     json.dump(out,open(f'{finals}/evidence-v14.json','w'),indent=1)
+    assert not FAILURES,FAILURES
     return out
 
 def main():
