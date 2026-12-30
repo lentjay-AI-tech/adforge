@@ -50,7 +50,7 @@ ADS=[
   ("No routine, no training, no review. Just reaction.",'dumbbell training',6388424,None),
   ("The Sovereign System maps your desk day, hour by hour.",'desk laptop notebook',4872866,'DAILY ROUTINE MAP'),
   ("Morning Checklist in the notebook, before anything else.",'notebook checklist',4928368,'MORNING CHECKLIST'),
-  ("Evening Review at the desk, honest and written.",'evening review desk',4928389,'EVENING REVIEW'),
+  ("Evening Review at the desk, honest and written.",'evening review desk',4928391,'EVENING REVIEW'),
   ("Weekly Reset, hard as training, before drift compounds.",'pull-up training',6388430,'WEEKLY RESET'),
   ("All four deliverables at your desk, $299 total.",'desk price total',5466781,'$299 TOTAL'),
   ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
@@ -73,7 +73,7 @@ ACTIONS={
  'ff1240fe':['writing-list','alarm-coffee','dumbbell-stand','desk-laptop','writing-list','evening-close','pullup','price-calc','owner-cta'],
  '69ef1798':['laptop-typing','coffee-pour','gym-walk','desk-notebook','writing-list','evening-close','battle-ropes','price-calc','owner-cta'],
 }
-CANDIDATES=[9046234,9046235,9046233,9046232,13736684,13736682,13737110,13737108,5466779,5466774,5466772,5466771,5466770,5466769,5466768,7594020,7594023,7594024,7594016,7594015,4928391,4928392,4872873,4872874,4872876,5466783,6266263,6266261,5707921,5707915,5707914,5707939]
+CANDIDATES=[9046234,9046235,9046233,9046232,13736684,13736682,13737110,13737108,5466779,5466774,5466772,5466771,5466770,5466769,5466768,7594020,7594023,7594024,7594016,7594015,4928389,4928392,4872873,4872874,4872876,5466783,6266263,6266261,5707921,5707915,5707914,5707939]
 SOV_DELIVERABLES=['DAILY ROUTINE MAP','MORNING CHECKLIST','EVENING REVIEW','WEEKLY RESET']
 if __name__=='__main__':
  for kind in ('cfb','sov'):

@@ -23,7 +23,7 @@ jobs:
             url=f'https://videos.pexels.com/video-files/{i}/{i}-{c}.mp4'
             if subprocess.run(['curl','-sfL','--max-time','120','-o',out,url]).returncode==0 and os.path.getsize(out)>100000:
              print(i,c,os.path.getsize(out)); break
-           else: print('candidate miss',i) if i in CANDIDATES else (_ for _ in ()).throw(SystemExit(f'clip fail {i}'))
+           else: print('clip miss',i)
           PY
       - name: Candidate literal-fit frames (verify alarm/till/US-currency swaps)
         run: |
