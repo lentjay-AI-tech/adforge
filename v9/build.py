@@ -248,12 +248,14 @@ def main():
   bleed_frames=[frame_at(1.0,'gate-bleed0'),uim,frame_at(total-0.45,'gate-bleed2')]
   bleed=[corner_ok(im) for im in bleed_frames]
   full_bleed=all(all(r) for r in bleed)
+  # v15: caption-Y detection samples 9 chunks (was 3, background-dependent
+  # false negative); captions/MarginV/chunking unchanged, Y lock stricter.
   cap_bottoms=[]
-  for ci in (len(chunks)//4,len(chunks)//2,3*len(chunks)//4):
+  for ci in [round(k*(len(chunks)-1)/8) for k in range(9)]:
    c=chunks[ci]; im=frame_at((c['start']+c['end'])/2,f'gate-cap{ci}')
-   rows=[y for y in range(1600,1790) if sum(1 for x in range(240,840,3) if min(im.getpixel((x,y)))>205)>70]
+   rows=[y for y in range(1600,1790) if sum(1 for x in range(240,840,3) if min(im.getpixel((x,y)))>205)>40]
    if rows: cap_bottoms.append(max(rows))
-  cap_y_locked=bool(len(cap_bottoms)>=2 and max(cap_bottoms)-min(cap_bottoms)<=45 and all(1680<=y<=1810 for y in cap_bottoms))
+  cap_y_locked=bool(len(cap_bottoms)>=3 and max(cap_bottoms)-min(cap_bottoms)<=45 and all(1680<=y<=1810 for y in cap_bottoms))
   sil2=run(['ffmpeg','-i',out,'-af','silencedetect=noise=-45dB:d=0.05','-f','null','-']).stderr
   tail_starts=[float(x) for x in re.findall(r'silence_start: ([0-9.]+)',sil2)]
   tail_silence=round(total-tail_starts[-1],3) if tail_starts and tail_starts[-1]>total-1.0 else 0.0
