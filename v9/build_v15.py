@@ -83,7 +83,7 @@ def make_composites(ads):
             # b4 cure: checklist page + pen writing close (top, mid-frame)
             # + original writing context (bottom)
             d=beat_dur(ad,4); a=f'{tmp}/check-page.mp4'; b=f'{tmp}/check-context.mp4'
-            segment(4928368,d,a,w=720,h=640,cx=.38,cy=.74,fh=.46)
+            segment(4928368,d,a,w=720,h=640,cx=.48,cy=.76,fh=.50)
             segment(9046256,d,b,w=720,h=640,cx=.5,cy=.5,fh=.95)
             stack(a,b,clip_path(990000302))
             # b5 preserved: pen-on-paper close (top) + desk wide (bottom)
