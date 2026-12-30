@@ -2,7 +2,7 @@
 # f79e2737 92, 33034412 92, ff1240fe 92 untouched, excluded, not rendered).
 # Script plain rewrites re-voiced same locked Muse voice route (default):
 # b2 'No order, no gym, and the day drifts.' b5 'Evening Review ends the
-# day in writing.' (-14 LUFS via build.py, no SFX: voice-only track).
+# day in writing, every night.' (-14 LUFS via build.py, no SFX: voice-only track).
 # Visual cures: b3 notebook-on-desk top + gaze-off desk bottom (990000301),
 # b4 checklist page + pen writing top + writing context bottom (990000302),
 # b6 battle ropes dehazed/brightened/zoomed/sped (990000303).
@@ -77,13 +77,13 @@ def make_composites(ads):
             # b3 cure: notebook on desk close (top, mid-frame) + man at desk
             # gaze down/off writing (bottom); same desk scene, two crops
             d=beat_dur(ad,3); a=f'{tmp}/map-notebook.mp4'; b=f'{tmp}/map-desk.mp4'
-            segment(4872864,d,a,w=720,h=640,cx=.5,cy=.82,fh=.46)
-            segment(4872864,d,b,w=720,h=640,cx=.5,cy=.48,fh=.88)
+            segment(4872864,d,a,w=720,h=640,cx=.45,cy=.80,fh=.42)
+            segment(4872864,d,b,w=720,h=640,cx=.5,cy=.36,fh=.80)
             stack(a,b,clip_path(990000301))
             # b4 cure: checklist page + pen writing close (top, mid-frame)
             # + original writing context (bottom)
             d=beat_dur(ad,4); a=f'{tmp}/check-page.mp4'; b=f'{tmp}/check-context.mp4'
-            segment(4928368,d,a,w=720,h=640,cx=.42,cy=.78,fh=.48)
+            segment(4928368,d,a,w=720,h=640,cx=.32,cy=.70,fh=.44)
             segment(9046256,d,b,w=720,h=640,cx=.5,cy=.5,fh=.95)
             stack(a,b,clip_path(990000302))
             # b5 preserved: pen-on-paper close (top) + desk wide (bottom)
