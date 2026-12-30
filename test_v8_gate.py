@@ -39,7 +39,7 @@ for job in ("job-1798467216722", "job-1798549369177"):
          {"role": "sub", "text": "X", "font_size": 40, "font_path": engine.FONT, "y": 1430, "padding": 0},
          {"role": "cta", "text": v["cta"].upper(), "font_size": 52, "font_path": engine.FONT, "y": 1670, "padding": 28}]
         thumb = {"texts": [v["headline"], "SUB", v["cta"]], "pills": [v["cta"]], "badge": None,
-                 "headline_fs": 72, "margin_px": 95,
+                 "headline_fs": 72, "margin_px": 95, "headline_width": 890,
                  "headline_bbox": engine._block_bbox(blocks[0]), "face_bbox": scenes[0]["face_bbox"]}
         reasons = engine.visual_gate(v, scenes, dur, {"sub": "SUB"}, blocks=blocks,
                                      product=data["product"], cues=cues, cards=cards,

@@ -978,8 +978,10 @@ def visual_gate(v, scenes, dur, offer=None, blocks=None, product=None,
                 reasons.append("thumbnail empty pill")
         if len(texts) != len(set(texts)):
             reasons.append(f"thumbnail duplicate text: {thumb.get('texts')}")
-        if thumb.get("headline_fs", 0) < 52:
-            reasons.append(f"thumbnail not tight: headline {thumb.get('headline_fs')}px < 52px")
+        if thumb.get("headline_fs", 0) < 44:
+            reasons.append(f"thumbnail not tight: headline {thumb.get('headline_fs')}px < 44px")
+        if thumb.get("headline_width", 9999) < 700:
+            reasons.append(f"thumbnail not tight: headline width {thumb.get('headline_width')}px < 700px (loose)")
         if thumb.get("margin_px", 999) > 130:
             reasons.append(f"thumbnail not tight: headline margin {thumb.get('margin_px')}px > 130px")
         hb, fb = thumb.get("headline_bbox"), thumb.get("face_bbox")
@@ -1197,6 +1199,7 @@ def render(v, out, image="", seconds=None, product=None):
     _tim.save(thumb, quality=92)
     _thumb_spec = {"texts": [v["headline"], _offer["sub"], v["cta"]],
                    "pills": [v["cta"]], "badge": None, "headline_fs": _head_fs,
+                   "headline_width": round(max(text_fit_gate.measure_line(l, _head_fs, FONT) for l in _head_lines)),
                    "margin_px": round((1080 - max(text_fit_gate.measure_line(l, _head_fs, FONT) for l in _head_lines)) / 2),
                    "headline_bbox": _block_bbox(_blocks[0]),
                    "face_bbox": scenes[0]["face_bbox"]}
