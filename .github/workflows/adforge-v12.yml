@@ -15,7 +15,7 @@ jobs:
           python3 - <<'PY'
           import subprocess,os,sys
           sys.path.insert(0,'v9'); from scripts import ADS,CANDIDATES
-          ids=sorted({b[2] for a in ADS for b in a['beats'] if b[2]!='owner'}|set(CANDIDATES))
+          ids=sorted({b[2] for a in ADS for b in a['beats'] if isinstance(b[2],int)}|set(CANDIDATES))
           combos=[f"hd_{w}_{h}_{f}fps" for w,h in [(1080,1920),(720,1280),(1920,1080),(1280,720)] for f in (30,25,24)]
           for i in ids:
            out=f'v9/clips/{i}.mp4'
