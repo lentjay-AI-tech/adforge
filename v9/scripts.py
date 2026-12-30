@@ -39,7 +39,7 @@ ADS=[
   ("The Sovereign System: Daily Routine Map for every day.",'desk','DAILY ROUTINE MAP'),
   ("Morning Checklist to start. Evening Review to close.",'desk','MORNING CHECKLIST'),
   ("Weekly Reset to correct course before drift compounds.",'training','WEEKLY RESET'),
-  ("Four deliverables. One system. All for $299 total.",'desk','EVENING REVIEW'),
+  ("Four deliverables. One system. All for $299 total.",'desk','$299 TOTAL'),
   ("That's $299 for focus, strength, and days that count.",'training',None),
   ("Tap the link to start. Own tomorrow morning first.",'presenter',None)]),
  dict(job='job-1798549369177',vid='ff1240fe',kind='sov',thumb='(YOUR DAY\nNEEDS A SYSTEM)',beats=[
@@ -49,7 +49,7 @@ ADS=[
   ("The Sovereign System gives every day a written structure.",'desk','DAILY ROUTINE MAP'),
   ("Daily Routine Map. Morning Checklist. Evening Review.",'desk','MORNING CHECKLIST'),
   ("Weekly Reset, so one bad day never becomes a month.",'routine','WEEKLY RESET'),
-  ("All four deliverables, one system, for $299 total.",'desk','EVENING REVIEW'),
+  ("All four deliverables, one system, for $299 total.",'desk','$299 TOTAL'),
   ("Focus and strength, built step by step, daily.",'training',None),
   ("Tap the link to start. Run your day on purpose.",'presenter',None)]),
  dict(job='job-1798549369177',vid='69ef1798',kind='sov',thumb='(ORDER YOUR\nDAY FIRST)',beats=[
@@ -59,7 +59,7 @@ ADS=[
   ("The Sovereign System maps that order for you daily.",'desk','DAILY ROUTINE MAP'),
   ("Morning Checklist opens it. Evening Review closes it.",'desk','MORNING CHECKLIST'),
   ("Weekly Reset fixes the weak spot before it spreads.",'training','WEEKLY RESET'),
-  ("Four deliverables, one system, one price: $299 total.",'desk','EVENING REVIEW'),
+  ("Four deliverables, one system, one price: $299 total.",'desk','$299 TOTAL'),
   ("No guessing. No drifting. Just the next right step.",'training',None),
   ("Tap the link to start. Put tomorrow in order tonight.",'presenter',None)]),
 ]
