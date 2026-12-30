@@ -129,42 +129,16 @@ def lift_if_dark(cid):
     return st,tries
 
 def clean_ff_base(ad):
-    # clone-stamp teal/blue artifact off cheek/neck from clean skin; regen thumb from clean base
-    src=f"{ROOT}/{ad['base']}"; im=Image.open(src).convert('RGB'); w,h=im.size; px=im.load()
-    box=(int(w*.30),int(h*.38),int(w*.50),int(h*.54))
-    mask=Image.new('L',(w,h),0); mp=mask.load()
-    for y in range(box[1],box[3]):
-        for x in range(box[0],box[2]):
-            r,g,b=px[x,y]
-            if g>r+12 and b>g+3 and b>75: mp[x,y]=255
-    mask=mask.filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(4))
-    orig=im.copy(); sp=orig.load(); ma=mask.load(); changed=0
-    for y in range(box[1],box[3]):
-        for x in range(box[0],box[2]):
-            a=ma[x,y]/255
-            if a>0:
-                changed+=1
-                if x<w*0.37: sx,sy=min(w-1,x+110),min(h-1,y+10)
-                else: sx,sy=min(w-1,x+170),min(h-1,y+30)
-                c=sp[sx,sy]; o=px[x,y]
-                px[x,y]=tuple(round(o[i]*(1-a)+c[i]*a) for i in range(3))
-    # second pass for residual specks
-    mask2=Image.new('L',(w,h),0); mp2=mask2.load()
-    for y in range(box[1],box[3]):
-        for x in range(box[0],box[2]):
-            r,g,b=px[x,y]
-            if g>r+8 and b>g and b>70: mp2[x,y]=255
-    mask2=mask2.filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(3))
-    orig2=im.copy(); sp2=orig2.load(); ma2=mask2.load()
-    for y in range(box[1],box[3]):
-        for x in range(box[0],box[2]):
-            a=ma2[x,y]/255
-            if a>0:
-                if x<w*0.37: sx,sy=min(w-1,x+110),min(h-1,y+10)
-                else: sx,sy=min(w-1,x+170),min(h-1,y+30)
-                c=sp2[sx,sy]; o=px[x,y]
-                px[x,y]=tuple(round(o[i]*(1-a)+c[i]*a) for i in range(3))
-    out='bases/sov-ff1240fe-v12-clean.jpg'; im.save(f'{ROOT}/{out}',quality=92)
+    # inpaint teal/blue artifact off cheek/neck (tight ROI, sky/temple excluded); regen thumb clean
+    import cv2,numpy as np
+    src=f"{ROOT}/{ad['base']}"; img=cv2.imread(src); h,w=img.shape[:2]
+    b,g,r=cv2.split(img.astype(int)); mask=np.zeros((h,w),np.uint8)
+    roi=np.zeros((h,w),bool); roi[int(h*.435):int(h*.535),int(w*.325):int(w*.465)]=True
+    mask[roi&(b>r+10)&(g>r+3)]=255
+    mask=cv2.dilate(mask,np.ones((11,11),np.uint8)); changed=int((mask>0).sum())
+    out_img=cv2.inpaint(img,mask,9,cv2.INPAINT_TELEA)
+    out='bases/sov-ff1240fe-v12-clean.jpg'
+    cv2.imwrite(f'{ROOT}/{out}',out_img,[cv2.IMWRITE_JPEG_QUALITY,92])
     ad['base']=out; return changed
 
 def thumb_artifact(path,vid):
