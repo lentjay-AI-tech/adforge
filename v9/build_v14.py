@@ -28,7 +28,7 @@ ROI={
  ('33034412',3):[(.05,.12,.98,.64)],
  ('33034412',6):[(0,.28,1,.70)],
  ('ff1240fe',2):[(.12,.04,.92,.78)],
- ('ff1240fe',5):[(.3,0,1,.5)],  # pen/hand/paper noun region
+ ('ff1240fe',5):[(.25,0,1,.35)],  # pen/hand/paper noun region
  ('69ef1798',5):[(0,0,1,.5)],
  ('69ef1798',7):[(0,0,1,.5),(0,.5,1,1)],
 }
@@ -114,6 +114,11 @@ def enhance(ads):
             src=clip_path(9046255); tmp=src+'.tmp.mp4'; d=dur(src)
             segment(9046255,d,tmp,start=0.0,cx=.5,cy=.54,fh=.72); os.replace(tmp,src)
         if vid=='ff1240fe':
+            # b5 pen composite sharpen (pen/paper edge gate)
+            src=clip_path(990000202); tmp=src+'.tmp.mp4'
+            run(['ffmpeg','-y','-v','error','-i',src,'-vf',
+                 'eq=contrast=1.14:saturation=1.1,unsharp=7:7:1.15,fps=24,setsar=1',
+                 '-an','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',tmp]); os.replace(tmp,src)
             # b2 bright training: luminance lift + sharp, full frame motion
             src=clip_path(6455343); tmp=src+'.tmp.mp4'
             run(['ffmpeg','-y','-v','error','-i',src,'-vf',
