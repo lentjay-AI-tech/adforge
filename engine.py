@@ -1153,7 +1153,7 @@ def render(v, out, image="", seconds=None, product=None):
     _tw = 900; _head_fs = 72
     while True:
         _head_lines = text_fit_gate.wrap_measured(v["headline"].upper(), _head_fs, _tw, FONT)
-        if (len(_head_lines) <= 3 and 72 + len(_head_lines) * _head_fs * 1.04 <= 340) or _head_fs <= 40: break
+        if (len(_head_lines) <= 3 and 80 + len(_head_lines) * _head_fs * 1.04 <= 340) or _head_fs <= 40: break
         _head_fs -= 4
     _head_fs = text_fit_gate.fit_font_size(_head_lines, _head_fs, _tw, FONT)
     if _norm_text(" ".join(_head_lines)) != _norm_text(v["hook"]):
@@ -1167,7 +1167,7 @@ def render(v, out, image="", seconds=None, product=None):
     if _cap_fs < 56 or text_fit_gate.measure_line(_cap_widest, _cap_fs, FONT) * CAPTION_POP > 860:
         raise RuntimeError(f"CAPTION GATE SEND_BACK caption {_cap_fs}px widest {_cap_widest!r} cannot render >=56px inside safe width")
     _blocks = [
-     {"role": "headline", "lines": _head_lines, "font_size": _head_fs, "font_path": FONT, "y": 72, "padding": 0},
+     {"role": "headline", "lines": _head_lines, "font_size": _head_fs, "font_path": FONT, "y": 80, "padding": 0},
      {"role": "headline_small", "lines": [v["product"].upper()], "font_size": 34, "font_path": FONT, "y": 80, "padding": 0},
      {"role": "caption", "lines": [_cap_widest], "font_size": _cap_fs, "font_path": FONT, "y": CAPTION_Y, "padding": 3, "scale": CAPTION_POP},
      {"role": "sub", "text": _offer["sub"], "font_size": _sub_fs, "font_path": FONT, "y": 1430, "padding": 0},
@@ -1185,7 +1185,7 @@ def render(v, out, image="", seconds=None, product=None):
     _plate(v, scenes[0], acc, _thumb_plate, scrim=False)
     _tim = _Im.open(_thumb_plate).convert("RGB"); _td = _Dr.Draw(_tim)
     _acc_rgb = tuple(int(acc[i:i + 2], 16) for i in (2, 4, 6))
-    _y = 72
+    _y = 80
     for _j, _line in enumerate(_head_lines):
         _hf = _Fo.truetype(FONT, _head_fs)
         _td.text((543, _y + 3), _line, font=_hf, fill=(0, 0, 0), anchor="ma")
@@ -1241,7 +1241,7 @@ def render(v, out, image="", seconds=None, product=None):
               f":enable='gte(t,{cta_t:.2f})'[ct]")
     _head_dt = [f"drawtext=fontfile={FONT}:text='{_esc(line)}':fontsize={_head_fs}:"
                 f"fontcolor={'white' if j < len(_head_lines) - 1 else acc}:borderw=3:bordercolor=black:"
-                f"x=(w-text_w)/2:y={72 + int(j * _head_fs * 1.04)}:enable='lt(t,3)'"
+                f"x=(w-text_w)/2:y={80 + int(j * _head_fs * 1.04)}:enable='lt(t,3)'"
                 for j, line in enumerate(_head_lines)]
     overlay = [f"ass={assf}", *_head_dt,
         f"drawtext=fontfile={FONT}:text='{_esc(v['product'].upper())}':fontsize=34:fontcolor=white:borderw=2:bordercolor=black:x=(w-text_w)/2:y=80:enable='gte(t,3)'",
