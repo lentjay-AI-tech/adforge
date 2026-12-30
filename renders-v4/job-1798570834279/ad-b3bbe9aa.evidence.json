@@ -1,0 +1,186 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Wait.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 0.409
+  },
+  {
+   "text": "Newark business owners \u2014 losing customers to competitors online is quietly costing you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 380,
+   "emphasis": false,
+   "start": 0.409,
+   "speech_sec": 5.319
+  },
+  {
+   "text": "Picture it \u2014 you know, honestly, this scene.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 5.728,
+   "speech_sec": 3.273
+  },
+  {
+   "text": "Customers searching online and choosing your competitor.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 9.001,
+   "speech_sec": 2.864
+  },
+  {
+   "text": "That's the trap.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": true,
+   "start": 11.865,
+   "speech_sec": 1.227
+  },
+  {
+   "text": "It's not effort you're missing.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 13.093,
+   "speech_sec": 2.046
+  },
+  {
+   "text": "It's order.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 15.138,
+   "speech_sec": 0.818
+  },
+  {
+   "text": "It doesn't announce itself, and it doesn't get cheaper while you wait.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 640,
+   "emphasis": false,
+   "start": 15.957,
+   "speech_sec": 4.91
+  },
+  {
+   "text": "Newark AI Audit audits your marketing and ranks every fix \u2014 wait, I mean let me say that plainer.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 20.866,
+   "speech_sec": 7.774
+  },
+  {
+   "text": "It shows you what matters, what doesn't, and what comes first.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": true,
+   "start": 28.64,
+   "speech_sec": 4.501
+  },
+  {
+   "text": "Straight questions.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 33.141,
+   "speech_sec": 0.818
+  },
+  {
+   "text": "No fluff.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 33.959,
+   "speech_sec": 0.818
+  },
+  {
+   "text": "Look, nothing hidden, honestly, and nothing you can't check yourself.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 34.777,
+   "speech_sec": 4.091
+  },
+  {
+   "text": "Here's the part nobody says out loud.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 38.869,
+   "speech_sec": 2.864
+  },
+  {
+   "text": "Um, inside, honestly, you get the score, the ordered moves, and the first step \u2014 in order, so you're not guessing anymore.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 460,
+   "emphasis": false,
+   "start": 41.733,
+   "speech_sec": 9.001
+  },
+  {
+   "text": "Tap the link \u2014 free audit.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 50.734,
+   "speech_sec": 2.455
+  },
+  {
+   "text": "You know, another week of guessing costs more than looking.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 53.189,
+   "speech_sec": 4.091
+  }
+ ],
+ "script_hash": "3dafdc1e48cd9da57635ce53d422cc8cfacfc61d41d5134606f1967308daadfe",
+ "voice_file": "ad-b3bbe9aa.voice.mp3",
+ "voice_sha256": "496af5d67c5766bae463f310066a533383355da179e5150113280ea05323f000",
+ "voice_bytes": 1147791,
+ "job_id": "job-1798570834279",
+ "score": {
+  "hook": 95,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 96,
+  "brand_fit": 95,
+  "ctr_curiosity": 92,
+  "liveliness": 95,
+  "specificity": 96,
+  "human_ness": 90.4,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

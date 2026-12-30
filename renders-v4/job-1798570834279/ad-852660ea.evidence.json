@@ -1,0 +1,195 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "3 warning signs losing customers to competitors online is about to cost you real money.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 360,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 6.283
+  },
+  {
+   "text": "Sign one \u2014 sorry, quick list \u2014 results swing and nobody knows why.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 6.283,
+   "speech_sec": 5.445
+  },
+  {
+   "text": "Sign two?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 11.729,
+   "speech_sec": 0.838
+  },
+  {
+   "text": "Effort's up.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 12.566,
+   "speech_sec": 0.838
+  },
+  {
+   "text": "Payoff's down \u2014 I mean, down while you're working harder than ever.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 13.404,
+   "speech_sec": 5.027
+  },
+  {
+   "text": "Sign three.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 18.431,
+   "speech_sec": 0.838
+  },
+  {
+   "text": "Customers searching online and choosing your competitor.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 660,
+   "emphasis": false,
+   "start": 19.268,
+   "speech_sec": 2.932
+  },
+  {
+   "text": "Sound familiar?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 22.201,
+   "speech_sec": 0.838
+  },
+  {
+   "text": "Honestly, it should.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 23.038,
+   "speech_sec": 1.257
+  },
+  {
+   "text": "That's who Newark AI Audit was built for.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": false,
+   "start": 24.295,
+   "speech_sec": 3.351
+  },
+  {
+   "text": "Here's why that matters.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 27.646,
+   "speech_sec": 1.676
+  },
+  {
+   "text": "Um, you'd get the score, the ordered moves, and the first step, honestly, every weak spot named, in order, in plain English, so you're not chasing the expensive problem first.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": true,
+   "start": 29.322,
+   "speech_sec": 12.566
+  },
+  {
+   "text": "Name it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 41.888,
+   "speech_sec": 0.838
+  },
+  {
+   "text": "Order it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 42.726,
+   "speech_sec": 0.838
+  },
+  {
+   "text": "Honestly, start there.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 470,
+   "emphasis": false,
+   "start": 43.564,
+   "speech_sec": 1.257
+  },
+  {
+   "text": "Tap the link \u2014 free audit now.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 44.82,
+   "speech_sec": 2.932
+  },
+  {
+   "text": "Honestly, just start.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 47.752,
+   "speech_sec": 1.257
+  },
+  {
+   "text": "Don't wait until it costs you another month.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": false,
+   "start": 49.009,
+   "speech_sec": 3.351
+  }
+ ],
+ "script_hash": "b83c1b001a62b2d066f5db067d5144b6d4ac9f3e6b3c641bde6c9cf562ebdc50",
+ "voice_file": "ad-852660ea.voice.mp3",
+ "voice_sha256": "4b743eee5dc779d172d78c95e67ffa7f1e12b0ec833736b5046c863ff3cd99a7",
+ "voice_bytes": 1049391,
+ "job_id": "job-1798570834279",
+ "score": {
+  "hook": 96,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 94,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 91.8,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}
