@@ -77,10 +77,11 @@ BANNED_VOCAB = {
                r"\bregister\b", r"\bsales\b", r"\bguessing\b"],
  "scorecard": [r"\bdiscipline\b", r"\broutine\b", r"\bchecklist\b",
                r"\bweekly reset\b", r"\bdrift\w*\b"],
+ "newark": [],
  "default": []}
 def _pkey_name(name):
     n = str(name or "").lower()
-    return "sovereign" if "sovereign" in n else "scorecard" if "scorecard" in n else "default"
+    return "sovereign" if "sovereign" in n else "scorecard" if "scorecard" in n else "newark" if "newark" in n else "default"
 def script_vocab_gate(v, product=None):
     """v7 prevention gate: cross-product vocabulary, filler cap,
     spoken deliverables + CTA. Any defect = SEND_BACK reasons."""
@@ -183,7 +184,7 @@ def variants(p, n=10):
      "social-proof": "{hook} [pause 385ms] {audience_cap} aren't switching, honestly, because it's trendy. They're switching because waiting got too expensive — hold on, I mean expensive in a way you can actually measure. [breath] Here's the honest math. Um, {name} gives you {deliverables} — *{order_word}*, plain English, none of that, honestly, *vague* motivational stuff that doesn't change anything. [pause 950ms] Honestly, it's the *order* that matters most, you know. Start with the *wrong* thing first and you're busy, tired, and still behind. [breath] [breath] {price_line}{cta} and get there, you know, before another week does. [pause 455ms]",
      "AIDA": "{hook} [pause 380ms] Meet {name}. Honestly. [breath] It's built for {audience} who're tired of guessing. Really tired, honestly. The kind where you're working harder and somehow falling behind anyway. [pause 640ms] It {mechanism}, and it doesn't bury you in jargon either. [pause 950ms] Here's why it works. Um, you get {deliverables}, *{order_word}*, in plain English, honestly, so you know what you'd do *first* and what can honestly wait. [breath] {price_line}{cta}. [breath] Don't put this off another *week*, you know. Your future self is already thanking you for *looking*. [pause 460ms]",
     }
-    hooks = HOOKS_BY_PRODUCT[key]; out=[]
+    hooks = HOOKS_BY_PRODUCT.get(key, HOOKS_BY_PRODUCT["default"]); out=[]
     for i in range(n):
         hook_t, kind = hooks[i % len(hooks)]
         hook = hook_t.format(**d)
@@ -441,7 +442,7 @@ def offer_text(v, product=None):
             sub = f"{price} \u2014 DAILY DISCIPLINE SYSTEM"
         badge = ["WATCH THIS", price, "SEE HOW IT WORKS", "TAP THE LINK"]
     elif free:
-        sub = f"FREE \u2014 {name.upper()}" if name else "FREE"
+        sub = "FREE \u2014 START HERE"  # never repeat product name (duplicate-center gate)
         badge = ["WATCH THIS", "FREE", "SEE HOW IT WORKS", "TAP THE LINK"]
     else:
         sub, badge = name.upper(), ["WATCH THIS", "SEE HOW IT WORKS", "TAP THE LINK"]
@@ -778,12 +779,14 @@ PRODUCT_UI = {
  "sovereign": {"assets": ["owner-city.jpg", "owner-table.jpg",
                           "owner-screens.jpg", "owner-papers.jpg"],
                "ui": ["routine", "checklist", "review", "reset"]},
+ "newark": {"assets": SCENE_ASSETS, "ui": ["audit_score", "ordered_moves", "first_step"]},
  "default": {"assets": SCENE_ASSETS, "ui": ["score", "fixlist"]}}
 FEATURE_KEYWORDS = {
  "register": "register check", "score": "score by category",
  "fixlist": "ranked fix list", "routine": "daily routine map",
  "checklist": "morning checklist", "review": "evening review",
- "reset": "weekly reset"}
+ "reset": "weekly reset", "audit_score": "the score",
+ "ordered_moves": "the ordered moves", "first_step": "the first step"}
 def _product_key(v, product=None):
     return _pkey_name((product or {}).get("name") or v.get("product"))
 def panel_rect(asset, scene=None):
@@ -1030,7 +1033,10 @@ UI_DATA = {
  "routine": ("DAILY ROUTINE MAP", [("Wake + light", "6:00"), ("First move", "6:30"), ("Deep work", "7:00")]),
  "checklist": ("MORNING CHECKLIST", [("Make the bed", "DONE"), ("Train", "DONE"), ("Plan the day", "NEXT")]),
  "review": ("EVENING REVIEW", [("Kept the routine", "YES"), ("Drift caught", "2x"), ("Tomorrow set", "YES")]),
- "reset": ("WEEKLY RESET", [("Review the week", "SUN"), ("Set 3 targets", "NEXT"), ("Clear the desk", "DONE")])}
+ "reset": ("WEEKLY RESET", [("Review the week", "SUN"), ("Set 3 targets", "NEXT"), ("Clear the desk", "DONE")]),
+ "audit_score": ("YOUR SCORE", [("Online presence", "CHECK"), ("Reviews", "CHECK"), ("First impression", "CHECK")]),
+ "ordered_moves": ("ORDERED MOVES", [("1. Fix visibility", "DO FIRST"), ("2. Earn reviews", "NEXT"), ("3. Sharpen offer", "THEN")]),
+ "first_step": ("FIRST STEP", [("Pick move one", "TODAY"), ("Do it this week", "START"), ("Then move two", "NEXT")])}
 def _draw_ui_card(ui, acc_hex, out_path, seed=0, style="rows"):
     """Transparent UI card 900x360, unique per variant: layout style
     (rows/bars/steps/bigstat) + seeded example values. EXAMPLE label."""
@@ -1153,7 +1159,7 @@ def render(v, out, image="", seconds=None, product=None):
     _tw = 900; _head_fs = 72
     while True:
         _head_lines = text_fit_gate.wrap_measured(v["headline"].upper(), _head_fs, _tw, FONT)
-        if (len(_head_lines) <= 3 and 80 + len(_head_lines) * _head_fs * 1.04 <= 340) or _head_fs <= 40: break
+        if (len(_head_lines) <= 4 and 80 + len(_head_lines) * _head_fs * 1.04 <= 340) or _head_fs <= 40: break
         _head_fs -= 4
     _head_fs = text_fit_gate.fit_font_size(_head_lines, _head_fs, _tw, FONT)
     if _norm_text(" ".join(_head_lines)) != _norm_text(v["hook"]):
