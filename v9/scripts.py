@@ -1,5 +1,5 @@
-# v14 cure 3 (33034412, ff1240fe, 69ef1798 only; PASS e5344551/5f5cf3e2/f79e2737 untouched, not rendered).
-# Composites 99000020x built in build_v14.py; preserved 990000102/103 rebuilt same design.
+# v15 cure 1 (69ef1798 only; PASS e5344551 93/5f5cf3e2 92/f79e2737 92/33034412 92/ff1240fe 92 untouched, excluded).
+# Composites 99000030x built in build_v15.py; preserved 990000103/203/204 rebuilt same design.
 # Beats: (text, literal_visual_noun, clip, ui)
 ADS=[
  dict(job='job-1798467216722',vid='5f5cf3e2',kind='cfb',thumb='(THE LEAK\nHAS A NAME)',base='bases/cfb-5f5cf3e2-v12.jpg',beats=[
@@ -55,11 +55,11 @@ ADS=[
  dict(job='job-1798549369177',vid='69ef1798',kind='sov',thumb='(ORDER YOUR\nDAY FIRST)',base='bases/sov-69ef1798-v12.jpg',beats=[
   ("Order your day first, at the laptop, before reaction.",'laptop desk',4928380,None),
   ("Morning coffee, then routine, then training, then desk.",'coffee routine training desk',990000103,None),
-  ("Skip the order and drift fills the gym gap.",'gym dumbbells',6455339,None),
-  ("The Sovereign System maps that order at your desk daily.",'desk notebook',4872862,'DAILY ROUTINE MAP'),
-  ("Morning Checklist opens the notebook. Every single day.",'morning checklist notebook writing pen',9046256,'MORNING CHECKLIST'),
-  ("Evening Review closes the laptop day, in writing.",'evening review pen notebook desk',990000204,'EVENING REVIEW'),
-  ("Weekly Reset fixes the weak spot, like battle ropes.",'battle ropes training',6388397,'WEEKLY RESET'),
+  ("No order, no gym, and the day drifts.",'gym dumbbells',6455339,None),
+  ("The Sovereign System maps that order at your desk daily.",'desk notebook',990000301,'DAILY ROUTINE MAP'),
+  ("Morning Checklist opens the notebook. Every single day.",'morning checklist notebook writing pen',990000302,'MORNING CHECKLIST'),
+  ("Evening Review ends the day in writing.",'evening review pen notebook desk',990000204,'EVENING REVIEW'),
+  ("Weekly Reset fixes the weak spot, like battle ropes.",'battle ropes training',990000303,'WEEKLY RESET'),
   ("Four deliverables, one desk system, one price: $299.",'desk planner cash dollars',990000203,'$299 TOTAL'),
   ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
 ]
@@ -71,8 +71,8 @@ ACTIONS={
  'ff1240fe':['writing-list','alarm-coffee','dumbbell-stand','desk-laptop','writing-checklist','evening-writing','pullup','price-calc','owner-cta'],
  '69ef1798':['laptop-typing','coffee-training-desk','gym-walk','desk-notebook','writing-checklist','evening-close','battle-ropes','price-cash-planner','owner-cta'],
 }
-# subclips consumed by v14 composites (downloaded, never a beat slot themselves)
-CANDIDATES=[5707921,5707912,7594021,6455330,4928378,5466779,5466763,4928368,4872864,4872875,4872887,5466780,7594027]
+# subclips consumed by composites (downloaded, never a beat slot themselves)
+CANDIDATES=[5707921,5707912,7594021,6455330,4928378,5466779,5466763,4928368,4872864,4872875,4872887,5466780,7594027,9046256,6388397]
 SOV_DELIVERABLES=['DAILY ROUTINE MAP','MORNING CHECKLIST','EVENING REVIEW','WEEKLY RESET']
 if __name__=='__main__':
  for kind in ('cfb','sov'):
