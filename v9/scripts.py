@@ -46,7 +46,7 @@ ADS=[
   ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
  dict(job='job-1798549369177',vid='ff1240fe',kind='sov',thumb='(YOUR DAY\nNEEDS A SYSTEM)',base='bases/sov-ff1240fe-v12.jpg',beats=[
   ("Your day needs a system, written in this notebook.",'notebook writing',4872859,None),
-  ("Morning coffee poured, alarm answered, day starts ahead.",'alarm clock coffee',7594025,None),
+  ("Morning coffee poured, alarm answered, day starts ahead.",'alarm clock coffee','plate:alarm-coffee',None),
   ("No routine, no training, no review. Just reaction.",'dumbbell training',6388424,None),
   ("The Sovereign System maps your desk day, hour by hour.",'desk laptop notebook',4872866,'DAILY ROUTINE MAP'),
   ("Morning Checklist in the notebook, before anything else.",'notebook checklist',4928368,'MORNING CHECKLIST'),

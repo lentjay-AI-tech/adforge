@@ -152,15 +152,16 @@ def main():
   # slots = beats exactly (literal FIT sync), unique stock id per slot, no presenter
   slots=[]
   for i,(text,noun,cid,ui) in enumerate(ad['beats']):
-   if cid!='owner': assert os.path.exists(f'{ROOT}/clips/{cid}.mp4'),f'clip missing {cid}'
+   if cid!='owner' and not str(cid).startswith('plate:'): assert os.path.exists(f'{ROOT}/clips/{cid}.mp4'),f'clip missing {cid}'
    ds=(total-beat_t[i][0]) if i==len(ad['beats'])-1 else (beat_t[i][1]-beat_t[i][0])
    slots.append(dict(start=round(beat_t[i][0],3),noun=noun,dur=round(ds,3),clip=cid,beat=i,ui=ui))
   inputs=[]; filt=[]
   for si,s_ in enumerate(slots):
    D=max(s_['dur'],0.1)
-   if s_['clip']=='owner':
-    # real pan across the owner scene (no freeze): 1296x2304 -> moving 1080x1920 window
-    inputs+=['-loop','1','-framerate','24','-t',f"{s_['dur']:.3f}",'-i',f"{ROOT}/{ad['base']}"]
+   if s_['clip']=='owner' or str(s_['clip']).startswith('plate:'):
+    # real pan across the still scene (no freeze): 1296x2304 -> moving 1080x1920 window
+    src=f"{ROOT}/{ad['base']}" if s_['clip']=='owner' else f"{ROOT}/plates/{str(s_['clip'])[6:]}.jpg"
+    inputs+=['-loop','1','-framerate','24','-t',f"{s_['dur']:.3f}",'-i',src]
     filt.append(f"[{si}:v]scale=1296:2304:force_original_aspect_ratio=increase,crop=1296:2304,fps=24,crop={W}:{H}:x='(in_w-out_w)*t/{D:.3f}':y='(in_h-out_h)*(1-t/{D:.3f})',setsar=1,setpts=PTS-STARTPTS[v{si}]")
    else:
     cf=f"{ROOT}/clips/{s_['clip']}.mp4"; cd=dur(cf)
