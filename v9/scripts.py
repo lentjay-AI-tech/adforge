@@ -1,68 +1,73 @@
-# beats: (text, [clip ids], ui_title or None)
-CFB_CLIPS={'till':[13736697,4122971],'counter':[13737109,9046236,13736683],'payroll':[5466777,8479058,6266262],'shop':[5707938,7754395,4081583],'card':[3912850,5240825]}
-SOV_CLIPS={'alarm':[7594018,7593912],'routine':[12322593,7171014],'training':[6454274,6455340,6389558,6388406],'desk':[4872863,4928384,4872872]}
+# v11: beats (text, literal_visual_noun, clip_id_or_'owner', ui_or_None)
+# Clip pools are per-variant and disjoint across all 3 variants per product
+# (zero reuse). Every clip frame was visually verified literal for its beat:
+# no skincare, no supermarket aisle, no bed. Final beat = owner + product + link.
 ADS=[
- dict(job='job-1798467216722',vid='5f5cf3e2',kind='cfb',thumb='(THE LEAK\nHAS A NAME)',beats=[
-  ("Your competitor fixed this leak. You haven't. Yet.",'counter',None),
-  ("Busy counter, full till, payroll due, and sales still flat?",'till',None),
-  ("Guessing costs more than checking, every single week.",'payroll',None),
-  ("The Closed for Business Scorecard checks your register first.",'counter','REGISTER CHECK'),
-  ("Then it scores every category, honestly, in plain English.",'shop','SCORE BY CATEGORY'),
-  ("And it ranks your fixes in payoff order.",'card','RANKED FIX LIST'),
-  ("One clear score. One fix list. One first move today.",'shop','FIRST MOVE: TODAY'),
-  ("It's free, and it takes minutes, not another month.",'till',None),
-  ("Tap the link. It's free. Fix the biggest leak first.",'shop',None)]),
- dict(job='job-1798467216722',vid='e5344551',kind='cfb',thumb='(STOP\nGUESSING)',beats=[
-  ("POV: the leak finally has a name, and a fix.",'shop',None),
-  ("Customers at the counter. Cards tapping. Till still short.",'card',None),
-  ("Payroll lands Friday whether sales showed up or not.",'payroll',None),
-  ("The Closed for Business Scorecard finds where money escapes.",'till','CASH LEAK FOUND'),
-  ("Register check first. Category scores second. No vague advice.",'counter','REGISTER + SCORES'),
-  ("Then a ranked fix list, biggest payoff at the top.",'shop','RANKED FIX LIST'),
-  ("You see the score, the leak, and today's first move.",'shop','FIRST MOVE: TODAY'),
-  ("Free to run. Minutes to finish. Built for owners.",'counter',None),
-  ("Tap the link. It's free. Name your leak today.",'till',None)]),
- dict(job='job-1798467216722',vid='33034412',kind='cfb',thumb='(FIX ORDER\nIS EVERYTHING)',beats=[
-  ("What changes first? The order you fix things in.",'counter',None),
-  ("Most owners fix the loud problem, not the costly one.",'shop',None),
-  ("Meanwhile the till, the counter, and payroll keep leaking.",'till',None),
-  ("The Closed for Business Scorecard checks the register first.",'counter','REGISTER CHECK'),
-  ("It scores every category so weak spots can't hide.",'payroll','SCORE BY CATEGORY'),
-  ("Then it ranks fixes by payoff, not by noise.",'card','RANKED FIX LIST'),
-  ("Start at the top. One move today. Then the next.",'shop','FIRST MOVE: TODAY'),
-  ("Free, fast, and specific enough to act on immediately.",'till',None),
-  ("Tap the link. It's free. Fix in the right order.",'shop',None)]),
- dict(job='job-1798549369177',vid='f79e2737',kind='sov',thumb='(DRIFT\nENDS HERE)',beats=[
-  ("Three warning signs drift is costing you another month.",'routine',None),
-  ("Alarm ignored. Morning wasted. Training skipped again.",'alarm',None),
-  ("Another week gone, same habits, same drift, same result.",'routine',None),
-  ("The Sovereign System: Daily Routine Map for every day.",'desk','DAILY ROUTINE MAP'),
-  ("Morning Checklist to start. Evening Review to close.",'desk','MORNING CHECKLIST'),
-  ("Weekly Reset to correct course before drift compounds.",'training','WEEKLY RESET'),
-  ("Four deliverables. One system. All for $299 total.",'desk','$299 TOTAL'),
-  ("That's $299 for focus, strength, and days that count.",'training',None),
-  ("Tap the link to start. Own tomorrow morning first.",'alarm',None)]),
- dict(job='job-1798549369177',vid='ff1240fe',kind='sov',thumb='(YOUR DAY\nNEEDS A SYSTEM)',beats=[
-  ("POV: the drift finally has a name, and a system.",'routine',None),
-  ("Alarm rings. You snooze. The day starts behind.",'alarm',None),
-  ("No routine, no training, no review. Just reaction.",'training',None),
-  ("The Sovereign System gives every day a written structure.",'desk','DAILY ROUTINE MAP'),
-  ("Daily Routine Map. Morning Checklist. Evening Review.",'desk','MORNING CHECKLIST'),
-  ("Weekly Reset, so one bad day never becomes a month.",'routine','WEEKLY RESET'),
-  ("All four deliverables, one system, for $299 total.",'desk','$299 TOTAL'),
-  ("Focus and strength, built step by step, daily.",'training',None),
-  ("Tap the link to start. Run your day on purpose.",'training',None)]),
- dict(job='job-1798549369177',vid='69ef1798',kind='sov',thumb='(ORDER YOUR\nDAY FIRST)',beats=[
-  ("What changes first? The order your day runs in.",'routine',None),
-  ("Alarm first, then routine, then training, then desk.",'alarm',None),
-  ("Skip the order and drift fills every gap.",'routine',None),
-  ("The Sovereign System maps that order for you daily.",'desk','DAILY ROUTINE MAP'),
-  ("Morning Checklist opens it. Evening Review closes it.",'desk','MORNING CHECKLIST'),
-  ("Weekly Reset fixes the weak spot before it spreads.",'training','WEEKLY RESET'),
-  ("Four deliverables, one system, one price: $299 total.",'desk','$299 TOTAL'),
-  ("No guessing. No drifting. Just the next right step.",'training',None),
-  ("Tap the link to start. Put tomorrow in order tonight.",'alarm',None)]),
+ dict(job='job-1798467216722',vid='5f5cf3e2',kind='cfb',thumb='(THE LEAK\nHAS A NAME)',base='bases/cfb-5f5cf3e2.jpg',beats=[
+  ("The leak has a name, and your competitor already fixed it.",'counter',13737109,None),
+  ("Cards tap at the counter, but the till stays short.",'card terminal',3912850,None),
+  ("Payroll is due Friday, so count the cash honestly.",'cash calculator',5466777,None),
+  ("The Closed for Business Scorecard checks your register first.",'register',13736683,'REGISTER CHECK'),
+  ("Then it scores every category in your shop, plainly.",'shop shelves',5707938,'SCORE BY CATEGORY'),
+  ("It ranks your fixes in a notebook payoff list.",'notebook calculator',5466767,'RANKED FIX LIST'),
+  ("At the counter, serve the first fix today.",'counter customer',9046238,'FIRST MOVE: TODAY'),
+  ("Tap a card, run it free, in minutes not months.",'card terminal',5240825,None),
+  ("Tap the link below for the free Closed for Business Scorecard.",'owner','owner',None)]),
+ dict(job='job-1798467216722',vid='e5344551',kind='cfb',thumb='(STOP\nGUESSING)',base='bases/cfb-e5344551.jpg',beats=[
+  ("Stop guessing at the counter why sales stay flat.",'counter',9046236,None),
+  ("Customers check out, the till rings, profit still hides.",'checkout till',4122971,None),
+  ("Payroll lands Friday whether the calculator likes it or not.",'calculator cash',6266262,None),
+  ("The Closed for Business Scorecard checks the register first.",'register tablet',9046227,'REGISTER CHECK'),
+  ("It scores every shop category so weak spots show.",'shop shelves',5707916,'SCORE BY CATEGORY'),
+  ("Then it writes your ranked fix list, payoff first.",'notebook writing',4928387,'RANKED FIX LIST'),
+  ("Pick today's first move with your staff, then act.",'shop staff',5707917,'FIRST MOVE: TODAY'),
+  ("Free to run. Count the cash in minutes, not months.",'cash notebook',5466765,None),
+  ("Tap the link below for the free Closed for Business Scorecard.",'owner','owner',None)]),
+ dict(job='job-1798467216722',vid='33034412',kind='cfb',thumb='(FIX ORDER\nIS EVERYTHING)',base='bases/cfb-33034412.jpg',beats=[
+  ("Fix order is everything at this counter, starting now.",'counter tablet',9046255,None),
+  ("Most owners rearrange the shop, not the costly leak.",'clothing shop',5707918,None),
+  ("Meanwhile payroll cash keeps leaving, week after week.",'cash calculator',8479058,None),
+  ("The Closed for Business Scorecard checks the register first.",'cafe counter register',9046237,'REGISTER CHECK'),
+  ("It scores every category, from shelves to clothing racks.",'clothing rack shop',5707919,'SCORE BY CATEGORY'),
+  ("Then it ranks fixes by payoff on the calculator.",'calculator notebook',5466766,'RANKED FIX LIST'),
+  ("Start at the counter today. One move, then next.",'cafe counter',13736675,'FIRST MOVE: TODAY'),
+  ("Free, fast, and specific. Count the cash yourself.",'cash fan',5466773,None),
+  ("Tap the link below for the free Closed for Business Scorecard.",'owner','owner',None)]),
+ dict(job='job-1798549369177',vid='f79e2737',kind='sov',thumb='(DRIFT\nENDS HERE)',base='bases/sov-f79e2737.jpg',beats=[
+  ("Drift ends here, starting when that alarm clock rings.",'alarm clock',7594018,None),
+  ("Morning coffee first, then a plan, not a scroll.",'morning coffee',7594017,None),
+  ("Training skipped again is drift you can measure.",'dumbbell training',6455340,None),
+  ("The Sovereign System: a Daily Routine Map for every day.",'desk notebook',4872863,'DAILY ROUTINE MAP'),
+  ("A Morning Checklist you write before the day starts.",'notebook checklist',4928379,'MORNING CHECKLIST'),
+  ("An Evening Review, written at the desk, closes it.",'desk writing review',4928384,'EVENING REVIEW'),
+  ("A Weekly Reset, like training, corrects course early.",'battle ropes training',6388406,'WEEKLY RESET'),
+  ("All four deliverables, one planner system, $299 total.",'planner writing',4872872,'$299 TOTAL'),
+  ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
+ dict(job='job-1798549369177',vid='ff1240fe',kind='sov',thumb='(YOUR DAY\nNEEDS A SYSTEM)',base='bases/sov-ff1240fe.jpg',beats=[
+  ("Your day needs a system, written in this notebook.",'notebook writing',4872859,None),
+  ("Morning coffee poured, alarm answered, day starts ahead.",'morning coffee pour',7594022,None),
+  ("No routine, no training, no review. Just reaction.",'dumbbell training',6388424,None),
+  ("The Sovereign System maps your desk day, hour by hour.",'desk laptop notebook',4872866,'DAILY ROUTINE MAP'),
+  ("Morning Checklist in the notebook, before anything else.",'notebook checklist',4928368,'MORNING CHECKLIST'),
+  ("Evening Review at the desk, honest and written.",'desk review',4928375,'EVENING REVIEW'),
+  ("Weekly Reset, hard as training, before drift compounds.",'pull-up training',6388430,'WEEKLY RESET'),
+  ("All four deliverables at your desk, $299 total.",'desk laptop planner',4872887,'$299 TOTAL'),
+  ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
+ dict(job='job-1798549369177',vid='69ef1798',kind='sov',thumb='(ORDER YOUR\nDAY FIRST)',base='bases/sov-69ef1798.jpg',beats=[
+  ("Order your day first, at the laptop, before reaction.",'laptop desk',4928380,None),
+  ("Morning coffee, then routine, then training, then desk.",'coffee mug morning',7594021,None),
+  ("Skip the order and drift fills the gym gap.",'gym dumbbells',6455339,None),
+  ("The Sovereign System maps that order at your desk daily.",'desk notebook',4872862,'DAILY ROUTINE MAP'),
+  ("Morning Checklist opens the notebook. Every single day.",'notebook checklist',4872875,'MORNING CHECKLIST'),
+  ("Evening Review closes the laptop day, in writing.",'desk laptop review',4928386,'EVENING REVIEW'),
+  ("Weekly Reset fixes the weak spot, like battle ropes.",'battle ropes training',6388397,'WEEKLY RESET'),
+  ("Four deliverables, one desk system, one price: $299.",'desk laptop',4928372,'$299 TOTAL'),
+  ("Tap the link below to get The Sovereign System for $299.",'owner','owner',None)]),
 ]
+SOV_DELIVERABLES=['DAILY ROUTINE MAP','MORNING CHECKLIST','EVENING REVIEW','WEEKLY RESET']
 if __name__=='__main__':
+ for kind in ('cfb','sov'):
+  pool=[b[2] for a in ADS if a['kind']==kind for b in a['beats'] if b[2]!='owner']
+  print(kind,'clips',len(pool),'unique',len(set(pool)))
  for a in ADS:
   s=' '.join(b[0] for b in a['beats']); print(a['vid'],len(s.split()),s)
