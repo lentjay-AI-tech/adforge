@@ -26,7 +26,7 @@ REQUIRED={
 }
 WRITING={('f79e2737',4),('ff1240fe',4),('ff1240fe',5),('69ef1798',4)}
 FACE_BOX={  # fractions of 1080x1920 thumb, owner face/neck only (sky excluded)
- '5f5cf3e2':(.43,.42,.53,.52),'33034412':(.45,.40,.55,.50),
+ '5f5cf3e2':(.43,.42,.53,.52),'33034412':(.20,.35,.30,.43),
  'f79e2737':(.24,.60,.36,.68),'ff1240fe':(.30,.38,.50,.54),'69ef1798':(.44,.585,.54,.655)}
 CLIPS=f'{ROOT}/clips'
 
@@ -84,7 +84,7 @@ def enhance(ads):
             # register zoom: centre crop so register >=15% frame width, readable
             src=clip_path(13736683); tmp=src+'.tmp.mp4'
             run(['ffmpeg','-y','-v','error','-i',src,'-vf',
-                 'crop=iw*0.38:ih*0.38:iw*0.31:ih*0.20,scale=720:1280,fps=24,eq=saturation=1.12:contrast=1.06,unsharp=5:5:0.6,setsar=1',
+                 'crop=iw*0.44:ih*0.44:iw*0.08:ih*0.40,scale=720:1280,fps=24,eq=saturation=1.12:contrast=1.06,unsharp=5:5:0.6,setsar=1',
                  '-an','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p',tmp]); os.replace(tmp,src)
             # card tap: Mixkit 15914 segment where card meets terminal, sharp crop
             src=clip_path(990015914); tmp=src+'.tmp.mp4'; d=beat_dur(ad,7)
