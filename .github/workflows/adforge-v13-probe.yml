@@ -1,0 +1,54 @@
+name: adforge-v13-probe
+on:
+  push: {branches: [v13-cure], paths: ['.github/workflows/adforge-v13-probe.yml']}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {cat: [cash, cafe, shop, write, train, coffee]}}
+    concurrency: {group: "adforge-v13-probe-${{ matrix.cat }}", cancel-in-progress: false}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q pillow
+      - name: Probe candidate frames
+        env: {CAT: "${{ matrix.cat }}"}
+        run: |
+          mkdir -p frames
+          python3 - <<'PY'
+          import subprocess,os,concurrent.futures
+          from PIL import Image,ImageDraw,ImageFont
+          ranges={'cash':[(5466755,5466795),(6266255,6266275)],'cafe':[(9046215,9046265),(13736675,13736695),(13737100,13737120),(5240815,5240840)],'shop':[(5707905,5707950)],'write':[(4872850,4872890),(4928360,4928405)],'train':[(6388385,6388445),(6455330,6455350)],'coffee':[(7594010,7594040)]}
+          cat=os.environ['CAT']; ids=[i for a,b in ranges[cat] for i in range(a,b+1)]
+          combos=[f"hd_{w}_{h}_{f}fps" for w,h in [(720,1280),(1280,720),(1080,1920),(1920,1080)] for f in (30,25,24)]
+          def probe(i):
+              for c in combos:
+                  url=f'https://videos.pexels.com/video-files/{i}/{i}-{c}.mp4'
+                  ok=True
+                  for t in (1.0,3.5):
+                      o=f'frames/{i}-{t}.jpg'
+                      r=subprocess.run(['ffmpeg','-y','-v','error','-ss',str(t),'-i',url,'-frames:v','1','-vf','scale=270:480:force_original_aspect_ratio=increase,crop=270:480',o],capture_output=True,timeout=90)
+                      if r.returncode or not os.path.exists(o) or os.path.getsize(o)<2000: ok=False; break
+                  if ok: return i,c
+              return i,None
+          with concurrent.futures.ThreadPoolExecutor(8) as ex: res=list(ex.map(probe,ids))
+          print(cat,res,flush=True)
+          open(f'probe-{cat}.txt','w').write('\n'.join(f'{i} {c}' for i,c in res))
+          good=[i for i,c in res if c]
+          font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',28)
+          for part in range(0,len(good),18):
+              chunk=good[part:part+18]; cols=6; rows=(len(chunk)*2+cols-1)//cols
+              sheet=Image.new('RGB',(cols*270,rows*520),(0,0,0)); d=ImageDraw.Draw(sheet)
+              for k,i in enumerate(chunk):
+                  for j,t in enumerate((1.0,3.5)):
+                      n=k*2+j; x=(n%cols)*270; y=(n//cols)*520
+                      try: sheet.paste(Image.open(f'frames/{i}-{t}.jpg'),(x,y))
+                      except Exception: pass
+                      d.rectangle([x,y+480,x+270,y+520],fill=(0,0,0)); d.text((x+6,y+486),f'{i} t{t}',font=font,fill=(255,255,0))
+              sheet.save(f'sheet-{cat}-{part//18}.jpg',quality=82)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "adforge-v13-probe-${{ matrix.cat }}"
+          path: |
+            sheet-*.jpg
+            probe-*.txt
+            frames/*.jpg
