@@ -1,0 +1,40 @@
+name: adforge-v12
+on:
+  push: {branches: [v12-cure]}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {job: [job-1798467216722, job-1798549369177]}}
+    concurrency: {group: "adforge-v12-${{ matrix.job }}", cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && pip install -q pillow
+      - name: Download stock clips (free license, credit in evidence only, never burned)
+        run: |
+          mkdir -p v9/clips
+          python3 - <<'PY'
+          import subprocess,os,sys
+          sys.path.insert(0,'v9'); from scripts import ADS,CANDIDATES
+          ids=sorted({b[2] for a in ADS for b in a['beats'] if b[2]!='owner'}|set(CANDIDATES))
+          combos=[f"hd_{w}_{h}_{f}fps" for w,h in [(1080,1920),(720,1280),(1920,1080),(1280,720)] for f in (30,25,24)]
+          for i in ids:
+           out=f'v9/clips/{i}.mp4'
+           for c in combos:
+            url=f'https://videos.pexels.com/video-files/{i}/{i}-{c}.mp4'
+            if subprocess.run(['curl','-sfL','--max-time','120','-o',out,url]).returncode==0 and os.path.getsize(out)>100000:
+             print(i,c,os.path.getsize(out)); break
+           else: print('candidate miss',i) if i in CANDIDATES else (_ for _ in ()).throw(SystemExit(f'clip fail {i}'))
+          PY
+      - name: Candidate literal-fit frames (verify alarm/till/US-currency swaps)
+        run: |
+          mkdir -p v9/finals/candidates
+          python3 - <<'PY'
+          import subprocess,os,sys
+          sys.path.insert(0,'v9'); from scripts import CANDIDATES
+          for i in CANDIDATES:
+           f=f'v9/clips/{i}.mp4'
+           if os.path.exists(f): subprocess.run(['ffmpeg','-y','-v','error','-ss','2','-i',f,'-frames:v','1','-vf','scale=270:480',f'v9/finals/candidates/{i}.jpg'])
+          PY
+      - run: python3 v9/build.py "${{ matrix.job }}"
+      - uses: actions/upload-artifact@v4
+        with: {name: "adforge-v12-${{ matrix.job }}", path: v9/finals}
