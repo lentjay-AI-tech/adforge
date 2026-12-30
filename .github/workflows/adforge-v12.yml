@@ -38,4 +38,12 @@ jobs:
       - run: python3 v9/build.py "${{ matrix.job }}"
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: "adforge-v12-${{ matrix.job }}", path: v9/finals}
+        with:
+          name: "adforge-v12-${{ matrix.job }}"
+          path: |
+            v9/finals/*.mp4
+            v9/finals/*.jpg
+            v9/finals/evidence-v12.json
+            v9/finals/frames/*.jpg
+            v9/finals/candidates/759402*.jpg
+            v9/finals/candidates/759403*.jpg
