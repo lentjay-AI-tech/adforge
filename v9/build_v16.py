@@ -119,7 +119,7 @@ def make_composites(ad):
     segment(7594027,beat_dur(ad,3),clip_path(990000403),start=1.0,cx=.52,cy=.55)
     # beat4 notebook pen writing + literal checklist sheet ticking in
     d4=beat_dur(ad,4); base=f'{tmp}/b4-base.mp4'
-    segment(4928368,d4,base,start=0.6,cx=.55,cy=.66,fh=.68)
+    segment(4928368,d4,base,start=0.6,cx=.60,cy=.82,fh=.55)
     pngs=[]
     for k,checked in enumerate((1,2,3)):
         p=f'{tmp}/check{k}.png'; checklist_png(p,checked); pngs.append(p)
