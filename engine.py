@@ -1156,12 +1156,24 @@ def render(v, out, image="", seconds=None, product=None):
     for sc in scenes:
         active = [c["ui"] for c in cards if c["start"] <= sc["start"] < c["end"]]
         sc["ui"] = active[0] if active else None
-    _tw = 900; _head_fs = 72
-    while True:
-        _head_lines = text_fit_gate.wrap_measured(v["headline"].upper(), _head_fs, _tw, FONT)
-        if (len(_head_lines) <= 4 and 80 + len(_head_lines) * _head_fs * 1.04 <= 340) or _head_fs <= 40: break
-        _head_fs -= 4
-    _head_fs = text_fit_gate.fit_font_size(_head_lines, _head_fs, _tw, FONT)
+    # Headline fit (2026-12-31 CFB v8 job-1798723480184 visual-gate
+    # SEND_BACK): old fit used 1.04 draw spacing while _block_bbox
+    # measures 1.25, so 4-line headlines overlapped the caption band,
+    # and never checked tight-thumb width. Search largest fs whose
+    # measured bbox clears caption top (357) AND width >=820 (margin
+    # <=130); gates unchanged, fallback keeps old behaviour.
+    _tw = 900; _head_fs = 72; _head_lines = None
+    for _fs in range(72, 43, -2):
+        _lines = text_fit_gate.wrap_measured(v["headline"].upper(), _fs, _tw, FONT)
+        if len(_lines) > 4 or 80 + len(_lines) * _fs * 1.25 > 354: continue
+        if max(text_fit_gate.measure_line(_l, _fs, FONT) for _l in _lines) >= 820:
+            _head_fs, _head_lines = _fs, _lines; break
+    if _head_lines is None:
+        while True:
+            _head_lines = text_fit_gate.wrap_measured(v["headline"].upper(), _head_fs, _tw, FONT)
+            if (len(_head_lines) <= 4 and 80 + len(_head_lines) * _head_fs * 1.04 <= 340) or _head_fs <= 40: break
+            _head_fs -= 4
+        _head_fs = text_fit_gate.fit_font_size(_head_lines, _head_fs, _tw, FONT)
     if _norm_text(" ".join(_head_lines)) != _norm_text(v["hook"]):
         raise RuntimeError("VISUAL GATE SEND_BACK headline lines do not reconstruct full hook")
     _sub_fs = text_fit_gate.fit_font_size([_offer["sub"]], 40, _tw, FONT)
