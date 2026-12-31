@@ -1,0 +1,150 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Nobody shows you this part of small business growth.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 3.287
+  },
+  {
+   "text": "Watch.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 430,
+   "emphasis": false,
+   "start": 3.287,
+   "speech_sec": 0.365
+  },
+  {
+   "text": "It's not your logo.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 3.652,
+   "speech_sec": 1.461
+  },
+  {
+   "text": "It's not your hours.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 5.113,
+   "speech_sec": 1.461
+  },
+  {
+   "text": "You'd never guess it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 6.573,
+   "speech_sec": 1.461
+  },
+  {
+   "text": "Honestly, it's usually one boring number hiding inside a busy week \u2014 um, the number nobody writes down.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 960,
+   "emphasis": false,
+   "start": 8.034,
+   "speech_sec": 6.573
+  },
+  {
+   "text": "Closed for Business Scorecard hunts it with the register check, your score by category, and the ranked fix list \u2014 wait, scratch that, it doesn't hunt; it shows you, I mean plainly shows you, category by category, where money slips out.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 14.607,
+   "speech_sec": 14.972
+  },
+  {
+   "text": "You know, most owners guess wrong, and I don't blame them; you can't see it from the counter about which part is broken.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 500,
+   "emphasis": false,
+   "start": 29.58,
+   "speech_sec": 8.399
+  },
+  {
+   "text": "Curious which part yours is?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 37.979,
+   "speech_sec": 1.826
+  },
+  {
+   "text": "You'd point at the wrong one \u2014 I mean, most do, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 39.805,
+   "speech_sec": 4.382
+  },
+  {
+   "text": "That's why you'd check the number first.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": true,
+   "start": 44.187,
+   "speech_sec": 2.556
+  },
+  {
+   "text": "Tap the link \u2014 it's free.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 46.743,
+   "speech_sec": 2.191
+  },
+  {
+   "text": "Honestly, finding out costs nothing.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 48.934,
+   "speech_sec": 1.826
+  }
+ ],
+ "script_hash": "14f6eacc5b1c378fd4401ed8634c3feb803674fcd41cf00e8a4e61b20bdd9aee",
+ "voice_file": "ad-46bbefcd.voice.mp3",
+ "voice_sha256": "0b5ba287130309e87e1eae67b1ded69c3483a538e6b624475a4c00e53d1dc6e8",
+ "voice_bytes": 1017231,
+ "job_id": "job-1798723480184",
+ "score": {
+  "hook": 93,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 93,
+  "brand_fit": 95,
+  "ctr_curiosity": 96,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 90.6,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}

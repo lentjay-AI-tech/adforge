@@ -1,0 +1,168 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "What if a clear score and fix list started this week, not someday?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 380,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 4.869
+  },
+  {
+   "text": "Before: you close up.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 4.869,
+   "speech_sec": 1.498
+  },
+  {
+   "text": "Count the drawer.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 6.367,
+   "speech_sec": 1.124
+  },
+  {
+   "text": "Hope.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 7.491,
+   "speech_sec": 0.375
+  },
+  {
+   "text": "That's it, and you'd call that a plan?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 7.865,
+   "speech_sec": 2.996
+  },
+  {
+   "text": "After \u2014 well, after looks like knowing exactly which lever to pull Monday morning.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 930,
+   "emphasis": false,
+   "start": 10.862,
+   "speech_sec": 5.244
+  },
+  {
+   "text": "The bridge is Closed for Business Scorecard: the register check, your score by category, and the ranked fix list, in plain English.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 16.105,
+   "speech_sec": 8.24
+  },
+  {
+   "text": "Um, no new software to learn, honestly, no dashboard you'll abandon by Thursday.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 24.345,
+   "speech_sec": 4.869
+  },
+  {
+   "text": "It isn't homework.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 29.215,
+   "speech_sec": 1.124
+  },
+  {
+   "text": "Just your score, your weak spot, your first move.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 540,
+   "emphasis": true,
+   "start": 30.338,
+   "speech_sec": 3.371
+  },
+  {
+   "text": "You know, hope \u2014 wait, hope alone, I mean, isn't a pricing strategy.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 33.709,
+   "speech_sec": 4.869
+  },
+  {
+   "text": "You'd never price stock that way, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 38.578,
+   "speech_sec": 2.622
+  },
+  {
+   "text": "You'd want the count.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": true,
+   "start": 41.2,
+   "speech_sec": 1.498
+  },
+  {
+   "text": "I mean, you'd want it today.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 42.698,
+   "speech_sec": 2.247
+  },
+  {
+   "text": "Tap the link \u2014 it's free and trade hope for a number.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 44.945,
+   "speech_sec": 4.495
+  }
+ ],
+ "script_hash": "1b116623a3cb00d65f11300d3e424be6595dc9dd34ae2a598183b0c2e40cd1fe",
+ "voice_file": "ad-e079b284.voice.mp3",
+ "voice_sha256": "a2719fb90c3c4954a9de0c613b8d85ca998dee4797fa3a75aff5b94dd0807fa7",
+ "voice_bytes": 990831,
+ "job_id": "job-1798723480184",
+ "score": {
+  "hook": 91,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 96,
+  "brand_fit": 95,
+  "ctr_curiosity": 94,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 90.3,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}
