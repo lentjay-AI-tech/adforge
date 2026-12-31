@@ -1,0 +1,222 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "What changes first?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 1.252
+  },
+  {
+   "text": "The order you fix things in.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 1.252,
+   "speech_sec": 2.504
+  },
+  {
+   "text": "Before?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 3.755,
+   "speech_sec": 0.417
+  },
+  {
+   "text": "Honestly?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 4.173,
+   "speech_sec": 0.417
+  },
+  {
+   "text": "Guessing.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 4.59,
+   "speech_sec": 0.417
+  },
+  {
+   "text": "Hoping something sticks \u2014 I mean, hoping \u2014 hold on, hoping isn't a strategy, is it?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.007,
+   "speech_sec": 6.676
+  },
+  {
+   "text": "You know it isn't.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 11.683,
+   "speech_sec": 1.669
+  },
+  {
+   "text": "After \u2014 well, that's a clear score and fix list, with a plan you'd actually follow, honestly on a busy week, not some fantasy schedule you'd quit by Thursday.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 680,
+   "emphasis": true,
+   "start": 13.353,
+   "speech_sec": 12.101
+  },
+  {
+   "text": "The bridge is Closed for Business Scorecard, and it doesn't sugarcoat it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 25.453,
+   "speech_sec": 5.007
+  },
+  {
+   "text": "It names what's working.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 30.46,
+   "speech_sec": 1.669
+  },
+  {
+   "text": "It exposes what isn't.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 32.129,
+   "speech_sec": 1.669
+  },
+  {
+   "text": "It points at the exact weak spot.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 950,
+   "emphasis": true,
+   "start": 33.799,
+   "speech_sec": 2.921
+  },
+  {
+   "text": "Here's where it turns.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 36.719,
+   "speech_sec": 1.669
+  },
+  {
+   "text": "Um, then, honestly, it hands you the register check, your score by category, and the ranked fix list, in order.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 38.388,
+   "speech_sec": 8.345
+  },
+  {
+   "text": "First.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": true,
+   "start": 46.734,
+   "speech_sec": 0.417
+  },
+  {
+   "text": "Second.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 47.151,
+   "speech_sec": 0.417
+  },
+  {
+   "text": "Third.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 47.568,
+   "speech_sec": 0.417
+  },
+  {
+   "text": "You know, Only Free.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 47.986,
+   "speech_sec": 1.669
+  },
+  {
+   "text": "Tap the link \u2014 it's free.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 49.655,
+   "speech_sec": 2.504
+  },
+  {
+   "text": "Start the after picture today.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": true,
+   "start": 52.158,
+   "speech_sec": 2.086
+  },
+  {
+   "text": "Someday isn't a plan \u2014 wait, it never was.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 54.245,
+   "speech_sec": 3.755
+  }
+ ],
+ "script_hash": "ac6d0100758c04d025d5ade82e9cf14633b07c31e428e375c21f42c8d9fcde8b",
+ "voice_file": "ad-33034412.voice.mp3",
+ "voice_sha256": "d3887cdc7ee5823d713eacb2c5e549e46c33e215bf80b8f749dbc50ac90533be",
+ "voice_bytes": 1162191,
+ "job_id": "job-1798680313779",
+ "score": {
+  "hook": 91,
+  "script": 96,
+  "cta": 95,
+  "captions": 94,
+  "offer": 96,
+  "retention": 96,
+  "brand_fit": 95,
+  "ctr_curiosity": 94,
+  "liveliness": 97,
+  "specificity": 96,
+  "human_ness": 92.7,
+  "overall": 95,
+  "kind": "script_precheck_not_final",
+  "verdict": "PRECHECK_PASS"
+ }
+}
