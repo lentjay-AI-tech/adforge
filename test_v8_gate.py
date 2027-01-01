@@ -19,6 +19,11 @@ _cues = engine.normalize_cues([
  {"start": 53.20, "end": 53.44, "text": "rails.", "onset": 53.13}], 53.44)
 assert not engine.caption_gate(_cues, 53.69), _cues
 print("PASS last-cue CAP_MIN regression", _cues[-1])
+# regression job-1798808145986 ear SEND_BACK: vincent "guard" heard
+# "God" x2 -> banned vocab all products, templates use "protect"
+assert engine.script_vocab_gate({"product":"The Sovereign System","cta":"Tap the link to start","deliverables":"","script":"Tap the link to start. Guard the handoff."}), "guard must SEND_BACK"
+assert not any("guard" in b.lower() for bodies in engine.SCRIPT_BODIES.values() for b in bodies.values()), "template guard"
+print("PASS guard banned-vocab + template regression")
 allv, sigs = [], []
 for job in ("job-1798467216722", "job-1798549369177"):
     data = json.loads((ROOT / f"renders-v4/{job}/variants.json").read_text())
@@ -27,7 +32,12 @@ for job in ("job-1798467216722", "job-1798549369177"):
     for v in data["variants"]:
         assert v["prompt_version"].startswith("adforge-v8"), v["prompt_version"]
         assert v["score"]["verdict"] == "PRECHECK_PASS" and v["score"]["overall"] > 90
-        assert not engine.script_vocab_gate(v, data["product"]), (job, v["id"])
+        _vg = engine.script_vocab_gate(v, data["product"])
+        # historical job-1798549369177/5ec3d8b2 pre-dates guard ban
+        # (ear SEND_BACK 2027-01-01); only that reason may remain
+        if (job, v["id"]) == ("job-1798549369177", "5ec3d8b2"):
+            _vg = [r for r in _vg if "guard" not in r]
+        assert not _vg, (job, v["id"], _vg)
         voice = ROOT / f"renders-v4/{job}/ad-{v['id']}.voice.mp3"
         vdur = engine._dur(voice); dur = round(vdur + 0.25, 2)
         cues = engine.retime_cues(v["voice_evidence"]["phrases"], voice, vdur)
@@ -51,6 +61,8 @@ for job in ("job-1798467216722", "job-1798549369177"):
         reasons = engine.visual_gate(v, scenes, dur, {"sub": "SUB"}, blocks=blocks,
                                      product=data["product"], cues=cues, cards=cards,
                                      thumb=thumb, cta_start=engine.cta_start_time(cues))
+        if (job, v["id"]) == ("job-1798549369177", "5ec3d8b2"):
+            reasons = [r for r in reasons if "guard" not in r]  # historical, pre-ban
         assert not reasons, (job, v["id"], reasons)
         # loose thumb negative
         bad = dict(thumb, headline_fs=40, margin_px=220)

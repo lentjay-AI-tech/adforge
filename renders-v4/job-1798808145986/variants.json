@@ -414,7 +414,7 @@
    "id": "5ec3d8b2",
    "framework": "comparison",
    "hook": "Wait. The man you were last year just showed up. You haven't. Yet.",
-   "script": "Wait. The man you were last year just showed up. You haven't. Yet. [pause 365ms] He isn't more talented. He isn't younger. You'd pass him on the street. [breath] His alarm means something \u2014 wait, honestly, it means the decision's already made, because his evening already decided his morning. [breath] [pause 945ms] The Sovereign System builds that chain with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 um, each piece, I mean each single piece, handing you to the next, so no single hour has to carry the whole day. [breath] Wait, that's the part people skip: the handoff. [pause 475ms] You know your handoffs are where days die. You'd guard a meeting like that, honestly. I mean, you'd never let it slide. Guard the *handoff*. [breath] Tap the link to start and rebuild them, honestly, one *evening* at a time, *tonight*.",
+   "script": "Wait. The man you were last year just showed up. You haven't. Yet. [pause 365ms] He isn't more talented. He isn't younger. You'd pass him on the street. [breath] His alarm means something \u2014 wait, honestly, it means the decision's already made, because his evening already decided his morning. [breath] [pause 945ms] The Sovereign System builds that chain with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 um, each piece, I mean each single piece, handing you to the next, so no single hour has to carry the whole day. [breath] Wait, that's the part people skip: the handoff. [pause 475ms] You know your handoffs are where days die. You'd protect a meeting like that, honestly. I mean, you'd never let it slide. Protect the *handoff*. [breath] Tap the link to start and rebuild them, honestly, one *evening* at a time, *tonight*.",
    "cta": "Tap the link to start",
    "avatar": "owner",
    "headline": "Wait. The man you were last year just showed up. You haven't. Yet.",
@@ -563,7 +563,7 @@
     {
      "start": 41.54,
      "end": 43.08,
-     "text": "guard a meeting like"
+     "text": "protect a meeting like"
     },
     {
      "start": 43.08,
@@ -578,7 +578,7 @@
     {
      "start": 46.15,
      "end": 47.69,
-     "text": "slide. Guard the handoff."
+     "text": "slide. Protect the handoff."
     },
     {
      "start": 47.69,
@@ -645,7 +645,7 @@
       "gap_ms": 280,
       "emphasis": false,
       "start": 0.0,
-      "speech_sec": 0.384
+      "speech_sec": 0.376
      },
      {
       "text": "The man you were last year just showed up.",
@@ -653,8 +653,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 420,
       "emphasis": false,
-      "start": 0.384,
-      "speech_sec": 3.452
+      "start": 0.376,
+      "speech_sec": 3.385
      },
      {
       "text": "You haven't.",
@@ -662,8 +662,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 340,
       "emphasis": false,
-      "start": 3.836,
-      "speech_sec": 0.767
+      "start": 3.761,
+      "speech_sec": 0.752
      },
      {
       "text": "Yet.",
@@ -671,8 +671,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 365,
       "emphasis": false,
-      "start": 4.603,
-      "speech_sec": 0.384
+      "start": 4.513,
+      "speech_sec": 0.376
      },
      {
       "text": "He isn't more talented.",
@@ -680,8 +680,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 280,
       "emphasis": false,
-      "start": 4.987,
-      "speech_sec": 1.534
+      "start": 4.889,
+      "speech_sec": 1.504
      },
      {
       "text": "He isn't younger.",
@@ -689,8 +689,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 420,
       "emphasis": false,
-      "start": 6.521,
-      "speech_sec": 1.151
+      "start": 6.394,
+      "speech_sec": 1.128
      },
      {
       "text": "You'd pass him on the street.",
@@ -698,8 +698,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 350,
       "emphasis": false,
-      "start": 7.672,
-      "speech_sec": 2.302
+      "start": 7.522,
+      "speech_sec": 2.257
      },
      {
       "text": "His alarm means something \u2014 wait, honestly, it means the decision's already made, because his evening already decided his morning.",
@@ -707,8 +707,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 945,
       "emphasis": false,
-      "start": 9.974,
-      "speech_sec": 7.672
+      "start": 9.779,
+      "speech_sec": 7.522
      },
      {
       "text": "The Sovereign System builds that chain with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 um, each piece, I mean each single piece, handing you to the next, so no single hour has to carry the whole day.",
@@ -716,8 +716,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 350,
       "emphasis": false,
-      "start": 17.645,
-      "speech_sec": 17.262
+      "start": 17.301,
+      "speech_sec": 16.925
      },
      {
       "text": "Wait, that's the part people skip: the handoff.",
@@ -725,8 +725,8 @@
       "pitch_factor": 1.0,
       "gap_ms": 475,
       "emphasis": false,
-      "start": 34.907,
-      "speech_sec": 3.069
+      "start": 34.226,
+      "speech_sec": 3.009
      },
      {
       "text": "You know your handoffs are where days die.",
@@ -734,17 +734,17 @@
       "pitch_factor": 1.0,
       "gap_ms": 340,
       "emphasis": false,
-      "start": 37.976,
-      "speech_sec": 3.069
+      "start": 37.235,
+      "speech_sec": 3.009
      },
      {
-      "text": "You'd guard a meeting like that, honestly.",
+      "text": "You'd protect a meeting like that, honestly.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 520,
       "emphasis": false,
-      "start": 41.045,
-      "speech_sec": 2.685
+      "start": 40.244,
+      "speech_sec": 2.633
      },
      {
       "text": "I mean, you'd never let it slide.",
@@ -752,17 +752,17 @@
       "pitch_factor": 1.0,
       "gap_ms": 280,
       "emphasis": false,
-      "start": 43.73,
-      "speech_sec": 2.685
+      "start": 42.877,
+      "speech_sec": 2.633
      },
      {
-      "text": "Guard the handoff.",
+      "text": "Protect the handoff.",
       "speed": 100,
       "pitch_factor": 1.0,
       "gap_ms": 420,
       "emphasis": true,
-      "start": 46.415,
-      "speech_sec": 1.151
+      "start": 45.51,
+      "speech_sec": 1.128
      },
      {
       "text": "Tap the link to start and rebuild them, honestly, one evening at a time, tonight.",
@@ -770,11 +770,11 @@
       "pitch_factor": 1.0,
       "gap_ms": 120,
       "emphasis": true,
-      "start": 47.566,
-      "speech_sec": 5.754
+      "start": 46.638,
+      "speech_sec": 5.642
      }
     ],
-    "script_hash": "83f8ddbeb03af0ee710afeb15dceb1d21de8ae7daceeb4c487966a198e0c20b0"
+    "script_hash": "bd902e908d5eed2dd49f0f4034e706535f04f203e480d2a133dfad62dc94620a"
    }
   },
   {
