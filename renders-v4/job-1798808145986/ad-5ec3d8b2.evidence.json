@@ -1,0 +1,161 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Wait.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 0.384
+  },
+  {
+   "text": "The man you were last year just showed up.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 0.384,
+   "speech_sec": 3.452
+  },
+  {
+   "text": "You haven't.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 3.836,
+   "speech_sec": 0.767
+  },
+  {
+   "text": "Yet.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 365,
+   "emphasis": false,
+   "start": 4.603,
+   "speech_sec": 0.384
+  },
+  {
+   "text": "He isn't more talented.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 4.987,
+   "speech_sec": 1.534
+  },
+  {
+   "text": "He isn't younger.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 6.521,
+   "speech_sec": 1.151
+  },
+  {
+   "text": "You'd pass him on the street.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 7.672,
+   "speech_sec": 2.302
+  },
+  {
+   "text": "His alarm means something \u2014 wait, honestly, it means the decision's already made, because his evening already decided his morning.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 945,
+   "emphasis": false,
+   "start": 9.974,
+   "speech_sec": 7.672
+  },
+  {
+   "text": "The Sovereign System builds that chain with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 um, each piece, I mean each single piece, handing you to the next, so no single hour has to carry the whole day.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 17.645,
+   "speech_sec": 17.262
+  },
+  {
+   "text": "Wait, that's the part people skip: the handoff.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 475,
+   "emphasis": false,
+   "start": 34.907,
+   "speech_sec": 3.069
+  },
+  {
+   "text": "You know your handoffs are where days die.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 37.976,
+   "speech_sec": 3.069
+  },
+  {
+   "text": "You'd guard a meeting like that, honestly.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 41.045,
+   "speech_sec": 2.685
+  },
+  {
+   "text": "I mean, you'd never let it slide.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 43.73,
+   "speech_sec": 2.685
+  },
+  {
+   "text": "Guard the handoff.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 46.415,
+   "speech_sec": 1.151
+  },
+  {
+   "text": "Tap the link to start and rebuild them, honestly, one evening at a time, tonight.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 47.566,
+   "speech_sec": 5.754
+  }
+ ],
+ "script_hash": "83f8ddbeb03af0ee710afeb15dceb1d21de8ae7daceeb4c487966a198e0c20b0",
+ "voice_sha256": "2c5d56b00177a76e1f7d2670f968e670a084db6b8e74642416f7052a7e002225",
+ "voice_file": "ad-5ec3d8b2.voice.mp3",
+ "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+ "destination_url_verified": true,
+ "destination_verification": {
+  "status": "verified",
+  "source": "live-browser render 2027-01-01",
+  "checked_at": "2027-01-01T13:00:00Z",
+  "http_status": 200,
+  "price": "$299.00",
+  "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+  "seller": "Teccoreshop.com"
+ }
+}

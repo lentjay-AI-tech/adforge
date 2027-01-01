@@ -1,0 +1,170 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "Wait.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 0.39
+  },
+  {
+   "text": "Men over 30 \u2014 drifting without discipline is quietly costing you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 405,
+   "emphasis": false,
+   "start": 0.39,
+   "speech_sec": 4.291
+  },
+  {
+   "text": "Monday you swear this week runs different.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 4.681,
+   "speech_sec": 2.731
+  },
+  {
+   "text": "You'd mean it, too.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 7.411,
+   "speech_sec": 1.56
+  },
+  {
+   "text": "Thursday, same couch, same scroll.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 8.972,
+   "speech_sec": 1.95
+  },
+  {
+   "text": "Honestly, that slide, I mean that Thursday slide, isn't laziness \u2014 um, it's a day with no rails on it.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 925,
+   "emphasis": false,
+   "start": 10.922,
+   "speech_sec": 7.801
+  },
+  {
+   "text": "The Sovereign System puts rails on with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 wait, not motivation.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 18.724,
+   "speech_sec": 9.752
+  },
+  {
+   "text": "Structure.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 28.475,
+   "speech_sec": 0.39
+  },
+  {
+   "text": "Your morning gets a first move before your phone gets a vote.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": true,
+   "start": 28.865,
+   "speech_sec": 4.681
+  },
+  {
+   "text": "That's the whole fight, and you can't win it half-asleep.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 33.546,
+   "speech_sec": 3.901
+  },
+  {
+   "text": "You know, willpower was never the missing piece.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 545,
+   "emphasis": false,
+   "start": 37.447,
+   "speech_sec": 3.121
+  },
+  {
+   "text": "Well, another month of drift is a choice too.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 40.568,
+   "speech_sec": 3.511
+  },
+  {
+   "text": "You'd feel it by week two, honestly \u2014 I mean, you'd know.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 44.078,
+   "speech_sec": 4.681
+  },
+  {
+   "text": "That's the cost.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 48.759,
+   "speech_sec": 1.17
+  },
+  {
+   "text": "Tap the link to start.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 49.929,
+   "speech_sec": 1.95
+  },
+  {
+   "text": "Honestly, choose the rails.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 51.88,
+   "speech_sec": 1.56
+  }
+ ],
+ "script_hash": "4b0fecaa02d2f9d77d2514ea43ad8e55c594ba8a66c1b4545c925835332c6e9b",
+ "voice_sha256": "12967aa21d67f2924d643cf9e33dc452e1621c4894009ff36c84d9d81908837c",
+ "voice_file": "ad-c649b79b.voice.mp3",
+ "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+ "destination_url_verified": true,
+ "destination_verification": {
+  "status": "verified",
+  "source": "live-browser render 2027-01-01",
+  "checked_at": "2027-01-01T13:00:00Z",
+  "http_status": 200,
+  "price": "$299.00",
+  "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+  "seller": "Teccoreshop.com"
+ }
+}

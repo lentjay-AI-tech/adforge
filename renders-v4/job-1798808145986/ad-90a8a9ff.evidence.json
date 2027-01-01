@@ -1,0 +1,161 @@
+{
+ "engine": "muse:/opt/hatch/bin/tts",
+ "voice_id": "avocado_v2:vincent",
+ "voice_name": "avocado_v2:vincent",
+ "avatar": "owner",
+ "route_id": "adforge-cinematic-v5-muse-voice",
+ "synth_mode": "single_pass",
+ "per_phrase_synth": false,
+ "edge_tts_used": false,
+ "phrases": [
+  {
+   "text": "3 warning signs drifting without discipline is about to cost you another month.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 395,
+   "emphasis": false,
+   "start": 0.0,
+   "speech_sec": 5.3
+  },
+  {
+   "text": "Sign one: you plan in bed and execute nowhere.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 5.3,
+   "speech_sec": 3.669
+  },
+  {
+   "text": "Sign two: training happens when mood allows.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 8.969,
+   "speech_sec": 2.854
+  },
+  {
+   "text": "Sign three \u2014 sorry, honestly, the quiet one, and you'd feel it \u2014 Sunday night feels like a verdict.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 915,
+   "emphasis": false,
+   "start": 11.823,
+   "speech_sec": 7.746
+  },
+  {
+   "text": "The Sovereign System answers with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 19.569,
+   "speech_sec": 7.746
+  },
+  {
+   "text": "Um, I mean you stop negotiating with yourself at 6 a.m.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 27.315,
+   "speech_sec": 4.485
+  },
+  {
+   "text": "because last night already voted.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 340,
+   "emphasis": false,
+   "start": 31.8,
+   "speech_sec": 2.038
+  },
+  {
+   "text": "You can't out-argue a vote.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 33.838,
+   "speech_sec": 2.038
+  },
+  {
+   "text": "You'd lose that argument anyway.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 350,
+   "emphasis": false,
+   "start": 35.877,
+   "speech_sec": 2.038
+  },
+  {
+   "text": "Not a personality transplant.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": false,
+   "start": 37.915,
+   "speech_sec": 1.631
+  },
+  {
+   "text": "A sequence.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 555,
+   "emphasis": true,
+   "start": 39.546,
+   "speech_sec": 0.815
+  },
+  {
+   "text": "Well, sequences don't need inspiration.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 520,
+   "emphasis": false,
+   "start": 40.362,
+   "speech_sec": 2.038
+  },
+  {
+   "text": "You'd follow a recipe, wouldn't you?",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 280,
+   "emphasis": false,
+   "start": 42.4,
+   "speech_sec": 2.446
+  },
+  {
+   "text": "I mean, honestly, you'd just start at step one.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 420,
+   "emphasis": true,
+   "start": 44.846,
+   "speech_sec": 3.669
+  },
+  {
+   "text": "Tap the link to start, honestly, before another Sunday grades you.",
+   "speed": 100,
+   "pitch_factor": 1.0,
+   "gap_ms": 120,
+   "emphasis": true,
+   "start": 48.515,
+   "speech_sec": 4.485
+  }
+ ],
+ "script_hash": "d136e38b8e7ebdbdf85b32c414642cdddbfb35166f33cc9998984e4ea90cce62",
+ "voice_sha256": "4bf766b4f8eb7966c3738dcf8ea3443a82f2c9f68df17ac96d2e2086024940a8",
+ "voice_file": "ad-90a8a9ff.voice.mp3",
+ "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+ "destination_url_verified": true,
+ "destination_verification": {
+  "status": "verified",
+  "source": "live-browser render 2027-01-01",
+  "checked_at": "2027-01-01T13:00:00Z",
+  "http_status": 200,
+  "price": "$299.00",
+  "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+  "seller": "Teccoreshop.com"
+ }
+}

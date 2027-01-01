@@ -1,0 +1,1138 @@
+{
+ "job_id": "job-1798808145986",
+ "product": {
+  "name": "The Sovereign System",
+  "pain": "drifting without discipline",
+  "benefit": "a daily system for focus and strength",
+  "topic": "self-mastery",
+  "price": "$299",
+  "audience": "men over 30",
+  "cta": "Tap the link to start",
+  "scene": "another week gone, same habits, same drift",
+  "mechanism": "builds your daily discipline system step by step",
+  "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+  "destination_url_verified": true,
+  "destination_verification": {
+   "status": "verified",
+   "source": "live-browser render 2027-01-01",
+   "checked_at": "2027-01-01T13:00:00Z",
+   "http_status": 200,
+   "price": "$299.00",
+   "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+   "seller": "Teccoreshop.com"
+  }
+ },
+ "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+ "destination_url_verified": true,
+ "destination_verification": {
+  "status": "verified",
+  "source": "live-browser render 2027-01-01",
+  "checked_at": "2027-01-01T13:00:00Z",
+  "http_status": 200,
+  "price": "$299.00",
+  "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+  "seller": "Teccoreshop.com"
+ },
+ "variants": [
+  {
+   "id": "c649b79b",
+   "framework": "PAS",
+   "hook": "Wait. Men over 30 \u2014 drifting without discipline is quietly costing you.",
+   "script": "Wait. Men over 30 \u2014 drifting without discipline is quietly costing you. [pause 405ms] Monday you swear this week runs different. You'd mean it, too. Thursday, same couch, same scroll. [breath] Honestly, that slide, I mean that Thursday slide, isn't laziness \u2014 um, it's a day with no rails on it. [breath] [pause 925ms] The Sovereign System puts rails on with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 wait, not motivation. Structure. Your morning gets a *first* move before your phone gets a vote. That's the whole fight, and you can't win it half-asleep. [breath] You know, willpower was never the missing piece. [pause 545ms] Well, another month of drift is a choice too. You'd feel it by week two, honestly \u2014 I mean, you'd know. That's the *cost*. [breath] Tap the link to start. Honestly, choose the *rails*.",
+   "cta": "Tap the link to start",
+   "avatar": "owner",
+   "headline": "Wait. Men over 30 \u2014 drifting without discipline is quietly costing you.",
+   "product": "The Sovereign System",
+   "deliverables": "the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "v8-fullbleed-unique-plates+decloned-script+caption-onset-gate+unique-ui+tight-thumb+pan-zoom-no-sfx",
+   "prompt_version": "adforge-v8-2026-12-29",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Wait. Men over 30"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "\u2014 drifting without discipline"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "is quietly costing you."
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Monday you swear this"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "week runs different. You'd"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "mean it, too. Thursday,"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "same couch, same scroll."
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "Honestly, that slide, I"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "mean that Thursday slide,"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "isn't laziness \u2014 um,"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "it's a day with"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "no rails on it."
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "The Sovereign System puts"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "rails on with the"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "Daily Routine Map, the"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "Morning Checklist, the Evening"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "Review, and the Weekly"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "Reset \u2014 wait, not"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "motivation. Structure. Your morning"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "gets a first move"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "before your phone gets"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "a vote. That's the"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "whole fight, and you"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "can't win it half-asleep."
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "You know, willpower was"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "never the missing piece."
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "Well, another month of"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "drift is a choice"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "too. You'd feel it"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "by week two, honestly"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "\u2014 I mean, you'd"
+    },
+    {
+     "start": 47.69,
+     "end": 49.23,
+     "text": "know. That's the cost."
+    },
+    {
+     "start": 49.23,
+     "end": 50.77,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 50.77,
+     "end": 52.31,
+     "text": "start. Honestly, choose the"
+    },
+    {
+     "start": 52.31,
+     "end": 53.21,
+     "text": "rails."
+    }
+   ],
+   "score": {
+    "hook": 98,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 96,
+    "brand_fit": 95,
+    "ctr_curiosity": 92,
+    "liveliness": 95,
+    "specificity": 96,
+    "human_ness": 90.9,
+    "overall": 95,
+    "kind": "script_precheck_not_final",
+    "verdict": "PRECHECK_PASS"
+   },
+   "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+   "destination_url_verified": true,
+   "destination_verification": {
+    "status": "verified",
+    "source": "live-browser render 2027-01-01",
+    "checked_at": "2027-01-01T13:00:00Z",
+    "http_status": 200,
+    "price": "$299.00",
+    "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+    "seller": "Teccoreshop.com"
+   },
+   "voice_evidence": {
+    "engine": "muse:/opt/hatch/bin/tts",
+    "voice_id": "avocado_v2:vincent",
+    "voice_name": "avocado_v2:vincent",
+    "avatar": "owner",
+    "route_id": "adforge-cinematic-v5-muse-voice",
+    "synth_mode": "single_pass",
+    "per_phrase_synth": false,
+    "edge_tts_used": false,
+    "phrases": [
+     {
+      "text": "Wait.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 0.39
+     },
+     {
+      "text": "Men over 30 \u2014 drifting without discipline is quietly costing you.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 405,
+      "emphasis": false,
+      "start": 0.39,
+      "speech_sec": 4.291
+     },
+     {
+      "text": "Monday you swear this week runs different.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 4.681,
+      "speech_sec": 2.731
+     },
+     {
+      "text": "You'd mean it, too.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 7.411,
+      "speech_sec": 1.56
+     },
+     {
+      "text": "Thursday, same couch, same scroll.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 8.972,
+      "speech_sec": 1.95
+     },
+     {
+      "text": "Honestly, that slide, I mean that Thursday slide, isn't laziness \u2014 um, it's a day with no rails on it.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 925,
+      "emphasis": false,
+      "start": 10.922,
+      "speech_sec": 7.801
+     },
+     {
+      "text": "The Sovereign System puts rails on with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 wait, not motivation.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 18.724,
+      "speech_sec": 9.752
+     },
+     {
+      "text": "Structure.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 28.475,
+      "speech_sec": 0.39
+     },
+     {
+      "text": "Your morning gets a first move before your phone gets a vote.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": true,
+      "start": 28.865,
+      "speech_sec": 4.681
+     },
+     {
+      "text": "That's the whole fight, and you can't win it half-asleep.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 33.546,
+      "speech_sec": 3.901
+     },
+     {
+      "text": "You know, willpower was never the missing piece.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 545,
+      "emphasis": false,
+      "start": 37.447,
+      "speech_sec": 3.121
+     },
+     {
+      "text": "Well, another month of drift is a choice too.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 40.568,
+      "speech_sec": 3.511
+     },
+     {
+      "text": "You'd feel it by week two, honestly \u2014 I mean, you'd know.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 44.078,
+      "speech_sec": 4.681
+     },
+     {
+      "text": "That's the cost.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": true,
+      "start": 48.759,
+      "speech_sec": 1.17
+     },
+     {
+      "text": "Tap the link to start.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 49.929,
+      "speech_sec": 1.95
+     },
+     {
+      "text": "Honestly, choose the rails.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 51.88,
+      "speech_sec": 1.56
+     }
+    ],
+    "script_hash": "4b0fecaa02d2f9d77d2514ea43ad8e55c594ba8a66c1b4545c925835332c6e9b"
+   }
+  },
+  {
+   "id": "5ec3d8b2",
+   "framework": "comparison",
+   "hook": "Wait. The man you were last year just showed up. You haven't. Yet.",
+   "script": "Wait. The man you were last year just showed up. You haven't. Yet. [pause 365ms] He isn't more talented. He isn't younger. You'd pass him on the street. [breath] His alarm means something \u2014 wait, honestly, it means the decision's already made, because his evening already decided his morning. [breath] [pause 945ms] The Sovereign System builds that chain with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 um, each piece, I mean each single piece, handing you to the next, so no single hour has to carry the whole day. [breath] Wait, that's the part people skip: the handoff. [pause 475ms] You know your handoffs are where days die. You'd guard a meeting like that, honestly. I mean, you'd never let it slide. Guard the *handoff*. [breath] Tap the link to start and rebuild them, honestly, one *evening* at a time, *tonight*.",
+   "cta": "Tap the link to start",
+   "avatar": "owner",
+   "headline": "Wait. The man you were last year just showed up. You haven't. Yet.",
+   "product": "The Sovereign System",
+   "deliverables": "the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset",
+   "ab_group": "B",
+   "test_variable": "cta+motion",
+   "motion": "v8-fullbleed-unique-plates+decloned-script+caption-onset-gate+unique-ui+tight-thumb+pan-zoom-no-sfx",
+   "prompt_version": "adforge-v8-2026-12-29",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "Wait. The man you"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "were last year just"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "showed up. You haven't."
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "Yet. He isn't more"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "talented. He isn't younger."
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "You'd pass him on"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "the street. His alarm"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "means something \u2014 wait,"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "honestly, it means the"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "decision's already made, because"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "his evening already decided"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "his morning. The Sovereign"
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "System builds that chain"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "with the Daily Routine"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "Map, the Morning Checklist,"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "the Evening Review, and"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "the Weekly Reset \u2014"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "um, each piece, I"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "mean each single piece,"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "handing you to the"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "next, so no single"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "hour has to carry"
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "the whole day. Wait,"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "that's the part people"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "skip: the handoff. You"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "know your handoffs are"
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "where days die. You'd"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "guard a meeting like"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "that, honestly. I mean,"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "you'd never let it"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "slide. Guard the handoff."
+    },
+    {
+     "start": 47.69,
+     "end": 49.23,
+     "text": "Tap the link to"
+    },
+    {
+     "start": 49.23,
+     "end": 50.77,
+     "text": "start and rebuild them,"
+    },
+    {
+     "start": 50.77,
+     "end": 52.31,
+     "text": "honestly, one evening at"
+    },
+    {
+     "start": 52.31,
+     "end": 53.46,
+     "text": "a time, tonight."
+    }
+   ],
+   "score": {
+    "hook": 93,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 92,
+    "liveliness": 95,
+    "specificity": 93,
+    "human_ness": 90.4,
+    "overall": 94,
+    "kind": "script_precheck_not_final",
+    "verdict": "PRECHECK_PASS"
+   },
+   "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+   "destination_url_verified": true,
+   "destination_verification": {
+    "status": "verified",
+    "source": "live-browser render 2027-01-01",
+    "checked_at": "2027-01-01T13:00:00Z",
+    "http_status": 200,
+    "price": "$299.00",
+    "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+    "seller": "Teccoreshop.com"
+   },
+   "voice_evidence": {
+    "engine": "muse:/opt/hatch/bin/tts",
+    "voice_id": "avocado_v2:vincent",
+    "voice_name": "avocado_v2:vincent",
+    "avatar": "owner",
+    "route_id": "adforge-cinematic-v5-muse-voice",
+    "synth_mode": "single_pass",
+    "per_phrase_synth": false,
+    "edge_tts_used": false,
+    "phrases": [
+     {
+      "text": "Wait.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 0.384
+     },
+     {
+      "text": "The man you were last year just showed up.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 0.384,
+      "speech_sec": 3.452
+     },
+     {
+      "text": "You haven't.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 3.836,
+      "speech_sec": 0.767
+     },
+     {
+      "text": "Yet.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 365,
+      "emphasis": false,
+      "start": 4.603,
+      "speech_sec": 0.384
+     },
+     {
+      "text": "He isn't more talented.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 4.987,
+      "speech_sec": 1.534
+     },
+     {
+      "text": "He isn't younger.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 6.521,
+      "speech_sec": 1.151
+     },
+     {
+      "text": "You'd pass him on the street.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 7.672,
+      "speech_sec": 2.302
+     },
+     {
+      "text": "His alarm means something \u2014 wait, honestly, it means the decision's already made, because his evening already decided his morning.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 945,
+      "emphasis": false,
+      "start": 9.974,
+      "speech_sec": 7.672
+     },
+     {
+      "text": "The Sovereign System builds that chain with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset \u2014 um, each piece, I mean each single piece, handing you to the next, so no single hour has to carry the whole day.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 17.645,
+      "speech_sec": 17.262
+     },
+     {
+      "text": "Wait, that's the part people skip: the handoff.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 475,
+      "emphasis": false,
+      "start": 34.907,
+      "speech_sec": 3.069
+     },
+     {
+      "text": "You know your handoffs are where days die.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 37.976,
+      "speech_sec": 3.069
+     },
+     {
+      "text": "You'd guard a meeting like that, honestly.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 41.045,
+      "speech_sec": 2.685
+     },
+     {
+      "text": "I mean, you'd never let it slide.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 43.73,
+      "speech_sec": 2.685
+     },
+     {
+      "text": "Guard the handoff.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": true,
+      "start": 46.415,
+      "speech_sec": 1.151
+     },
+     {
+      "text": "Tap the link to start and rebuild them, honestly, one evening at a time, tonight.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 47.566,
+      "speech_sec": 5.754
+     }
+    ],
+    "script_hash": "83f8ddbeb03af0ee710afeb15dceb1d21de8ae7daceeb4c487966a198e0c20b0"
+   }
+  },
+  {
+   "id": "90a8a9ff",
+   "framework": "4U",
+   "hook": "3 warning signs drifting without discipline is about to cost you another month.",
+   "script": "3 warning signs drifting without discipline is about to cost you another month. [pause 395ms] Sign one: you plan in bed and execute nowhere. Sign two: training happens when mood allows. [breath] Sign three \u2014 sorry, honestly, the quiet one, and you'd feel it \u2014 Sunday night feels like a verdict. [breath] [pause 915ms] The Sovereign System answers with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset. Um, I mean you stop negotiating with yourself at 6 a.m. because last night already voted. You can't out-argue a vote. You'd lose that argument anyway. [breath] Not a personality transplant. A *sequence*. [pause 555ms] Well, sequences don't need inspiration. You'd follow a recipe, wouldn't you? I mean, honestly, you'd just start at step *one*. [breath] Tap the link to start, honestly, before another Sunday *grades* you.",
+   "cta": "Tap the link to start",
+   "avatar": "owner",
+   "headline": "3 warning signs drifting without discipline is about to cost you another month.",
+   "product": "The Sovereign System",
+   "deliverables": "the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset",
+   "ab_group": "A",
+   "test_variable": "hook",
+   "motion": "v8-fullbleed-unique-plates+decloned-script+caption-onset-gate+unique-ui+tight-thumb+pan-zoom-no-sfx",
+   "prompt_version": "adforge-v8-2026-12-29",
+   "captions": [
+    {
+     "start": 0.0,
+     "end": 1.54,
+     "text": "3 warning signs drifting"
+    },
+    {
+     "start": 1.54,
+     "end": 3.08,
+     "text": "without discipline is about"
+    },
+    {
+     "start": 3.08,
+     "end": 4.62,
+     "text": "to cost you another"
+    },
+    {
+     "start": 4.62,
+     "end": 6.15,
+     "text": "month. Sign one: you"
+    },
+    {
+     "start": 6.15,
+     "end": 7.69,
+     "text": "plan in bed and"
+    },
+    {
+     "start": 7.69,
+     "end": 9.23,
+     "text": "execute nowhere. Sign two:"
+    },
+    {
+     "start": 9.23,
+     "end": 10.77,
+     "text": "training happens when mood"
+    },
+    {
+     "start": 10.77,
+     "end": 12.31,
+     "text": "allows. Sign three \u2014"
+    },
+    {
+     "start": 12.31,
+     "end": 13.85,
+     "text": "sorry, honestly, the quiet"
+    },
+    {
+     "start": 13.85,
+     "end": 15.38,
+     "text": "one, and you'd feel"
+    },
+    {
+     "start": 15.38,
+     "end": 16.92,
+     "text": "it \u2014 Sunday night"
+    },
+    {
+     "start": 16.92,
+     "end": 18.46,
+     "text": "feels like a verdict."
+    },
+    {
+     "start": 18.46,
+     "end": 20.0,
+     "text": "The Sovereign System answers"
+    },
+    {
+     "start": 20.0,
+     "end": 21.54,
+     "text": "with the Daily Routine"
+    },
+    {
+     "start": 21.54,
+     "end": 23.08,
+     "text": "Map, the Morning Checklist,"
+    },
+    {
+     "start": 23.08,
+     "end": 24.62,
+     "text": "the Evening Review, and"
+    },
+    {
+     "start": 24.62,
+     "end": 26.15,
+     "text": "the Weekly Reset. Um,"
+    },
+    {
+     "start": 26.15,
+     "end": 27.69,
+     "text": "I mean you stop"
+    },
+    {
+     "start": 27.69,
+     "end": 29.23,
+     "text": "negotiating with yourself at"
+    },
+    {
+     "start": 29.23,
+     "end": 30.77,
+     "text": "6 a.m. because last"
+    },
+    {
+     "start": 30.77,
+     "end": 32.31,
+     "text": "night already voted. You"
+    },
+    {
+     "start": 32.31,
+     "end": 33.85,
+     "text": "can't out-argue a vote."
+    },
+    {
+     "start": 33.85,
+     "end": 35.38,
+     "text": "You'd lose that argument"
+    },
+    {
+     "start": 35.38,
+     "end": 36.92,
+     "text": "anyway. Not a personality"
+    },
+    {
+     "start": 36.92,
+     "end": 38.46,
+     "text": "transplant. A sequence. Well,"
+    },
+    {
+     "start": 38.46,
+     "end": 40.0,
+     "text": "sequences don't need inspiration."
+    },
+    {
+     "start": 40.0,
+     "end": 41.54,
+     "text": "You'd follow a recipe,"
+    },
+    {
+     "start": 41.54,
+     "end": 43.08,
+     "text": "wouldn't you? I mean,"
+    },
+    {
+     "start": 43.08,
+     "end": 44.62,
+     "text": "honestly, you'd just start"
+    },
+    {
+     "start": 44.62,
+     "end": 46.15,
+     "text": "at step one. Tap"
+    },
+    {
+     "start": 46.15,
+     "end": 47.69,
+     "text": "the link to start,"
+    },
+    {
+     "start": 47.69,
+     "end": 49.23,
+     "text": "honestly, before another Sunday"
+    },
+    {
+     "start": 49.23,
+     "end": 50.13,
+     "text": "grades you."
+    }
+   ],
+   "score": {
+    "hook": 96,
+    "script": 96,
+    "cta": 95,
+    "captions": 94,
+    "offer": 96,
+    "retention": 93,
+    "brand_fit": 95,
+    "ctr_curiosity": 94,
+    "liveliness": 97,
+    "specificity": 93,
+    "human_ness": 90.5,
+    "overall": 94,
+    "kind": "script_precheck_not_final",
+    "verdict": "PRECHECK_PASS"
+   },
+   "destination_url": "https://buy.stripe.com/7sYeVed092Xue1Egq9bMQ0X",
+   "destination_url_verified": true,
+   "destination_verification": {
+    "status": "verified",
+    "source": "live-browser render 2027-01-01",
+    "checked_at": "2027-01-01T13:00:00Z",
+    "http_status": 200,
+    "price": "$299.00",
+    "product": "The Complete Vault \u2014 All 25 Products Bundle (26 Files)",
+    "seller": "Teccoreshop.com"
+   },
+   "voice_evidence": {
+    "engine": "muse:/opt/hatch/bin/tts",
+    "voice_id": "avocado_v2:vincent",
+    "voice_name": "avocado_v2:vincent",
+    "avatar": "owner",
+    "route_id": "adforge-cinematic-v5-muse-voice",
+    "synth_mode": "single_pass",
+    "per_phrase_synth": false,
+    "edge_tts_used": false,
+    "phrases": [
+     {
+      "text": "3 warning signs drifting without discipline is about to cost you another month.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 395,
+      "emphasis": false,
+      "start": 0.0,
+      "speech_sec": 5.3
+     },
+     {
+      "text": "Sign one: you plan in bed and execute nowhere.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 5.3,
+      "speech_sec": 3.669
+     },
+     {
+      "text": "Sign two: training happens when mood allows.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 8.969,
+      "speech_sec": 2.854
+     },
+     {
+      "text": "Sign three \u2014 sorry, honestly, the quiet one, and you'd feel it \u2014 Sunday night feels like a verdict.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 915,
+      "emphasis": false,
+      "start": 11.823,
+      "speech_sec": 7.746
+     },
+     {
+      "text": "The Sovereign System answers with the Daily Routine Map, the Morning Checklist, the Evening Review, and the Weekly Reset.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 19.569,
+      "speech_sec": 7.746
+     },
+     {
+      "text": "Um, I mean you stop negotiating with yourself at 6 a.m.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 27.315,
+      "speech_sec": 4.485
+     },
+     {
+      "text": "because last night already voted.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 340,
+      "emphasis": false,
+      "start": 31.8,
+      "speech_sec": 2.038
+     },
+     {
+      "text": "You can't out-argue a vote.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 33.838,
+      "speech_sec": 2.038
+     },
+     {
+      "text": "You'd lose that argument anyway.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 350,
+      "emphasis": false,
+      "start": 35.877,
+      "speech_sec": 2.038
+     },
+     {
+      "text": "Not a personality transplant.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": false,
+      "start": 37.915,
+      "speech_sec": 1.631
+     },
+     {
+      "text": "A sequence.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 555,
+      "emphasis": true,
+      "start": 39.546,
+      "speech_sec": 0.815
+     },
+     {
+      "text": "Well, sequences don't need inspiration.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 520,
+      "emphasis": false,
+      "start": 40.362,
+      "speech_sec": 2.038
+     },
+     {
+      "text": "You'd follow a recipe, wouldn't you?",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 280,
+      "emphasis": false,
+      "start": 42.4,
+      "speech_sec": 2.446
+     },
+     {
+      "text": "I mean, honestly, you'd just start at step one.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 420,
+      "emphasis": true,
+      "start": 44.846,
+      "speech_sec": 3.669
+     },
+     {
+      "text": "Tap the link to start, honestly, before another Sunday grades you.",
+      "speed": 100,
+      "pitch_factor": 1.0,
+      "gap_ms": 120,
+      "emphasis": true,
+      "start": 48.515,
+      "speech_sec": 4.485
+     }
+    ],
+    "script_hash": "d136e38b8e7ebdbdf85b32c414642cdddbfb35166f33cc9998984e4ea90cce62"
+   }
+  }
+ ]
+}
