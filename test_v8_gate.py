@@ -12,6 +12,13 @@ assert engine.script_clone_gate([a, b]), "clone gate must SEND_BACK"
 assert engine.caption_gate([{"start": 1.0, "end": 2.0, "text": "hi there", "onset": 1.2}], 2.1)
 assert not engine.caption_gate([{"start": 1.06, "end": 2.0, "text": "hi there", "onset": 1.0}], 2.1)
 print("PASS v8 clone + onset negatives")
+# regression job-1798808145986: last cue near voice end, SRT target
+# must not shrink it below 0.4s ('rails.' was 0.34s)
+_cues = engine.normalize_cues([
+ {"start": 51.66, "end": 53.18, "text": "Honestly, choose the", "onset": 51.59},
+ {"start": 53.20, "end": 53.44, "text": "rails.", "onset": 53.13}], 53.44)
+assert not engine.caption_gate(_cues, 53.69), _cues
+print("PASS last-cue CAP_MIN regression", _cues[-1])
 allv, sigs = [], []
 for job in ("job-1798467216722", "job-1798549369177"):
     data = json.loads((ROOT / f"renders-v4/{job}/variants.json").read_text())

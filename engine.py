@@ -712,7 +712,11 @@ def normalize_cues(cues, vdur=None):
         # SRT end within 0.3s of video end (video = vdur + 0.25)
         target = round(vdur + 0.1, 2)
         if cues[-1]["start"] + CAP_MAX >= target:
-            cues[-1]["end"] = target
+            # never let SRT-end target shrink last cue below CAP_MIN
+            # (job-1798808145986 c649b79b: 'rails.' 0.34s); video tail
+            # is vdur+0.25, so start+CAP_MIN still ends within 0.3s.
+            cues[-1]["end"] = round(min(max(target,
+                cues[-1]["start"] + CAP_MIN), cues[-1]["start"] + CAP_MAX), 2)
         elif len(cues) > 1 and cues[-2]["start"] + CAP_MAX >= target:
             cues[-2] = {**cues[-2], "end": target,
                         "text": cues[-2]["text"] + " " + cues[-1]["text"]}
